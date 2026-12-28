@@ -87,8 +87,8 @@
                 <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">
               </div>
               <figcaption class="work-caption">
-                <span class="work-title">${escapeHtml(item.title)}</span>
-                <span class="work-meta">${escapeHtml(item.material)}</span>
+                <span class="work-title" data-work-id="${escapeHtml(item.id)}" data-work-field="title" data-cms-label="Работа: ${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
+                <span class="work-meta" data-work-id="${escapeHtml(item.id)}" data-work-field="material" data-cms-label="Материал: ${escapeHtml(item.title)}">${escapeHtml(item.material)}</span>
               </figcaption>
             </button>
           </figure>`
@@ -107,12 +107,20 @@
       }
 
       grid.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+          if (document.body.classList.contains('cms-editing') && e.target.closest('.work-caption')) {
+            e.preventDefault();
+            return;
+          }
           const idx = Number(btn.getAttribute('data-open-lightbox'));
           openLightbox(currentLightboxList, idx);
         });
       });
+
+      document.dispatchEvent(new CustomEvent('cms:dom-updated'));
     }
+
+    window.rerenderPortfolio = renderGrid;
 
     tabsContainer.querySelectorAll('[role="tab"]').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -613,19 +621,31 @@
       const data = pricingCases[activeCaseIdx];
       if (!data) return;
 
-      if (titleEl) titleEl.textContent = data.title;
-      if (summaryEl) summaryEl.textContent = data.summary;
-      if (totalEl) totalEl.textContent = data.total;
+      if (titleEl) {
+        titleEl.textContent = data.title;
+        titleEl.setAttribute('data-case-id', data.id);
+        titleEl.setAttribute('data-case-field', 'title');
+      }
+      if (summaryEl) {
+        summaryEl.textContent = data.summary;
+        summaryEl.setAttribute('data-case-id', data.id);
+        summaryEl.setAttribute('data-case-field', 'summary');
+      }
+      if (totalEl) {
+        totalEl.textContent = data.total;
+        totalEl.setAttribute('data-case-id', data.id);
+        totalEl.setAttribute('data-case-field', 'total');
+      }
 
       breakdownEl.innerHTML = data.parts
         .map(
-          (part) => `
+          (part, idx) => `
           <div class="cost-row">
             <div class="cost-row-info">
-              <div class="cost-row-name">${escapeHtml(part.key)}</div>
-              <div class="cost-row-desc">${escapeHtml(part.desc)}</div>
+              <div class="cost-row-name" data-case-id="${escapeHtml(data.id)}" data-part-idx="${idx}" data-part-field="key">${escapeHtml(part.key)}</div>
+              <div class="cost-row-desc" data-case-id="${escapeHtml(data.id)}" data-part-idx="${idx}" data-part-field="desc">${escapeHtml(part.desc)}</div>
             </div>
-            <div class="cost-row-price">${escapeHtml(part.price)}</div>
+            <div class="cost-row-price" data-case-id="${escapeHtml(data.id)}" data-part-idx="${idx}" data-part-field="price">${escapeHtml(part.price)}</div>
           </div>`
         )
         .join('');
@@ -687,7 +707,11 @@
           ], 0);
         });
       }
+
+      document.dispatchEvent(new CustomEvent('cms:dom-updated'));
     }
+
+    window.rerenderPricing = renderCase;
 
     tabsEl.querySelectorAll('[data-case-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {

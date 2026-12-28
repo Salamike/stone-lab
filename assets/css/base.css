@@ -1389,6 +1389,7 @@ li {
   font-size: var(--text-heading);
   line-height: 1.1;
   margin-bottom: 10px;
+  padding-right: 44px;
 }
 
 .modal-desc {
@@ -1537,19 +1538,57 @@ li {
 }
 
 /* -------------------------------------------------------------------------
- * Optional ?edit=1 visual text editor (inactive on normal visits)
+ * Toggle plaque + GitHub-backed inline text editor
  * ------------------------------------------------------------------------- */
-body.cms-editing {
-  padding-bottom: 76px;
+.cms-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body.cms-editing [data-cms] {
+.cms-toggle[hidden] {
+  display: none;
+}
+
+.cms-toggle:hover,
+.cms-toggle:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+body.cms-editing {
+  padding-bottom: 84px;
+}
+
+body.cms-editing [data-cms],
+body.cms-editing [data-case-field],
+body.cms-editing [data-part-field],
+body.cms-editing [data-work-field] {
   outline: 1px dashed rgba(30, 64, 104, 0.45);
-  outline-offset: 4px;
+  outline-offset: 3px;
   cursor: text;
 }
 
-body.cms-editing [data-cms]:focus {
+body.cms-editing [data-cms]:focus,
+body.cms-editing [data-case-field]:focus,
+body.cms-editing [data-part-field]:focus,
+body.cms-editing [data-work-field]:focus {
   outline: 2px solid #1e4068;
   background-color: rgba(30, 64, 104, 0.06);
 }
@@ -1572,6 +1611,22 @@ body.cms-editing [data-cms]:focus {
   border-top: 2px solid #1e4068;
 }
 
+.cms-bar[hidden] {
+  display: none;
+}
+
+.cms-bar-text.is-dirty {
+  color: #fcd34d;
+}
+
+.cms-bar-text.is-ok {
+  color: #86efac;
+}
+
+.cms-bar-text.is-error {
+  color: #fca5a5;
+}
+
 .cms-bar-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1590,8 +1645,13 @@ body.cms-editing [data-cms]:focus {
               border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cms-btn:hover {
+.cms-btn:hover:not(:disabled) {
   background: rgba(248, 250, 252, 0.14);
+}
+
+.cms-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
 }
 
 .cms-btn--primary {
@@ -1600,8 +1660,46 @@ body.cms-editing [data-cms]:focus {
   border-color: #f8fafc;
 }
 
-.cms-btn--primary:hover {
+.cms-btn--primary:hover:not(:disabled) {
   background: #e2e8f0;
+}
+
+.cms-tok-steps {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.cms-tok-steps a {
+  color: var(--accent);
+}
+
+.cms-tok-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+@media (max-width: 640px) {
+  .cms-toggle {
+    right: 12px;
+    bottom: 12px;
+    padding: 9px 12px;
+  }
+
+  .cms-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  body.cms-editing {
+    padding-bottom: 140px;
+  }
 }
 
 /* -------------------------------------------------------------------------
