@@ -1,0 +1,123 @@
+/* Variant 2: «Монолит и огонь»
+ * Inspired by Focus Creation and Traforart.
+ * Obsidian Nero Marquina darks + backlit amber onyx accent, single Onest sans family.
+ */
+
+:root {
+  --bg: #101113;
+  --surface: #181a1e;
+  --ink: #f3f2ee;
+  --muted: #a9adb6;
+  --line: #2a2d34;
+  --line-strong: #4e535e;
+  --accent: #d88f3d;
+  --accent-ink: #101113;
+  --svg-bg: #14161a;
+  --input-bg: #14161a;
+
+  --header-bg-scrolled: rgba(16, 17, 19, 0.92);
+  --header-ink-top: #f3f2ee;
+  --header-cta-bg-top: #d88f3d;
+  --header-cta-ink-top: #101113;
+  --header-cta-border-top: transparent;
+
+  --font-display: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Strictly 3 body font-size steps below the hero */
+  --text-heading: clamp(1.85rem, 3.2vw, 2.7rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  --brand-size: 1.25rem;
+  --brand-weight: 700;
+  --heading-weight: 500;
+  --radius-btn: 0px;
+  --section-y: 100px;
+  --max-w: 1360px;
+}
+
+/* Full-bleed dark onyx takeover with centered monumental typography */
+.hero {
+  position: relative;
+  min-height: min(100svh, 920px);
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 0 72px;
+  overflow: hidden;
+  background: #0b0c0e;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(11, 12, 14, 0.65) 0%, rgba(11, 12, 14, 0.14) 28%),
+    linear-gradient(to top, #101113 0%, rgba(16, 17, 19, 0.8) 38%, rgba(16, 17, 19, 0.2) 72%);
+  z-index: 1;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 5.6vw, 4.9rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 19ch;
+  color: #f3f2ee;
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.5;
+  color: rgba(243, 242, 238, 0.88);
+  max-width: 44ch;
+}
+
+.hero .btn-primary {
+  margin-top: 6px;
+}
+
+.work-media {
+  background: #181a1e;
+}
+
+.formula-strip {
+  border-top-color: var(--line-strong);
+  border-bottom-color: var(--line-strong);
+}
+
+.cost-total {
+  border-top-color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 86svh;
+    padding: 100px 0 48px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 8.8vw, 3.1rem);
+  }
+}

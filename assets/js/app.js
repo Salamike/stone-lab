@@ -1,0 +1,977 @@
+/* Shared interactive behaviors for all three landing page templates.
+ * Zero external dependencies, accessible controls, smooth transitions.
+ */
+
+(function () {
+  'use strict';
+
+  const categories = window.PORTFOLIO_CATEGORIES || [];
+  const items = window.PORTFOLIO_ITEMS || [];
+  const pricingCases = window.PRICING_CASES || [];
+
+  function escapeHtml(value) {
+    return String(value || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* ------------------------------------------------------------------------
+   * 1. Scroll-aware header & mobile navigation
+   * ---------------------------------------------------------------------- */
+  function initHeader() {
+    const header = document.querySelector('[data-header]');
+    if (header) {
+      const updateScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+      };
+      updateScroll();
+      window.addEventListener('scroll', updateScroll, { passive: true });
+    }
+
+    const menuBtn = document.querySelector('[data-menu-toggle]');
+    const nav = document.querySelector('[data-nav]');
+    if (menuBtn && nav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        document.body.classList.toggle('nav-open', isOpen);
+      });
+
+      nav.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          document.body.classList.remove('nav-open');
+        });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+   * 2. Portfolio filter tabs & grid rendering
+   * ---------------------------------------------------------------------- */
+  let currentLightboxList = [];
+  let currentLightboxIndex = 0;
+
+  function initPortfolio() {
+    const tabsContainer = document.querySelector('[data-portfolio-tabs]');
+    const grid = document.querySelector('[data-portfolio-grid]');
+    const toggleBtn = document.querySelector('[data-portfolio-more]');
+    if (!tabsContainer || !grid) return;
+
+    let activeCat = 'all';
+    let showAllInDefault = false;
+
+    tabsContainer.innerHTML = categories
+      .map(
+        (cat, idx) =>
+          `<button type="button" role="tab" class="filter-tab${idx === 0 ? ' is-active' : ''}" aria-selected="${idx === 0}" data-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`
+      )
+      .join('');
+
+    function renderGrid() {
+      const filtered = activeCat === 'all'
+        ? (showAllInDefault ? items : items.filter((item) => item.featured))
+        : items.filter((item) => item.category === activeCat);
+
+      currentLightboxList = filtered;
+
+      grid.innerHTML = filtered
+        .map(
+          (item, index) => `
+          <figure class="work-item work-item--${escapeHtml(item.aspect)}" data-index="${index}">
+            <button type="button" class="work-trigger" data-open-lightbox="${index}" aria-label="Открыть фото: ${escapeHtml(item.title)}">
+              <div class="work-media">
+                <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">
+              </div>
+              <figcaption class="work-caption">
+                <span class="work-title">${escapeHtml(item.title)}</span>
+                <span class="work-meta">${escapeHtml(item.material)}</span>
+              </figcaption>
+            </button>
+          </figure>`
+        )
+        .join('');
+
+      if (toggleBtn) {
+        if (activeCat === 'all') {
+          toggleBtn.hidden = false;
+          toggleBtn.textContent = showAllInDefault
+            ? 'Показать избранные'
+            : `Показать весь архив (${items.length})`;
+        } else {
+          toggleBtn.hidden = true;
+        }
+      }
+
+      grid.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-open-lightbox'));
+          openLightbox(currentLightboxList, idx);
+        });
+      });
+    }
+
+    tabsContainer.querySelectorAll('[role="tab"]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        activeCat = tab.getAttribute('data-cat');
+        tabsContainer.querySelectorAll('[role="tab"]').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderGrid();
+      });
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        showAllInDefault = !showAllInDefault;
+        renderGrid();
+      });
+    }
+
+    renderGrid();
+
+    // Standalone clickable photos (workshop, master, onyx highlight)
+    document.querySelectorAll('[data-zoom-img]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const src = el.getAttribute('data-zoom-img');
+        const title = el.getAttribute('data-zoom-title') || 'Работа мастерской';
+        const details = el.getAttribute('data-zoom-meta') || '';
+        openLightbox([{ img: src, title, material: details, details: '' }], 0);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+   * 3. Interactive Onyx Backlight toggle (Before / After)
+   * ---------------------------------------------------------------------- */
+  function initOnyxToggle() {
+    const widget = document.querySelector('[data-onyx-toggle]');
+    if (!widget) return;
+
+    const litImg = widget.querySelector('[data-onyx-lit]');
+    const caption = widget.querySelector('[data-onyx-state-text]');
+    const controls = widget.querySelectorAll('[data-onyx-mode]');
+
+    const stage = widget.querySelector('.onyx-stage');
+    if (stage) {
+      stage.addEventListener('click', () => {
+        const isLit = litImg && litImg.classList.contains('is-visible');
+        const src = isLit ? 'assets/img/hero-onyx-lit.jpg' : 'assets/img/hero-onyx-unlit.jpg';
+        const stateLabel = isLit ? 'Панно из оникса с включенной подсветкой' : 'Панно из оникса без подсветки';
+        openLightbox([{ img: src, title: stateLabel, material: 'Зеркальная раскладка bookmatch из четырех плит', details: '' }], 0);
+      });
+    }
+
+    controls.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isOn = btn.getAttribute('data-onyx-mode') === 'on';
+        controls.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        if (litImg) {
+          litImg.classList.toggle('is-visible', isOn);
+        }
+        if (caption) {
+          caption.textContent = isOn
+            ? 'Подсветка включена: видна внутренняя структура оникса'
+            : 'Подсветка выключена: спокойная графика натурального камня';
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+   * 4. Interactive Pricing Breakdown + Stage Switcher (Photo / CAD / 3D / Workshop)
+   * ---------------------------------------------------------------------- */
+  function initPricingCases() {
+    const tabsEl = document.querySelector('[data-case-tabs]');
+    const stageEl = document.querySelector('[data-case-stage]');
+    const stageTabsEl = document.querySelector('[data-stage-tabs]');
+    const breakdownEl = document.querySelector('[data-case-breakdown]');
+    const titleEl = document.querySelector('[data-case-title]');
+    const summaryEl = document.querySelector('[data-case-summary]');
+    const totalEl = document.querySelector('[data-case-total]');
+    if (!tabsEl || !stageEl || !breakdownEl || !pricingCases.length) return;
+
+    let activeCaseIdx = 0;
+    let activeStage = pricingCases[0].interactive3d ? 'model3d' : 'finished';
+    let cleanup3D = null;
+
+    const stages = [
+      { id: 'finished', label: 'Готовый объект' },
+      { id: 'cad', label: 'Чертеж' },
+      { id: 'model3d', label: '3D-схема' },
+      { id: 'workshop', label: 'Цех и доставка' }
+    ];
+
+    tabsEl.innerHTML = pricingCases
+      .map(
+        (c, idx) =>
+          `<button type="button" role="tab" class="case-tab${idx === 0 ? ' is-active' : ''}" aria-selected="${idx === 0}" data-case-idx="${idx}">${escapeHtml(c.tabLabel)}</button>`
+      )
+      .join('');
+
+    if (stageTabsEl) {
+      stageTabsEl.innerHTML = stages
+        .map(
+          (s) =>
+            `<button type="button" role="tab" class="stage-tab${s.id === activeStage ? ' is-active' : ''}" aria-selected="${s.id === activeStage}" data-stage="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
+        )
+        .join('');
+    }
+
+    function mountInteractive3D(rootEl, cfg) {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const layerEls = {};
+      const layersMarkup = cfg.layers
+        .map(
+          (l) =>
+            `<img class="portal3d-layer" data-layer-id="${escapeHtml(l.id)}" data-group="${escapeHtml(l.group)}" src="${escapeHtml(l.img)}" alt="" draggable="false">`
+        )
+        .join('');
+
+      const linesMarkup = cfg.callouts
+        .map(
+          (c) =>
+            `<line class="portal3d-leader" data-leader-group="${escapeHtml(c.group)}" x1="0" y1="0" x2="0" y2="0"/>` +
+            `<circle class="portal3d-dot" data-dot-group="${escapeHtml(c.group)}" cx="0" cy="0" r="3.6"/>`
+        )
+        .join('');
+
+      const labelsMarkup = cfg.callouts
+        .map(
+          (c) =>
+            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" style="top:${c.labelY}%">${escapeHtml(c.label)}</button>`
+        )
+        .join('');
+
+      const mobileLegendMarkup = cfg.callouts
+        .map(
+          (c) =>
+            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}">${escapeHtml(c.label)}</button>`
+        )
+        .join('');
+
+      rootEl.innerHTML = `
+        <div class="portal3d-stage" data-p3d-stage>
+          <div class="portal3d-canvas">${layersMarkup}</div>
+          <svg class="portal3d-svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            ${linesMarkup}
+          </svg>
+          <div class="portal3d-labels">${labelsMarkup}</div>
+          <div class="portal3d-toolbar" role="group" aria-label="Положение деталей">
+            <button type="button" class="portal3d-mode-btn" data-p3d-mode="assembled" aria-pressed="false">Собран</button>
+            <button type="button" class="portal3d-mode-btn is-active" data-p3d-mode="exploded" aria-pressed="true">В разборе</button>
+          </div>
+        </div>
+        <div class="portal3d-legend-mobile">${mobileLegendMarkup}</div>
+      `;
+
+      const stage = rootEl.querySelector('[data-p3d-stage]');
+      cfg.layers.forEach((l) => {
+        layerEls[l.id] = stage.querySelector(`[data-layer-id="${l.id}"]`);
+      });
+
+      const leaderEls = {};
+      const dotEls = {};
+      cfg.callouts.forEach((c) => {
+        leaderEls[c.group] = stage.querySelector(`[data-leader-group="${c.group}"]`);
+        dotEls[c.group] = stage.querySelector(`[data-dot-group="${c.group}"]`);
+      });
+
+      const modeBtns = stage.querySelectorAll('[data-p3d-mode]');
+      const labelBtns = rootEl.querySelectorAll('[data-label-group]');
+
+      // Per-layer elastic spring physics state (coordinates in % of stage width/height)
+      const layerState = {};
+      cfg.layers.forEach((l) => {
+        layerState[l.id] = { dragX: 0, dragY: 0, velX: 0, velY: 0, tx: 0, ty: 0 };
+      });
+
+      function pointInPolygon(px, py, poly) {
+        if (!poly || poly.length < 3) return false;
+        let inside = false;
+        for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          const xi = poly[i][0], yi = poly[i][1];
+          const xj = poly[j][0], yj = poly[j][1];
+          const intersect = ((yi > py) !== (yj > py)) &&
+            (px < ((xj - xi) * (py - yi)) / (yj - yi) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function getStageCoordsPct(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * 100;
+        const y = ((clientY - rect.top) / rect.height) * 100;
+        return { x, y, nx: Math.max(0, Math.min(1, x / 100)), ny: Math.max(0, Math.min(1, y / 100)) };
+      }
+
+      function hitTestLayer(pxPct, pyPct) {
+        // Test front-to-back (reverse painter's order) with current visual shift applied
+        const canvasOffsetX = window.innerWidth <= 640 ? 10 : 0;
+        for (let i = cfg.layers.length - 1; i >= 0; i--) {
+          const l = cfg.layers[i];
+          const st = layerState[l.id];
+          const localX = pxPct - canvasOffsetX - st.tx;
+          const localY = pyPct - st.ty;
+          if (pointInPolygon(localX, localY, l.hitPoly)) {
+            return l;
+          }
+        }
+        return null;
+      }
+
+      let isExplodedMode = true;
+      let targetSpread = cfg.baseSpread;
+      let currentSpread = cfg.baseSpread;
+      let targetPx = 0;
+      let targetPy = 0;
+      let currentPx = 0;
+      let currentPy = 0;
+      let activeGroup = null;
+      let labelLockedGroup = null;
+      let hoverLayerId = null;
+      let draggingLayerId = null;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragOriginX = 0;
+      let dragOriginY = 0;
+      let dragPullX = 0;
+      let dragPullY = 0;
+      let rafId = null;
+      let dead = false;
+      const startTime = performance.now();
+      let lastNow = startTime;
+
+      function rubberBand(raw, maxPull) {
+        return maxPull * Math.tanh(raw / maxPull);
+      }
+
+      function setMode(mode) {
+        isExplodedMode = mode === 'exploded';
+        targetSpread = isExplodedMode ? cfg.baseSpread : 0.0;
+        modeBtns.forEach((b) => {
+          const active = b.getAttribute('data-p3d-mode') === mode;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function setHighlight(group) {
+        activeGroup = group;
+        cfg.layers.forEach((l) => {
+          const el = layerEls[l.id];
+          if (!el) return;
+          el.classList.toggle('is-active', Boolean(group) && l.group === group);
+          el.classList.toggle('is-dimmed', Boolean(group) && l.group !== group);
+        });
+        cfg.callouts.forEach((c) => {
+          const isAct = c.group === group;
+          if (leaderEls[c.group]) leaderEls[c.group].classList.toggle('is-active', isAct);
+          if (dotEls[c.group]) dotEls[c.group].classList.toggle('is-active', isAct);
+        });
+        labelBtns.forEach((b) => {
+          b.classList.toggle('is-active', b.getAttribute('data-label-group') === group);
+        });
+      }
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setMode(btn.getAttribute('data-p3d-mode'));
+        });
+      });
+
+      labelBtns.forEach((btn) => {
+        const grp = btn.getAttribute('data-label-group');
+        btn.addEventListener('mouseenter', () => {
+          if (draggingLayerId) return;
+          labelLockedGroup = grp;
+          setHighlight(grp);
+        });
+        btn.addEventListener('mouseleave', () => {
+          if (draggingLayerId) return;
+          labelLockedGroup = null;
+          setHighlight(null);
+        });
+        btn.addEventListener('focus', () => {
+          if (draggingLayerId) return;
+          labelLockedGroup = grp;
+          setHighlight(grp);
+        });
+        btn.addEventListener('blur', () => {
+          if (draggingLayerId) return;
+          labelLockedGroup = null;
+          setHighlight(null);
+        });
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          labelLockedGroup = activeGroup === grp ? null : grp;
+          setHighlight(labelLockedGroup);
+        });
+      });
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.portal3d-toolbar') || e.target.closest('.portal3d-label')) return;
+        const pt = getStageCoordsPct(e.clientX, e.clientY);
+        const hit = hitTestLayer(pt.x, pt.y);
+        if (!hit) return;
+        e.preventDefault();
+        draggingLayerId = hit.id;
+        dragStartX = pt.x;
+        dragStartY = pt.y;
+        dragOriginX = layerState[hit.id].dragX;
+        dragOriginY = layerState[hit.id].dragY;
+        dragPullX = dragOriginX;
+        dragPullY = dragOriginY;
+        stage.classList.add('is-grabbing');
+        stage.classList.remove('is-hover-part');
+        if (layerEls[hit.id]) layerEls[hit.id].classList.add('is-dragging');
+        setHighlight(hit.group);
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch (err) {
+          // Ignore if synthetic event lacks active pointer
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (draggingLayerId) {
+          const pt = getStageCoordsPct(e.clientX, e.clientY);
+          const rawX = dragOriginX + (pt.x - dragStartX);
+          const rawY = dragOriginY + (pt.y - dragStartY);
+          dragPullX = rubberBand(rawX, 26);
+          dragPullY = rubberBand(rawY, 26);
+          return;
+        }
+        if (e.target.closest('.portal3d-toolbar') || e.target.closest('.portal3d-label')) {
+          stage.classList.remove('is-hover-part');
+          return;
+        }
+        const pt = getStageCoordsPct(e.clientX, e.clientY);
+        const hit = hitTestLayer(pt.x, pt.y);
+        hoverLayerId = hit ? hit.id : null;
+        stage.classList.toggle('is-hover-part', Boolean(hit));
+
+        if (!labelLockedGroup) {
+          setHighlight(hit ? hit.group : null);
+        }
+
+        // Only expand/contract gap when gliding over open background or gently while hovering
+        if (!hit) {
+          targetSpread = 0.04 + pt.nx * 0.96;
+          isExplodedMode = targetSpread > 0.14;
+          modeBtns.forEach((b) => {
+            const want = isExplodedMode ? 'exploded' : 'assembled';
+            const active = b.getAttribute('data-p3d-mode') === want;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+        }
+        targetPx = (pt.nx - 0.5) * 1.4;
+        targetPy = (pt.ny - 0.5) * 1.1;
+      });
+
+      function endDrag(e) {
+        if (!draggingLayerId) return;
+        const id = draggingLayerId;
+        draggingLayerId = null;
+        stage.classList.remove('is-grabbing');
+        if (layerEls[id]) layerEls[id].classList.remove('is-dragging');
+        if (e && e.pointerId !== undefined) {
+          try {
+            stage.releasePointerCapture(e.pointerId);
+          } catch (err) {
+            // Ignore
+          }
+        }
+        const pt = e ? getStageCoordsPct(e.clientX, e.clientY) : null;
+        const hit = pt ? hitTestLayer(pt.x, pt.y) : null;
+        hoverLayerId = hit ? hit.id : null;
+        stage.classList.toggle('is-hover-part', Boolean(hit));
+        if (!labelLockedGroup) {
+          setHighlight(hit ? hit.group : null);
+        }
+      }
+
+      stage.addEventListener('pointerup', endDrag);
+      stage.addEventListener('pointercancel', endDrag);
+
+      stage.addEventListener('pointerleave', () => {
+        if (draggingLayerId) return;
+        hoverLayerId = null;
+        stage.classList.remove('is-hover-part');
+        targetSpread = isExplodedMode ? cfg.baseSpread : 0.0;
+        targetPx = 0;
+        targetPy = 0;
+        if (!labelLockedGroup) {
+          setHighlight(null);
+        }
+      });
+
+      function tick(now) {
+        if (dead) return;
+        const dt = Math.min(0.032, Math.max(0.004, (now - lastNow) * 0.001));
+        lastNow = now;
+        const t = (now - startTime) * 0.001;
+        const ease = reducedMotion ? 0.35 : 0.12;
+        currentSpread += (targetSpread - currentSpread) * ease;
+        currentPx += (targetPx - currentPx) * ease;
+        currentPy += (targetPy - currentPy) * ease;
+
+        const positions = {};
+        cfg.layers.forEach((l) => {
+          const el = layerEls[l.id];
+          if (!el) return;
+          const st = layerState[l.id];
+          const isDragged = draggingLayerId === l.id;
+
+          // Spring-damper physics: weighted follow while dragged, elastic overshoot return on release
+          if (isDragged) {
+            const kDrag = reducedMotion ? 500 : 360;
+            const cDrag = reducedMotion ? 44 : 26;
+            const ax = (dragPullX - st.dragX) * kDrag - st.velX * cDrag;
+            const ay = (dragPullY - st.dragY) * kDrag - st.velY * cDrag;
+            st.velX += ax * dt;
+            st.velY += ay * dt;
+            st.dragX += st.velX * dt;
+            st.dragY += st.velY * dt;
+          } else if (
+            Math.abs(st.dragX) > 0.01 || Math.abs(st.dragY) > 0.01 ||
+            Math.abs(st.velX) > 0.04 || Math.abs(st.velY) > 0.04
+          ) {
+            const kRet = reducedMotion ? 240 : 195;
+            const cRet = reducedMotion ? 31 : 13.5; // damping ratio ~0.48 -> lively elastic bounce
+            const ax = -st.dragX * kRet - st.velX * cRet;
+            const ay = -st.dragY * kRet - st.velY * cRet;
+            st.velX += ax * dt;
+            st.velY += ay * dt;
+            st.dragX += st.velX * dt;
+            st.dragY += st.velY * dt;
+          } else {
+            st.dragX = 0;
+            st.dragY = 0;
+            st.velX = 0;
+            st.velY = 0;
+          }
+
+          const hoverNudge = activeGroup === l.group && !isDragged ? 0.24 : 0.0;
+          const sp = currentSpread + hoverNudge;
+          const floatY = reducedMotion ? 0 : Math.sin(t * 1.35 + l.phase) * l.amp * (0.25 + 0.75 * Math.min(1, sp));
+          const parallax = (0.35 + l.amp) * 0.9;
+          const tx = l.dx * sp + currentPx * parallax + st.dragX;
+          const ty = l.dy * sp + floatY + currentPy * parallax + st.dragY;
+          st.tx = tx;
+          st.ty = ty;
+
+          const scaleStr = isDragged ? ' scale(1.022)' : '';
+          el.style.transform = `translate3d(${tx.toFixed(3)}%, ${ty.toFixed(3)}%, 0)${scaleStr}`;
+          positions[l.id] = { x: l.anchorX + tx, y: l.anchorY + ty };
+        });
+
+        cfg.callouts.forEach((c) => {
+          const pos = positions[c.layerId];
+          const line = leaderEls[c.group];
+          const dot = dotEls[c.group];
+          if (!pos || !line || !dot) return;
+          const tx = pos.x * 6.0;
+          const ty = pos.y * 4.0;
+          const lx = 70.0 * 6.0;
+          const ly = c.labelY * 4.0;
+          line.setAttribute('x1', tx.toFixed(1));
+          line.setAttribute('y1', ty.toFixed(1));
+          line.setAttribute('x2', lx.toFixed(1));
+          line.setAttribute('y2', ly.toFixed(1));
+          dot.setAttribute('cx', tx.toFixed(1));
+          dot.setAttribute('cy', ty.toFixed(1));
+        });
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      rafId = requestAnimationFrame(tick);
+      return () => {
+        dead = true;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
+    }
+
+    function renderCase() {
+      if (cleanup3D) {
+        cleanup3D();
+        cleanup3D = null;
+      }
+      const data = pricingCases[activeCaseIdx];
+      if (!data) return;
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (summaryEl) summaryEl.textContent = data.summary;
+      if (totalEl) totalEl.textContent = data.total;
+
+      breakdownEl.innerHTML = data.parts
+        .map(
+          (part) => `
+          <div class="cost-row">
+            <div class="cost-row-info">
+              <div class="cost-row-name">${escapeHtml(part.key)}</div>
+              <div class="cost-row-desc">${escapeHtml(part.desc)}</div>
+            </div>
+            <div class="cost-row-price">${escapeHtml(part.price)}</div>
+          </div>`
+        )
+        .join('');
+
+      let stageMarkup = '';
+      if (activeStage === 'finished') {
+        stageMarkup = `
+          <figure class="stage-figure">
+            <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.title)}">
+              <div class="stage-media"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
+            </button>
+            <figcaption class="stage-caption">${escapeHtml(data.finishedCaption)}</figcaption>
+          </figure>`;
+      } else if (activeStage === 'workshop') {
+        stageMarkup = `
+          <figure class="stage-figure">
+            <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.workshopCaption)}">
+              <div class="stage-media"><img src="${escapeHtml(data.workshopImg)}" alt="${escapeHtml(data.workshopCaption)}"></div>
+            </button>
+            <figcaption class="stage-caption">${escapeHtml(data.workshopCaption)}</figcaption>
+          </figure>`;
+      } else if (activeStage === 'cad') {
+        stageMarkup = `
+          <figure class="stage-figure">
+            <div class="stage-media stage-media--svg">${data.cadSvg}</div>
+            <figcaption class="stage-caption">${escapeHtml(data.cadCaption)}</figcaption>
+          </figure>`;
+      } else if (data.interactive3d) {
+        stageMarkup = `
+          <figure class="stage-figure">
+            <div class="stage-media stage-media--interactive3d" data-p3d-mount></div>
+            <figcaption class="stage-caption">${escapeHtml(data.model3dCaption)}</figcaption>
+          </figure>`;
+      } else {
+        stageMarkup = `
+          <figure class="stage-figure">
+            <div class="stage-media stage-media--svg">${data.model3dSvg}</div>
+            <figcaption class="stage-caption">${escapeHtml(data.model3dCaption)}</figcaption>
+          </figure>`;
+      }
+      stageEl.innerHTML = stageMarkup;
+
+      const p3dMount = stageEl.querySelector('[data-p3d-mount]');
+      if (p3dMount && data.interactive3d) {
+        cleanup3D = mountInteractive3D(p3dMount, data.interactive3d);
+      }
+
+      const zoomBtn = stageEl.querySelector('[data-stage-zoom]');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          const isFinished = activeStage === 'finished';
+          openLightbox([
+            {
+              img: isFinished ? data.finishedImg : data.workshopImg,
+              title: data.title,
+              material: isFinished ? data.finishedCaption : data.workshopCaption,
+              details: ''
+            }
+          ], 0);
+        });
+      }
+    }
+
+    tabsEl.querySelectorAll('[data-case-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCaseIdx = Number(btn.getAttribute('data-case-idx'));
+        tabsEl.querySelectorAll('[data-case-idx]').forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        renderCase();
+      });
+    });
+
+    if (stageTabsEl) {
+      stageTabsEl.querySelectorAll('[data-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeStage = btn.getAttribute('data-stage');
+          stageTabsEl.querySelectorAll('[data-stage]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          renderCase();
+        });
+      });
+    }
+
+    renderCase();
+  }
+
+  /* ------------------------------------------------------------------------
+   * 5. Lightbox modal
+   * ---------------------------------------------------------------------- */
+  let lightboxEl = null;
+
+  function ensureLightbox() {
+    if (lightboxEl) return lightboxEl;
+    const div = document.createElement('div');
+    div.className = 'lightbox';
+    div.setAttribute('role', 'dialog');
+    div.setAttribute('aria-modal', 'true');
+    div.setAttribute('aria-label', 'Просмотр фотографии');
+    div.hidden = true;
+    div.innerHTML = `
+      <div class="lightbox-backdrop" data-lb-close></div>
+      <div class="lightbox-panel">
+        <button type="button" class="lightbox-close" data-lb-close aria-label="Закрыть просмотр">&times;</button>
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav lightbox-prev" data-lb-prev aria-label="Предыдущее фото">&#8592;</button>
+          <img class="lightbox-img" src="" alt="">
+          <button type="button" class="lightbox-nav lightbox-next" data-lb-next aria-label="Следующее фото">&#8594;</button>
+        </div>
+        <div class="lightbox-footer">
+          <div class="lightbox-title"></div>
+          <div class="lightbox-meta"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(div);
+
+    div.querySelectorAll('[data-lb-close]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+    });
+    div.querySelector('[data-lb-prev]').addEventListener('click', () => stepLightbox(-1));
+    div.querySelector('[data-lb-next]').addEventListener('click', () => stepLightbox(1));
+
+    document.addEventListener('keydown', (e) => {
+      if (div.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    lightboxEl = div;
+    return div;
+  }
+
+  function updateLightbox() {
+    const lb = ensureLightbox();
+    const item = currentLightboxList[currentLightboxIndex];
+    if (!item) return;
+    const img = lb.querySelector('.lightbox-img');
+    img.src = item.img;
+    img.alt = item.title || '';
+    lb.querySelector('.lightbox-title').textContent = item.title || '';
+    const metaParts = [item.material, item.details].filter(Boolean);
+    lb.querySelector('.lightbox-meta').textContent = metaParts.join(' · ');
+
+    const multi = currentLightboxList.length > 1;
+    lb.querySelector('[data-lb-prev]').hidden = !multi;
+    lb.querySelector('[data-lb-next]').hidden = !multi;
+  }
+
+  function openLightbox(list, index) {
+    if (!list || !list.length) return;
+    currentLightboxList = list;
+    currentLightboxIndex = Math.max(0, Math.min(index, list.length - 1));
+    const lb = ensureLightbox();
+    updateLightbox();
+    lb.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  function stepLightbox(delta) {
+    if (currentLightboxList.length <= 1) return;
+    currentLightboxIndex = (currentLightboxIndex + delta + currentLightboxList.length) % currentLightboxList.length;
+    updateLightbox();
+  }
+
+  /* ------------------------------------------------------------------------
+   * 6. Callback Modal
+   * ---------------------------------------------------------------------- */
+  function initCallbackModal() {
+    const modal = document.querySelector('[data-callback-modal]');
+    if (!modal) return;
+
+    const form = modal.querySelector('form');
+    const feedback = modal.querySelector('[data-callback-feedback]');
+
+    const open = () => {
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      if (feedback) feedback.hidden = true;
+      const firstInput = modal.querySelector('input');
+      if (firstInput) setTimeout(() => firstInput.focus(), 40);
+    };
+
+    const close = () => {
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+    };
+
+    document.querySelectorAll('[data-open-callback]').forEach((btn) => {
+      btn.addEventListener('click', open);
+    });
+
+    modal.querySelectorAll('[data-close-callback]').forEach((el) => {
+      el.addEventListener('click', close);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.hidden && e.key === 'Escape') close();
+    });
+
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phoneInput = form.querySelector('input[type="tel"]');
+        const phone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+        if (phone.length < 10) {
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.className = 'form-feedback is-error';
+            feedback.textContent = 'Пожалуйста, укажите номер телефона (минимум 10 цифр).';
+          }
+          return;
+        }
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.className = 'form-feedback is-ok';
+          feedback.textContent = 'Заявка на звонок сохранена в демо-режиме. После запуска сюда будет подключена отправка в мессенджер или на почту.';
+        }
+        form.reset();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+   * 7. Project Inquiry Form with Photo-Reference Upload & Previews
+   * ---------------------------------------------------------------------- */
+  function initInquiryForm() {
+    const form = document.querySelector('[data-inquiry-form]');
+    if (!form) return;
+
+    const dropzone = form.querySelector('[data-dropzone]');
+    const fileInput = form.querySelector('[data-file-input]');
+    const previewList = form.querySelector('[data-file-previews]');
+    const feedback = form.querySelector('[data-inquiry-feedback]');
+
+    let selectedFiles = [];
+
+    function renderPreviews() {
+      if (!previewList) return;
+      previewList.innerHTML = '';
+      selectedFiles.forEach((entry, idx) => {
+        const card = document.createElement('div');
+        card.className = 'upload-thumb';
+        card.innerHTML = `
+          <img src="${entry.url}" alt="${escapeHtml(entry.file.name)}">
+          <button type="button" class="upload-remove" data-remove-idx="${idx}" aria-label="Удалить фото">&times;</button>
+        `;
+        card.querySelector('[data-remove-idx]').addEventListener('click', () => {
+          URL.revokeObjectURL(entry.url);
+          selectedFiles.splice(idx, 1);
+          renderPreviews();
+        });
+        previewList.appendChild(card);
+      });
+    }
+
+    function addFiles(fileList) {
+      const incoming = Array.from(fileList || []).filter((f) => f.type.startsWith('image/'));
+      const slotsLeft = Math.max(0, 6 - selectedFiles.length);
+      incoming.slice(0, slotsLeft).forEach((file) => {
+        selectedFiles.push({ file, url: URL.createObjectURL(file) });
+      });
+      renderPreviews();
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', () => {
+        addFiles(fileInput.files);
+        fileInput.value = '';
+      });
+    }
+
+    if (dropzone && fileInput) {
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('is-dragover');
+        });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        addFiles(e.dataTransfer.files);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contact = form.querySelector('input[name="contact"]');
+      const idea = form.querySelector('textarea[name="idea"]');
+      if (!contact || contact.value.trim().length < 5) {
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'Укажите телефон или ник в мессенджере для обратной связи.';
+        }
+        return;
+      }
+      if (!idea || idea.value.trim().length < 8) {
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'Коротко опишите изделие, которое вы хотите обсудить.';
+        }
+        return;
+      }
+      const photosText = selectedFiles.length
+        ? ` Прикреплено фото-референсов: ${selectedFiles.length}.`
+        : '';
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = 'form-feedback is-ok';
+        feedback.textContent = `Черновик заявки принят (демо-режим).${photosText} При переносе на Google Sites эту форму можно подключить к Google Формам или Telegram.`;
+      }
+      form.reset();
+      selectedFiles.forEach((entry) => URL.revokeObjectURL(entry.url));
+      selectedFiles = [];
+      renderPreviews();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initHeader();
+    initPortfolio();
+    initOnyxToggle();
+    initPricingCases();
+    initCallbackModal();
+    initInquiryForm();
+  });
+})();

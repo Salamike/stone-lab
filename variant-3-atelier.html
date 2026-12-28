@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лаборатория природного камня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/variant-3.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-cms="brand_name" data-cms-label="Название мастерской">Лаборатория природного камня</a>
+      <nav class="site-nav" data-nav aria-label="Основная навигация">
+        <a href="#about">О мастере</a>
+        <a href="#works">Работы</a>
+        <a href="#pricing">Цена</a>
+        <a href="#contacts">Контакты</a>
+        <button type="button" class="header-cta" data-open-callback>Обратный звонок</button>
+      </nav>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Открыть меню">Меню</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-top">
+        <h1 data-cms="hero_title" data-cms-label="Главный заголовок">Камины и изделия из натурального камня под ваш интерьер</h1>
+        <p class="hero-lead" data-cms="hero_lead" data-cms-label="Подзаголовок первого экрана">Проектируем и изготавливаем индивидуальные камины, световые панно из оникса, столешницы и уличные элементы с полным монтажом.</p>
+        <a href="#pricing" class="btn-primary" data-cms="hero_cta" data-cms-label="Кнопка на первом экране">Разобраться в цене</a>
+      </div>
+      <div class="hero-stage">
+        <img src="assets/img/classic-corner-beige.jpg" alt="Угловой мраморный камин, точно вписанный в эркерную стену гостиной">
+      </div>
+    </section>
+
+    <section id="about" class="section section--alt">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy">
+            <h2 data-cms="about_title" data-cms-label="О мастере: заголовок">Индивидуальный расчет вместо типового каталога</h2>
+            <p data-cms="about_p1" data-cms-label="О мастере: абзац 1">В частном интерьере редко подходят стандартные размеры: где-то мешает лестница, где-то нужно вписать топку под телевизор или вывести короб до самого потолка. Поэтому каждое изделие проектируется с нуля.</p>
+            <p data-cms="about_p2" data-cms-label="О мастере: абзац 2">Работаем напрямую без менеджеров: заказчик общается с мастером, который лично отвечает за замеры, раскрой камня, сборку в цехе и сдачу готового объекта.</p>
+            <div class="about-principles">
+              <div class="principle-row">
+                <div class="principle-label" data-cms="principle_1_label" data-cms-label="Преимущество 1: название">Прямой контакт</div>
+                <div class="principle-text" data-cms="principle_1_text" data-cms-label="Преимущество 1: описание">Обсуждаете чертеж, рисунок плит и технические узлы напрямую с исполнителем.</div>
+              </div>
+              <div class="principle-row">
+                <div class="principle-label" data-cms="principle_2_label" data-cms-label="Преимущество 2: название">Проверенные узлы</div>
+                <div class="principle-text" data-cms="principle_2_text" data-cms-label="Преимущество 2: описание">Конвекционные зазоры, запилы под 45°, скрытое крепление панно и тест подсветки до выезда.</div>
+              </div>
+              <div class="principle-row">
+                <div class="principle-label" data-cms="principle_3_label" data-cms-label="Преимущество 3: название">Широкий профиль</div>
+                <div class="principle-text" data-cms="principle_3_text" data-cms-label="Преимущество 3: описание">Каминные порталы всех стилей, оникс со светом, кухни, ванные комнаты, крыльца и фонтаны.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-media">
+            <button type="button" class="photo-btn" data-zoom-img="assets/img/master-showroom.jpg" data-zoom-title="Выставочные порталы" data-zoom-meta="Сравнение разных пород мрамора и типов топок">
+              <div class="photo-frame photo-frame--landscape">
+                <img src="assets/img/master-showroom.jpg" alt="Мастер возле трех готовых мраморных порталов в шоуруме">
+              </div>
+              <div class="photo-caption" data-cms="about_caption_1" data-cms-label="Подпись к фото мастера">Мастер рядом с тремя реализованными порталами из разных пород мрамора.</div>
+            </button>
+            <button type="button" class="photo-btn" data-zoom-img="assets/img/workshop-beige-carved.jpg" data-zoom-title="Детали в мастерской" data-zoom-meta="Ручная сборка светлого портала с резьбой">
+              <div class="photo-frame photo-frame--portrait">
+                <img src="assets/img/workshop-beige-carved.jpg" alt="Бежевый резной мраморный портал на струбцинах в цехе">
+              </div>
+              <div class="photo-caption" data-cms="about_caption_2" data-cms-label="Подпись к фото из цеха">Сборка портала на струбцинах перед чистовой полировкой.</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-cms="works_title" data-cms-label="Портфолио: заголовок">Портфолио выполненных работ</h2>
+          <p class="section-intro" data-cms="works_intro" data-cms-label="Портфолио: описание">Фильтруйте проекты по назначению или просматривайте общий архив. Каждое изображение можно открыть крупно.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Категории работ" data-portfolio-tabs></div>
+        <div class="portfolio-grid" data-portfolio-grid></div>
+
+        <div class="portfolio-actions">
+          <button type="button" class="btn-secondary-text" data-portfolio-more>Показать весь архив</button>
+        </div>
+
+        <div class="onyx-feature" data-onyx-toggle>
+          <div class="onyx-stage">
+            <img src="assets/img/hero-onyx-unlit.jpg" alt="Панно из натурального оникса без подсветки">
+            <img class="onyx-img-lit is-visible" data-onyx-lit src="assets/img/hero-onyx-lit.jpg" alt="Панно из натурального оникса с включенной подсветкой">
+          </div>
+          <div class="onyx-controls">
+            <h3 data-cms="onyx_title" data-cms-label="Блок оникса: заголовок">Интерактивный пример подсветки оникса</h3>
+            <p data-cms="onyx_text" data-cms-label="Блок оникса: описание">Сравните реальную стену из четырех сопряженных слэбов в дневном свете и при включенной светодиодной матрице.</p>
+            <div class="segmented" role="group" aria-label="Переключение подсветки оникса">
+              <button type="button" data-onyx-mode="off" aria-pressed="false">Дневной вид</button>
+              <button type="button" class="is-active" data-onyx-mode="on" aria-pressed="true">С подсветкой</button>
+            </div>
+            <p class="onyx-state-text" data-onyx-state-text>Подсветка включена: видна внутренняя структура оникса</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section section--alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-cms="pricing_title" data-cms-label="Цена: заголовок">Принцип ценообразования и примеры проектов</h2>
+          <p class="section-intro" data-cms="pricing_intro" data-cms-label="Цена: описание">Чтобы не перегружать сайт сотнями карточек, мы показываем саму формулу и три показательных кейса: с чертежами, 3D-схемами и фото из цеха.</p>
+        </div>
+
+        <div class="formula-strip" aria-label="Формула ценообразования">
+          <div class="formula-part">
+            <span class="formula-title" data-cms="formula_1_title" data-cms-label="Формула 1: название">Модель и чертеж</span>
+            <span class="formula-note" data-cms="formula_1_note" data-cms-label="Формула 1: описание">Замеры, раскладка камня, чертежи и 3D-схема узлов</span>
+          </div>
+          <div class="formula-part">
+            <span class="formula-title" data-cms="formula_2_title" data-cms-label="Формула 2: название">Камень (Б)</span>
+            <span class="formula-note" data-cms="formula_2_note" data-cms-label="Формула 2: описание">Выбранная порода: мрамор, оникс, гранит или травертин</span>
+          </div>
+          <div class="formula-part">
+            <span class="formula-title" data-cms="formula_3_title" data-cms-label="Формула 3: название">Топка</span>
+            <span class="formula-note" data-cms="formula_3_note" data-cms-label="Формула 3: описание">Дровяная кассета, биотопливо или открытый очаг</span>
+          </div>
+          <div class="formula-part">
+            <span class="formula-title" data-cms="formula_4_title" data-cms-label="Формула 4: название">Работа цеха</span>
+            <span class="formula-note" data-cms="formula_4_note" data-cms-label="Формула 4: описание">Резка, резьба, подгонка под 45° и ручная полировка</span>
+          </div>
+          <div class="formula-part">
+            <span class="formula-title" data-cms="formula_5_title" data-cms-label="Формула 5: название">Доставка и монтаж</span>
+            <span class="formula-note" data-cms="formula_5_note" data-cms-label="Формула 5: описание">Логистика камня на пирамиде и сборка на объекте</span>
+          </div>
+          <div class="formula-part formula-part--result">
+            <span class="formula-title" data-cms="formula_6_title" data-cms-label="Формула 6: название">Итоговая стоимость</span>
+            <span class="formula-note" data-cms="formula_6_note" data-cms-label="Формула 6: описание">Считается индивидуально под конкретный проект</span>
+          </div>
+        </div>
+
+        <div class="case-tabs" role="tablist" aria-label="Примеры расчета проектов" data-case-tabs></div>
+
+        <div class="case-layout">
+          <div>
+            <div class="stage-tabs" role="tablist" aria-label="Вид проектных материалов" data-stage-tabs></div>
+            <div data-case-stage></div>
+          </div>
+          <div class="case-details">
+            <h3 data-case-title></h3>
+            <p class="case-summary" data-case-summary></p>
+            <div class="cost-table" data-case-breakdown></div>
+            <div class="cost-total">
+              <span>Ориентир для примера</span>
+              <span class="cost-total-value" data-case-total></span>
+            </div>
+            <p class="cost-disclaimer" data-cms="pricing_disclaimer" data-cms-label="Примечание к ценам">Все приведенные суммы демонстрационные. Точная смета составляется после выбора материала и замеров помещения.</p>
+          </div>
+        </div>
+
+        <div class="process-grid">
+          <button type="button" class="photo-btn" data-zoom-img="assets/img/workshop-white-carved.jpg" data-zoom-title="Сборка в цехе" data-zoom-meta="Белый мрамор, резной фриз и каннелюры">
+            <div class="photo-frame photo-frame--landscape">
+              <img src="assets/img/workshop-white-carved.jpg" alt="Резной белый портал на контрольной сборке в цехе">
+            </div>
+            <div class="photo-caption" data-cms="process_caption_1" data-cms-label="Подпись процесса 1">Контрольная сборка деталей на сухую до отправки клиенту.</div>
+          </button>
+          <button type="button" class="photo-btn" data-zoom-img="assets/img/workshop-brown-carved.jpg" data-zoom-title="Фрезеровка и резьба" data-zoom-meta="Мрамор Emperador, подгонка наличников">
+            <div class="photo-frame photo-frame--landscape">
+              <img src="assets/img/workshop-brown-carved.jpg" alt="Коричневый мраморный портал на сборке">
+            </div>
+            <div class="photo-caption" data-cms="process_caption_2" data-cms-label="Подпись процесса 2">Проверка точности запилов и симметрии резной вставки.</div>
+          </button>
+          <button type="button" class="photo-btn" data-zoom-img="assets/img/delivery-slab-trailer.jpg" data-zoom-title="Логистика камня" data-zoom-meta="Специальный прицеп-пирамида для слэбов">
+            <div class="photo-frame photo-frame--landscape">
+              <img src="assets/img/delivery-slab-trailer.jpg" alt="Перевозка слэба оникса на прицепе-пирамиде">
+            </div>
+            <div class="photo-caption" data-cms="process_caption_3" data-cms-label="Подпись процесса 3">Перевозка крупноформатных слэбов на пирамиде до цеха и объекта.</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-cms="contacts_title" data-cms-label="Контакты: заголовок">Заявка с фото-референсом</h2>
+          <p class="section-intro" data-cms="contacts_intro" data-cms-label="Контакты: описание">Прикрепите фото понравившегося изделия и опишите задачу своими словами. Мы свяжемся, чтобы обсудить материалы и ориентир бюджета.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p data-cms="contacts_note" data-cms-label="Контакты: пояснение">Контактные данные указаны как шаблон. Перед запуском подставим реальный номер, ссылки на мессенджеры и адрес мастерской.</p>
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-key">Телефон</div>
+                <div class="contact-val"><a href="tel:+79000000000" data-cms="contact_phone" data-cms-label="Телефон">+7 (900) 000-00-00</a></div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-key">Мессенджеры</div>
+                <div class="contact-val" data-cms="contact_messengers" data-cms-label="Мессенджеры">WhatsApp, Telegram по номеру телефона</div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-key">Мастерская</div>
+                <div class="contact-val" data-cms="contact_address" data-cms-label="Адрес мастерской">Город и адрес цеха (по записи)</div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-key">Часы работы</div>
+                <div class="contact-val" data-cms="contact_hours" data-cms-label="Часы работы">Ежедневно с 09:00 до 20:00</div>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn-secondary-text" data-open-callback>Заказать обратный звонок</button>
+            </div>
+          </div>
+
+          <form class="inquiry-form" data-inquiry-form novalidate>
+            <div class="field-group">
+              <label for="v3-name">Имя</label>
+              <input id="v3-name" name="name" type="text" placeholder="Как к вам обращаться">
+            </div>
+            <div class="field-group">
+              <label for="v3-contact">Телефон или мессенджер</label>
+              <input id="v3-contact" name="contact" type="text" placeholder="+7 (900) 000-00-00 или @username" required>
+            </div>
+            <div class="field-group">
+              <label for="v3-idea">Описание проекта</label>
+              <textarea id="v3-idea" name="idea" placeholder="Какое изделие нужно, размеры помещения или ниши, пожелания по камню" required></textarea>
+            </div>
+            <div class="field-group">
+              <label for="v3-files">Фото-референс или эскиз</label>
+              <div class="dropzone" data-dropzone>
+                <input id="v3-files" type="file" accept="image/*" multiple data-file-input>
+                <span class="dropzone-title">Перетащите изображения сюда или выберите на устройстве</span>
+                <span class="dropzone-hint">До 6 фото в форматах JPG, PNG или WebP</span>
+              </div>
+              <div class="upload-previews" data-file-previews></div>
+            </div>
+            <div>
+              <button type="submit" class="btn-primary">Отправить заявку</button>
+            </div>
+            <div class="form-feedback" data-inquiry-feedback hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-cms="footer_text" data-cms-label="Текст в подвале">Лаборатория природного камня. Черновик для согласования.</span>
+      <div class="footer-links">
+        <a href="variants.html">Все варианты</a>
+        <a href="#about">О мастере</a>
+        <a href="#works">Работы</a>
+        <a href="#pricing">Цена</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" data-callback-modal hidden role="dialog" aria-modal="true" aria-labelledby="cb-title-v3">
+    <div class="modal-backdrop" data-close-callback></div>
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-callback aria-label="Закрыть окно">&times;</button>
+      <h3 id="cb-title-v3">Обратный звонок</h3>
+      <p class="modal-desc">Оставьте номер телефона, и мы перезвоним, чтобы обсудить задачу и материалы.</p>
+      <form class="inquiry-form" novalidate>
+        <div class="field-group">
+          <label for="cb-name-v3">Имя</label>
+          <input id="cb-name-v3" type="text" placeholder="Ваше имя">
+        </div>
+        <div class="field-group">
+          <label for="cb-phone-v3">Телефон</label>
+          <input id="cb-phone-v3" type="tel" placeholder="+7 (900) 000-00-00" required>
+        </div>
+        <button type="submit" class="btn-primary">Жду звонка</button>
+        <div class="form-feedback" data-callback-feedback hidden></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/portfolio-data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/cms.js"></script>
+</body>
+</html>
