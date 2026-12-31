@@ -83,7 +83,7 @@
           (item, index) => `
           <figure class="work-item work-item--${escapeHtml(item.aspect)}" data-index="${index}">
             <button type="button" class="work-trigger" data-open-lightbox="${index}" aria-label="Открыть фото: ${escapeHtml(item.title)}">
-              <div class="work-media">
+              <div class="work-media" data-crop-id="work:${escapeHtml(item.id)}" data-crop-ratio="1.3333">
                 <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">
               </div>
               <figcaption class="work-caption">
@@ -108,6 +108,10 @@
 
       grid.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
+          if (e.target.closest('.cms-crop-trigger')) {
+            e.preventDefault();
+            return;
+          }
           if (document.body.classList.contains('cms-editing') && e.target.closest('.work-caption')) {
             e.preventDefault();
             return;
@@ -145,7 +149,11 @@
 
     // Standalone clickable photos (workshop, master, onyx highlight)
     document.querySelectorAll('[data-zoom-img]').forEach((el) => {
-      el.addEventListener('click', () => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('.cms-crop-trigger')) {
+          e.preventDefault();
+          return;
+        }
         const src = el.getAttribute('data-zoom-img');
         const title = el.getAttribute('data-zoom-title') || 'Работа мастерской';
         const details = el.getAttribute('data-zoom-meta') || '';

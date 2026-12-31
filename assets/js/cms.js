@@ -24,12 +24,14 @@ window.CMS_CONFIG = {
   let editActive = false;
   let hasUnsaved = false;
   let pendingPublishAfterToken = false;
-  let contentState = { texts: {}, cases: {}, portfolio: {} };
+  let contentState = { texts: {}, cases: {}, portfolio: {}, crops: {} };
   let toggleBtn = null;
   let editorBar = null;
   let statusEl = null;
   let publishBtn = null;
   let tokenModal = null;
+  let cropModal = null;
+  let cropSession = null;
 
   function safeGet(key) {
     try { return localStorage.getItem(key); } catch (err) { return null; }
@@ -67,7 +69,7 @@ window.CMS_CONFIG = {
         details: it.details || ''
       };
     });
-    return { texts, cases, portfolio };
+    return { texts, cases, portfolio, crops: {} };
   }
 
   function mergeState(base, patch) {
@@ -98,6 +100,20 @@ window.CMS_CONFIG = {
         const src = patch.portfolio[pid];
         if (!src) return;
         base.portfolio[pid] = Object.assign({}, base.portfolio[pid] || {}, src);
+      });
+    }
+    if (patch.crops && typeof patch.crops === 'object') {
+      base.crops = base.crops || {};
+      Object.keys(patch.crops).forEach((cid) => {
+        const c = patch.crops[cid];
+        if (c && typeof c === 'object' && typeof c.cx === 'number' && typeof c.cy === 'number' && typeof c.cw === 'number' && typeof c.ch === 'number') {
+          base.crops[cid] = {
+            cx: Number(c.cx),
+            cy: Number(c.cy),
+            cw: Number(c.cw),
+            ch: Number(c.ch)
+          };
+        }
       });
     }
     return base;
@@ -154,6 +170,334 @@ window.CMS_CONFIG = {
       if (!skipRerender && typeof window.rerenderPortfolio === 'function') {
         window.rerenderPortfolio();
       }
+    }
+
+    applyAllCrops();
+  }
+
+  /* ------------------------------------------------------------------------
+   * Preview crop / framing helpers
+   * ---------------------------------------------------------------------- */
+  function clampNum(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  function clearCropOnBox(box) {
+    if (!box) return;
+    box.classList.remove('is-cropped');
+    const img = box.querySelector('img');
+    if (!img) return;
+    img.style.width = '';
+    img.style.height = '';
+    img.style.left = '';
+    img.style.top = '';
+    img.style.transformOrigin = '';
+  }
+
+  function applyCropToBox(box, crop) {
+    if (!box) return;
+    const img = box.querySelector('img');
+    if (!img) return;
+    if (!crop || !crop.cw || !crop.ch) {
+      clearCropOnBox(box);
+      return;
+    }
+
+    const doApply = () => {
+      let cx = clampNum(crop.cx, 0, 1);
+      let cy = clampNum(crop.cy, 0, 1);
+      let cw = clampNum(crop.cw, 0.05, 1);
+      let ch = clampNum(crop.ch, 0.05, 1);
+
+      const natW = img.naturalWidth;
+      const natH = img.naturalHeight;
+      const rect = box.getBoundingClientRect();
+      if (natW > 0 && natH > 0 && rect.width > 0 && rect.height > 0) {
+        const natR = natW / natH;
+        const actualBoxR = rect.width / rect.height;
+        const cropVisualR = (cw * natR) / ch;
+        // Re-project around the saved focal center if responsive CSS changed the container aspect ratio (e.g. hero-stage on mobile)
+        if (Math.abs(cropVisualR - actualBoxR) / actualBoxR > 0.03) {
+          const midX = cx + cw / 2;
+          const midY = cy + ch / 2;
+          const savedBaseCw = natR >= actualBoxR ? actualBoxR / natR : 1;
+          const savedBaseCh = natR >= actualBoxR ? 1 : natR / actualBoxR;
+          const attrRatio = parseFloat(box.getAttribute('data-crop-ratio')) || actualBoxR;
+          const origMaxCw = natR >= attrRatio ? attrRatio / natR : 1;
+          const zoom = clampNum(origMaxCw / cw, 1, 3);
+          cw = savedBaseCw / zoom;
+          ch = savedBaseCh / zoom;
+          cx = clampNum(midX - cw / 2, 0, 1 - cw);
+          cy = clampNum(midY - ch / 2, 0, 1 - ch);
+        }
+      }
+
+      cx = clampNum(cx, 0, Math.max(0, 1 - cw));
+      cy = clampNum(cy, 0, Math.max(0, 1 - ch));
+
+      box.classList.add('is-cropped');
+      img.style.width = `${(100 / cw).toFixed(4)}%`;
+      img.style.height = `${(100 / ch).toFixed(4)}%`;
+      img.style.left = `${((-cx / cw) * 100).toFixed(4)}%`;
+      img.style.top = `${((-cy / ch) * 100).toFixed(4)}%`;
+      img.style.transformOrigin = `${((cx + cw / 2) * 100).toFixed(2)}% ${((cy + ch / 2) * 100).toFixed(2)}%`;
+    };
+
+    if (img.complete && img.naturalWidth > 0) {
+      doApply();
+    } else {
+      img.addEventListener('load', doApply, { once: true });
+    }
+  }
+
+  function applyAllCrops() {
+    const crops = (contentState && contentState.crops) || {};
+    document.querySelectorAll('[data-crop-id]').forEach((box) => {
+      const id = box.getAttribute('data-crop-id');
+      applyCropToBox(box, crops[id]);
+    });
+  }
+
+  function ratioLabel(ratio) {
+    const known = [
+      [2.3333, '21:9'],
+      [1.7778, '16:9'],
+      [1.5, '3:2'],
+      [1.3333, '4:3'],
+      [1.0, '1:1'],
+      [0.75, '3:4'],
+      [0.8, '4:5']
+    ];
+    for (const [val, lbl] of known) {
+      if (Math.abs(ratio - val) < 0.03) return lbl;
+    }
+    return ratio.toFixed(2);
+  }
+
+  function syncCropTriggers() {
+    document.querySelectorAll('[data-crop-id]').forEach((box) => {
+      let trig = box.querySelector('[data-crop-open]');
+      if (!editActive) {
+        if (trig) trig.remove();
+        return;
+      }
+      if (trig) return;
+      trig = document.createElement('span');
+      trig.className = 'cms-crop-trigger';
+      trig.setAttribute('data-crop-open', '');
+      trig.setAttribute('role', 'button');
+      trig.setAttribute('tabindex', '0');
+      trig.setAttribute('aria-label', 'Выбрать кадр превью');
+      trig.textContent = 'Кадр';
+
+      const activate = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const img = box.querySelector('img');
+        if (!img) return;
+        const id = box.getAttribute('data-crop-id');
+        const ratio = parseFloat(box.getAttribute('data-crop-ratio')) || 1.3333;
+        openCropModal(id, img.currentSrc || img.getAttribute('src'), ratio);
+      };
+
+      trig.addEventListener('click', activate);
+      trig.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') activate(e);
+      });
+      box.appendChild(trig);
+    });
+  }
+
+  function ensureCropModal() {
+    if (cropModal) return cropModal;
+    const div = document.createElement('div');
+    div.className = 'modal cms-crop-modal';
+    div.setAttribute('role', 'dialog');
+    div.setAttribute('aria-modal', 'true');
+    div.setAttribute('aria-labelledby', 'cms-crop-title');
+    div.hidden = true;
+    div.innerHTML = `
+      <div class="modal-backdrop" data-crop-close></div>
+      <div class="modal-panel">
+        <button type="button" class="modal-close" data-crop-close aria-label="Закрыть окно">&times;</button>
+        <h3 id="cms-crop-title">Кадрирование превью</h3>
+        <p class="modal-desc" data-crop-desc>Перетащите рамку и настройте масштаб. При открытии фото показывается целиком.</p>
+        <div class="cms-crop-stage-wrap">
+          <div class="cms-crop-stage" data-crop-stage>
+            <img src="" alt="Выбор области превью" data-crop-img draggable="false">
+            <div class="cms-crop-box" data-crop-box></div>
+          </div>
+        </div>
+        <div class="cms-crop-controls">
+          <label class="cms-crop-zoom">
+            <span>Масштаб</span>
+            <input type="range" min="1" max="3" step="0.02" value="1" data-crop-zoom>
+            <span class="cms-crop-zoom-val" data-crop-zoom-val>1.0×</span>
+          </label>
+          <div class="cms-crop-actions">
+            <button type="button" class="btn-primary" data-crop-apply>Применить</button>
+            <button type="button" class="cms-crop-btn-reset" data-crop-reset>Сбросить кадр</button>
+            <button type="button" class="btn-secondary-text" data-crop-close>Отмена</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(div);
+
+    const imgEl = div.querySelector('[data-crop-img]');
+    const stageEl = div.querySelector('[data-crop-stage]');
+    const boxEl = div.querySelector('[data-crop-box]');
+    const zoomEl = div.querySelector('[data-crop-zoom]');
+    const zoomValEl = div.querySelector('[data-crop-zoom-val]');
+
+    function renderBox() {
+      if (!cropSession) return;
+      const { cx, cy, cw, ch, zoom } = cropSession;
+      boxEl.style.left = `${(cx * 100).toFixed(3)}%`;
+      boxEl.style.top = `${(cy * 100).toFixed(3)}%`;
+      boxEl.style.width = `${(cw * 100).toFixed(3)}%`;
+      boxEl.style.height = `${(ch * 100).toFixed(3)}%`;
+      zoomValEl.textContent = `${zoom.toFixed(1)}×`;
+      zoomEl.value = String(zoom);
+    }
+
+    function close() {
+      div.hidden = true;
+      document.body.classList.remove('modal-open');
+      cropSession = null;
+    }
+
+    div.querySelectorAll('[data-crop-close]').forEach((el) => el.addEventListener('click', close));
+
+    document.addEventListener('keydown', (e) => {
+      if (!div.hidden && e.key === 'Escape') close();
+    });
+
+    zoomEl.addEventListener('input', () => {
+      if (!cropSession) return;
+      const nextZoom = clampNum(parseFloat(zoomEl.value) || 1, 1, 3);
+      const midX = cropSession.cx + cropSession.cw / 2;
+      const midY = cropSession.cy + cropSession.ch / 2;
+      const nextCw = cropSession.maxCw / nextZoom;
+      const nextCh = cropSession.maxCh / nextZoom;
+      cropSession.zoom = nextZoom;
+      cropSession.cw = nextCw;
+      cropSession.ch = nextCh;
+      cropSession.cx = clampNum(midX - nextCw / 2, 0, Math.max(0, 1 - nextCw));
+      cropSession.cy = clampNum(midY - nextCh / 2, 0, Math.max(0, 1 - nextCh));
+      renderBox();
+    });
+
+    let dragState = null;
+
+    boxEl.addEventListener('pointerdown', (e) => {
+      if (!cropSession) return;
+      e.preventDefault();
+      const rect = stageEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      dragState = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        originCx: cropSession.cx,
+        originCy: cropSession.cy,
+        stageW: rect.width,
+        stageH: rect.height
+      };
+      boxEl.classList.add('is-dragging');
+      try { boxEl.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    boxEl.addEventListener('pointermove', (e) => {
+      if (!dragState || !cropSession) return;
+      const dx = (e.clientX - dragState.startX) / dragState.stageW;
+      const dy = (e.clientY - dragState.startY) / dragState.stageH;
+      cropSession.cx = clampNum(dragState.originCx + dx, 0, Math.max(0, 1 - cropSession.cw));
+      cropSession.cy = clampNum(dragState.originCy + dy, 0, Math.max(0, 1 - cropSession.ch));
+      renderBox();
+    });
+
+    const endDrag = () => {
+      if (!dragState) return;
+      boxEl.classList.remove('is-dragging');
+      try { boxEl.releasePointerCapture(dragState.pointerId); } catch (err) {}
+      dragState = null;
+    };
+    boxEl.addEventListener('pointerup', endDrag);
+    boxEl.addEventListener('pointercancel', endDrag);
+
+    div.querySelector('[data-crop-apply]').addEventListener('click', () => {
+      if (!cropSession) return;
+      contentState.crops = contentState.crops || {};
+      contentState.crops[cropSession.id] = {
+        cx: Number(cropSession.cx.toFixed(4)),
+        cy: Number(cropSession.cy.toFixed(4)),
+        cw: Number(cropSession.cw.toFixed(4)),
+        ch: Number(cropSession.ch.toFixed(4))
+      };
+      applyAllCrops();
+      saveDraft();
+      close();
+    });
+
+    div.querySelector('[data-crop-reset]').addEventListener('click', () => {
+      if (!cropSession) return;
+      if (contentState.crops && cropSession.id in contentState.crops) {
+        delete contentState.crops[cropSession.id];
+      }
+      applyAllCrops();
+      saveDraft();
+      close();
+    });
+
+    div._renderBox = renderBox;
+    div._imgEl = imgEl;
+    cropModal = div;
+    return div;
+  }
+
+  function openCropModal(cropId, imgSrc, aspectRatio) {
+    const modal = ensureCropModal();
+    const imgEl = modal._imgEl;
+    const descEl = modal.querySelector('[data-crop-desc]');
+    const ratio = aspectRatio || 1.3333;
+    descEl.textContent = `Формат превью ${ratioLabel(ratio)}. Перетащите рамку и настройте масштаб. При открытии фото показывается целиком.`;
+
+    const initSession = () => {
+      const natW = imgEl.naturalWidth || 4;
+      const natH = imgEl.naturalHeight || 3;
+      const natR = natW / natH;
+      const maxCw = natR >= ratio ? ratio / natR : 1;
+      const maxCh = natR >= ratio ? 1 : natR / ratio;
+
+      const existing = contentState.crops && contentState.crops[cropId];
+      let cx, cy, cw, ch, zoom;
+      if (existing && existing.cw && existing.ch) {
+        zoom = clampNum(maxCw / existing.cw, 1, 3);
+        cw = maxCw / zoom;
+        ch = maxCh / zoom;
+        cx = clampNum(existing.cx, 0, Math.max(0, 1 - cw));
+        cy = clampNum(existing.cy, 0, Math.max(0, 1 - ch));
+      } else {
+        zoom = 1;
+        cw = maxCw;
+        ch = maxCh;
+        cx = (1 - cw) / 2;
+        cy = (1 - ch) / 2;
+      }
+
+      cropSession = { id: cropId, ratio, maxCw, maxCh, zoom, cx, cy, cw, ch };
+      modal._renderBox();
+    };
+
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+
+    if (imgEl.getAttribute('src') === imgSrc && imgEl.complete && imgEl.naturalWidth > 0) {
+      initSession();
+    } else {
+      imgEl.onload = initSession;
+      imgEl.src = imgSrc;
     }
   }
 
@@ -519,9 +863,10 @@ window.CMS_CONFIG = {
     editorBar.hidden = !editActive;
 
     syncEditableAttributes();
+    syncCropTriggers();
     applyStateToPage(contentState, true);
     if (editActive && !hasUnsaved) {
-      setStatus('Режим правки: кликните по любому тексту, вкладке, кнопке или цене', '');
+      setStatus('Режим правки: кликните по тексту или кнопке «Кадр» на фото', '');
     }
   }
 
@@ -540,6 +885,8 @@ window.CMS_CONFIG = {
 
   document.addEventListener('cms:dom-updated', () => {
     syncEditableAttributes();
+    syncCropTriggers();
+    applyAllCrops();
     if (contentState && contentState.texts) {
       Object.keys(contentState.texts).forEach((key) => {
         if (contentState.texts[key] === undefined || contentState.texts[key] === null) return;
@@ -573,6 +920,13 @@ window.CMS_CONFIG = {
 
     ensureTogglePlaque();
     ensureEditorBar();
+    applyAllCrops();
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(applyAllCrops, 120);
+    }, { passive: true });
 
     const params = new URLSearchParams(location.search);
     if (params.get('edit') === '1') {

@@ -52,10 +52,9 @@
     "contacts_note": "Контактные данные указаны как шаблон. Перед запуском подставим реальный номер, ссылки на мессенджеры и адрес мастерской.",
     "contact_key_phone": "Телефон",
     "contact_phone": "+7 (916) 167-67-03",
+    "contact_phone_name": "Игорь",
     "contact_key_messengers": "Мессенджеры",
     "contact_messengers": "Max, WhatsApp, Telegram по номеру телефона",
-    "contact_key_address": "Мастерская",
-    "contact_address": "",
     "contact_key_hours": "Часы работы",
     "contact_hours": "Ежедневно с 09:00 до 20:00",
     "btn_callback_link": "Заказать обратный звонок",
@@ -390,5 +389,6 @@
       "material": "Колотый камень и резная чаша",
       "details": "Металлический излив, устойчивое основание для улицы"
     }
-  }
+  },
+  "crops": {}
 }
