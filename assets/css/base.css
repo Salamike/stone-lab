@@ -628,6 +628,13 @@ li {
   color: var(--ink);
 }
 
+.formula-note,
+.section-intro,
+.case-summary,
+.cost-disclaimer {
+  white-space: pre-line;
+}
+
 .formula-note {
   font-size: var(--text-sm);
   color: var(--muted);
@@ -1583,6 +1590,14 @@ body.cms-editing [data-work-field] {
   outline: 1px dashed rgba(30, 64, 104, 0.45);
   outline-offset: 3px;
   cursor: text;
+  min-height: 1em;
+}
+
+body.cms-editing [data-cms]:empty::before {
+  content: 'Пусто (нажмите, чтобы ввести)';
+  color: var(--muted);
+  opacity: 0.65;
+  font-style: italic;
 }
 
 body.cms-editing [data-cms]:focus,

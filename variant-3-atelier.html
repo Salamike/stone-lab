@@ -17,13 +17,13 @@
     <div class="container header-inner">
       <a href="#top" class="brand" data-cms="brand_name" data-cms-label="Название мастерской">Лаборатория природного камня</a>
       <nav class="site-nav" data-nav aria-label="Основная навигация">
-        <a href="#about">О мастере</a>
-        <a href="#works">Работы</a>
-        <a href="#pricing">Цена</a>
-        <a href="#contacts">Контакты</a>
-        <button type="button" class="header-cta" data-open-callback>Обратный звонок</button>
+        <a href="#about" data-cms="nav_about" data-cms-label="Меню: О мастере">О мастере</a>
+        <a href="#works" data-cms="nav_works" data-cms-label="Меню: Работы">Работы</a>
+        <a href="#pricing" data-cms="nav_pricing" data-cms-label="Меню: Цена">Цена</a>
+        <a href="#contacts" data-cms="nav_contacts" data-cms-label="Меню: Контакты">Контакты</a>
+        <button type="button" class="header-cta" data-open-callback data-cms="nav_callback" data-cms-label="Кнопка в шапке">Обратный звонок</button>
       </nav>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Открыть меню">Меню</button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Открыть меню" data-cms="nav_menu_mobile" data-cms-label="Кнопка мобильного меню">Меню</button>
     </div>
   </header>
 
@@ -31,7 +31,7 @@
     <section id="top" class="hero">
       <div class="container hero-top">
         <h1 data-cms="hero_title" data-cms-label="Главный заголовок">Камины и изделия из натурального камня под ваш интерьер</h1>
-        <p class="hero-lead" data-cms="hero_lead" data-cms-label="Подзаголовок первого экрана">Проектируем и изготавливаем индивидуальные камины, световые панно из оникса, столешницы и уличные элементы с полным монтажом.</p>
+        <p class="hero-lead" data-cms="hero_lead" data-cms-label="Подзаголовок первого экрана">Проектируем и изготавливаем индивидуальные камины, столешницы, подоконники, лестницы, световые панно из оникса и уличные элементы с полным монтажом.</p>
         <a href="#pricing" class="btn-primary" data-cms="hero_cta" data-cms-label="Кнопка на первом экране">Разобраться в цене</a>
       </div>
       <div class="hero-stage">
@@ -91,7 +91,7 @@
         <div class="portfolio-grid" data-portfolio-grid></div>
 
         <div class="portfolio-actions">
-          <button type="button" class="btn-secondary-text" data-portfolio-more>Показать весь архив</button>
+          <button type="button" class="btn-secondary-text" data-portfolio-more data-cms="btn_portfolio_more" data-cms-label="Кнопка: показать весь архив">Показать весь архив</button>
         </div>
 
         <div class="onyx-feature" data-onyx-toggle>
@@ -103,8 +103,8 @@
             <h3 data-cms="onyx_title" data-cms-label="Блок оникса: заголовок">Интерактивный пример подсветки оникса</h3>
             <p data-cms="onyx_text" data-cms-label="Блок оникса: описание">Сравните реальную стену из четырех сопряженных слэбов в дневном свете и при включенной светодиодной матрице.</p>
             <div class="segmented" role="group" aria-label="Переключение подсветки оникса">
-              <button type="button" data-onyx-mode="off" aria-pressed="false">Дневной вид</button>
-              <button type="button" class="is-active" data-onyx-mode="on" aria-pressed="true">С подсветкой</button>
+              <button type="button" data-onyx-mode="off" aria-pressed="false" data-cms="btn_onyx_off" data-cms-label="Кнопка оникса: выкл">Дневной вид</button>
+              <button type="button" class="is-active" data-onyx-mode="on" aria-pressed="true" data-cms="btn_onyx_on" data-cms-label="Кнопка оникса: вкл">С подсветкой</button>
             </div>
             <p class="onyx-state-text" data-onyx-state-text>Подсветка включена: видна внутренняя структура оникса</p>
           </div>
@@ -116,29 +116,31 @@
       <div class="container">
         <div class="section-header">
           <h2 data-cms="pricing_title" data-cms-label="Цена: заголовок">Принцип ценообразования и примеры проектов</h2>
-          <p class="section-intro" data-cms="pricing_intro" data-cms-label="Цена: описание">Чтобы не перегружать сайт сотнями карточек, мы показываем саму формулу и три показательных кейса: с чертежами, 3D-схемами и фото из цеха.</p>
+          <p class="section-intro" data-cms="pricing_intro" data-cms-label="Цена: описание"></p>
         </div>
 
         <div class="formula-strip" aria-label="Формула ценообразования">
           <div class="formula-part">
             <span class="formula-title" data-cms="formula_1_title" data-cms-label="Формула 1: название">Модель и чертеж</span>
-            <span class="formula-note" data-cms="formula_1_note" data-cms-label="Формула 1: описание">Замеры, раскладка камня, чертежи и 3D-схема узлов</span>
+            <span class="formula-note" data-cms="formula_1_note" data-cms-label="Формула 1: описание">Выезд на замеры, подготовка чертежей
+Согласование и внесение корректировок заказчика</span>
           </div>
           <div class="formula-part">
-            <span class="formula-title" data-cms="formula_2_title" data-cms-label="Формула 2: название">Камень (Б)</span>
-            <span class="formula-note" data-cms="formula_2_note" data-cms-label="Формула 2: описание">Выбранная порода: мрамор, оникс, гранит или травертин</span>
+            <span class="formula-title" data-cms="formula_2_title" data-cms-label="Формула 2: название">Камень</span>
+            <span class="formula-note" data-cms="formula_2_note" data-cms-label="Формула 2: описание">Мрамор, оникс, гранит, кварцит или травертин</span>
           </div>
           <div class="formula-part">
             <span class="formula-title" data-cms="formula_3_title" data-cms-label="Формула 3: название">Топка</span>
-            <span class="formula-note" data-cms="formula_3_note" data-cms-label="Формула 3: описание">Дровяная кассета, биотопливо или открытый очаг</span>
+            <span class="formula-note" data-cms="formula_3_note" data-cms-label="Формула 3: описание">Дровяная, биогорелка или электроочаг (в т.ч. с парогенератором)</span>
           </div>
           <div class="formula-part">
             <span class="formula-title" data-cms="formula_4_title" data-cms-label="Формула 4: название">Работа цеха</span>
-            <span class="formula-note" data-cms="formula_4_note" data-cms-label="Формула 4: описание">Резка, резьба, подгонка под 45° и ручная полировка</span>
+            <span class="formula-note" data-cms="formula_4_note" data-cms-label="Формула 4: описание">Раскрой слэба, обработка и склейка деталей
+Нарезка художественных элементов по необходимости</span>
           </div>
           <div class="formula-part">
             <span class="formula-title" data-cms="formula_5_title" data-cms-label="Формула 5: название">Доставка и монтаж</span>
-            <span class="formula-note" data-cms="formula_5_note" data-cms-label="Формула 5: описание">Логистика камня на пирамиде и сборка на объекте</span>
+            <span class="formula-note" data-cms="formula_5_note" data-cms-label="Формула 5: описание">По адресу заказчика</span>
           </div>
           <div class="formula-part formula-part--result">
             <span class="formula-title" data-cms="formula_6_title" data-cms-label="Формула 6: название">Итоговая стоимость</span>
@@ -158,10 +160,10 @@
             <p class="case-summary" data-case-summary></p>
             <div class="cost-table" data-case-breakdown></div>
             <div class="cost-total">
-              <span>Ориентир для примера</span>
+              <span data-cms="pricing_total_label" data-cms-label="Подпись итога в кейсе">Ориентир для примера</span>
               <span class="cost-total-value" data-case-total></span>
             </div>
-            <p class="cost-disclaimer" data-cms="pricing_disclaimer" data-cms-label="Примечание к ценам">Все приведенные суммы демонстрационные. Точная смета составляется после выбора материала и замеров помещения.</p>
+            <p class="cost-disclaimer" data-cms="pricing_disclaimer" data-cms-label="Примечание к ценам">Пример на фото был изготовлен из мрамора Крема Нова в размерах 1100х1000х250 мм летом 2026 года, и обошёлся клиенту в 175 000 ₽</p>
           </div>
         </div>
 
@@ -192,7 +194,7 @@
       <div class="container">
         <div class="section-header">
           <h2 data-cms="contacts_title" data-cms-label="Контакты: заголовок">Заявка с фото-референсом</h2>
-          <p class="section-intro" data-cms="contacts_intro" data-cms-label="Контакты: описание">Прикрепите фото понравившегося изделия и опишите задачу своими словами. Мы свяжемся, чтобы обсудить материалы и ориентир бюджета.</p>
+          <p class="section-intro" data-cms="contacts_intro" data-cms-label="Контакты: описание">Прикрепите фото понравившегося изделия и опишите задачу своими словами. Мы свяжемся, чтобы обсудить материалы и стоимость.</p>
         </div>
 
         <div class="contact-grid">
@@ -200,51 +202,51 @@
             <p data-cms="contacts_note" data-cms-label="Контакты: пояснение">Контактные данные указаны как шаблон. Перед запуском подставим реальный номер, ссылки на мессенджеры и адрес мастерской.</p>
             <div class="contact-list">
               <div class="contact-row">
-                <div class="contact-key">Телефон</div>
-                <div class="contact-val"><a href="tel:+79000000000" data-cms="contact_phone" data-cms-label="Телефон">+7 (900) 000-00-00</a></div>
+                <div class="contact-key" data-cms="contact_key_phone" data-cms-label="Метка: Телефон">Телефон</div>
+                <div class="contact-val"><a href="tel:+79161676703" data-cms="contact_phone" data-cms-label="Телефон">+7 (916) 167-67-03</a></div>
               </div>
               <div class="contact-row">
-                <div class="contact-key">Мессенджеры</div>
-                <div class="contact-val" data-cms="contact_messengers" data-cms-label="Мессенджеры">WhatsApp, Telegram по номеру телефона</div>
+                <div class="contact-key" data-cms="contact_key_messengers" data-cms-label="Метка: Мессенджеры">Мессенджеры</div>
+                <div class="contact-val" data-cms="contact_messengers" data-cms-label="Мессенджеры">Max, WhatsApp, Telegram по номеру телефона</div>
               </div>
               <div class="contact-row">
-                <div class="contact-key">Мастерская</div>
-                <div class="contact-val" data-cms="contact_address" data-cms-label="Адрес мастерской">Город и адрес цеха (по записи)</div>
+                <div class="contact-key" data-cms="contact_key_address" data-cms-label="Метка: Мастерская">Мастерская</div>
+                <div class="contact-val" data-cms="contact_address" data-cms-label="Адрес мастерской"></div>
               </div>
               <div class="contact-row">
-                <div class="contact-key">Часы работы</div>
+                <div class="contact-key" data-cms="contact_key_hours" data-cms-label="Метка: Часы работы">Часы работы</div>
                 <div class="contact-val" data-cms="contact_hours" data-cms-label="Часы работы">Ежедневно с 09:00 до 20:00</div>
               </div>
             </div>
             <div>
-              <button type="button" class="btn-secondary-text" data-open-callback>Заказать обратный звонок</button>
+              <button type="button" class="btn-secondary-text" data-open-callback data-cms="btn_callback_link" data-cms-label="Кнопка: обратный звонок">Заказать обратный звонок</button>
             </div>
           </div>
 
           <form class="inquiry-form" data-inquiry-form novalidate>
             <div class="field-group">
-              <label for="v3-name">Имя</label>
+              <label for="v3-name" data-cms="form_label_name" data-cms-label="Форма: подпись Имя">Имя</label>
               <input id="v3-name" name="name" type="text" placeholder="Как к вам обращаться">
             </div>
             <div class="field-group">
-              <label for="v3-contact">Телефон или мессенджер</label>
+              <label for="v3-contact" data-cms="form_label_contact" data-cms-label="Форма: подпись Телефон">Телефон или мессенджер</label>
               <input id="v3-contact" name="contact" type="text" placeholder="+7 (900) 000-00-00 или @username" required>
             </div>
             <div class="field-group">
-              <label for="v3-idea">Описание проекта</label>
+              <label for="v3-idea" data-cms="form_label_idea" data-cms-label="Форма: подпись Описание">Описание проекта</label>
               <textarea id="v3-idea" name="idea" placeholder="Какое изделие нужно, размеры помещения или ниши, пожелания по камню" required></textarea>
             </div>
             <div class="field-group">
-              <label for="v3-files">Фото-референс или эскиз</label>
+              <label for="v3-files" data-cms="form_label_files" data-cms-label="Форма: подпись Фото">Фото-референс или эскиз</label>
               <div class="dropzone" data-dropzone>
                 <input id="v3-files" type="file" accept="image/*" multiple data-file-input>
-                <span class="dropzone-title">Перетащите изображения сюда или выберите на устройстве</span>
-                <span class="dropzone-hint">До 6 фото в форматах JPG, PNG или WebP</span>
+                <span class="dropzone-title" data-cms="form_dropzone_title" data-cms-label="Форма: заголовок загрузки">Перетащите изображения сюда или выберите на устройстве</span>
+                <span class="dropzone-hint" data-cms="form_dropzone_hint" data-cms-label="Форма: подсказка загрузки">До 6 фото в форматах JPG, PNG или WebP</span>
               </div>
               <div class="upload-previews" data-file-previews></div>
             </div>
             <div>
-              <button type="submit" class="btn-primary">Отправить заявку</button>
+              <button type="submit" class="btn-primary" data-cms="form_submit_btn" data-cms-label="Кнопка отправки формы">Отправить заявку</button>
             </div>
             <div class="form-feedback" data-inquiry-feedback hidden></div>
           </form>
@@ -257,10 +259,10 @@
     <div class="container footer-inner">
       <span data-cms="footer_text" data-cms-label="Текст в подвале">Лаборатория природного камня. Черновик для согласования.</span>
       <div class="footer-links">
-        <a href="variants.html">Все варианты</a>
-        <a href="#about">О мастере</a>
-        <a href="#works">Работы</a>
-        <a href="#pricing">Цена</a>
+        <a href="variants.html" data-cms="footer_link_variants" data-cms-label="Подвал: Все варианты">Все варианты</a>
+        <a href="#about" data-cms="footer_link_about" data-cms-label="Подвал: О мастере">О мастере</a>
+        <a href="#works" data-cms="footer_link_works" data-cms-label="Подвал: Работы">Работы</a>
+        <a href="#pricing" data-cms="footer_link_pricing" data-cms-label="Подвал: Цена">Цена</a>
       </div>
     </div>
   </footer>
@@ -269,18 +271,18 @@
     <div class="modal-backdrop" data-close-callback></div>
     <div class="modal-panel">
       <button type="button" class="modal-close" data-close-callback aria-label="Закрыть окно">&times;</button>
-      <h3 id="cb-title-v3">Обратный звонок</h3>
-      <p class="modal-desc">Оставьте номер телефона, и мы перезвоним, чтобы обсудить задачу и материалы.</p>
+      <h3 id="cb-title-v3" data-cms="cb_title" data-cms-label="Окно звонка: заголовок">Обратный звонок</h3>
+      <p class="modal-desc" data-cms="cb_desc" data-cms-label="Окно звонка: описание">Оставьте номер телефона, и мы перезвоним, чтобы обсудить задачу и материалы.</p>
       <form class="inquiry-form" novalidate>
         <div class="field-group">
-          <label for="cb-name-v3">Имя</label>
+          <label for="cb-name-v3" data-cms="cb_label_name" data-cms-label="Окно звонка: подпись Имя">Имя</label>
           <input id="cb-name-v3" type="text" placeholder="Ваше имя">
         </div>
         <div class="field-group">
-          <label for="cb-phone-v3">Телефон</label>
+          <label for="cb-phone-v3" data-cms="cb_label_phone" data-cms-label="Окно звонка: подпись Телефон">Телефон</label>
           <input id="cb-phone-v3" type="tel" placeholder="+7 (900) 000-00-00" required>
         </div>
-        <button type="submit" class="btn-primary">Жду звонка</button>
+        <button type="submit" class="btn-primary" data-cms="cb_submit_btn" data-cms-label="Окно звонка: кнопка">Жду звонка</button>
         <div class="form-feedback" data-callback-feedback hidden></div>
       </form>
     </div>

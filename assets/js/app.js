@@ -67,7 +67,7 @@
     tabsContainer.innerHTML = categories
       .map(
         (cat, idx) =>
-          `<button type="button" role="tab" class="filter-tab${idx === 0 ? ' is-active' : ''}" aria-selected="${idx === 0}" data-cat="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</button>`
+          `<button type="button" role="tab" class="filter-tab${idx === 0 ? ' is-active' : ''}" aria-selected="${idx === 0}" data-cat="${escapeHtml(cat.id)}" data-cms="cat_${escapeHtml(cat.id)}" data-cms-label="Вкладка работ: ${escapeHtml(cat.label)}">${escapeHtml(cat.label)}</button>`
       )
       .join('');
 
@@ -222,7 +222,7 @@
     tabsEl.innerHTML = pricingCases
       .map(
         (c, idx) =>
-          `<button type="button" role="tab" class="case-tab${idx === 0 ? ' is-active' : ''}" aria-selected="${idx === 0}" data-case-idx="${idx}">${escapeHtml(c.tabLabel)}</button>`
+          `<button type="button" role="tab" class="case-tab${idx === 0 ? ' is-active' : ''}" aria-selected="${idx === 0}" data-case-idx="${idx}" data-case-id="${escapeHtml(c.id)}" data-case-field="tabLabel">${escapeHtml(c.tabLabel)}</button>`
       )
       .join('');
 
@@ -230,7 +230,7 @@
       stageTabsEl.innerHTML = stages
         .map(
           (s) =>
-            `<button type="button" role="tab" class="stage-tab${s.id === activeStage ? ' is-active' : ''}" aria-selected="${s.id === activeStage}" data-stage="${escapeHtml(s.id)}">${escapeHtml(s.label)}</button>`
+            `<button type="button" role="tab" class="stage-tab${s.id === activeStage ? ' is-active' : ''}" aria-selected="${s.id === activeStage}" data-stage="${escapeHtml(s.id)}" data-cms="stage_${escapeHtml(s.id)}" data-cms-label="Вкладка вида: ${escapeHtml(s.label)}">${escapeHtml(s.label)}</button>`
         )
         .join('');
     }
@@ -256,14 +256,14 @@
       const labelsMarkup = cfg.callouts
         .map(
           (c) =>
-            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" style="top:${c.labelY}%">${escapeHtml(c.label)}</button>`
+            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" data-cms="p3d_label_${escapeHtml(c.group)}" data-cms-label="Подпись 3D: ${escapeHtml(c.label)}" style="top:${c.labelY}%">${escapeHtml(c.label)}</button>`
         )
         .join('');
 
       const mobileLegendMarkup = cfg.callouts
         .map(
           (c) =>
-            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}">${escapeHtml(c.label)}</button>`
+            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" data-cms="p3d_label_${escapeHtml(c.group)}" data-cms-label="Подпись 3D: ${escapeHtml(c.label)}">${escapeHtml(c.label)}</button>`
         )
         .join('');
 
@@ -275,8 +275,8 @@
           </svg>
           <div class="portal3d-labels">${labelsMarkup}</div>
           <div class="portal3d-toolbar" role="group" aria-label="Положение деталей">
-            <button type="button" class="portal3d-mode-btn" data-p3d-mode="assembled" aria-pressed="false">Собран</button>
-            <button type="button" class="portal3d-mode-btn is-active" data-p3d-mode="exploded" aria-pressed="true">В разборе</button>
+            <button type="button" class="portal3d-mode-btn" data-p3d-mode="assembled" aria-pressed="false" data-cms="p3d_assembled" data-cms-label="Кнопка 3D: Собран">Собран</button>
+            <button type="button" class="portal3d-mode-btn is-active" data-p3d-mode="exploded" aria-pressed="true" data-cms="p3d_exploded" data-cms-label="Кнопка 3D: В разборе">В разборе</button>
           </div>
         </div>
         <div class="portal3d-legend-mobile">${mobileLegendMarkup}</div>
@@ -657,7 +657,7 @@
             <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.title)}">
               <div class="stage-media"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
             </button>
-            <figcaption class="stage-caption">${escapeHtml(data.finishedCaption)}</figcaption>
+            <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="finishedCaption">${escapeHtml(data.finishedCaption)}</figcaption>
           </figure>`;
       } else if (activeStage === 'workshop') {
         stageMarkup = `
@@ -665,25 +665,25 @@
             <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.workshopCaption)}">
               <div class="stage-media"><img src="${escapeHtml(data.workshopImg)}" alt="${escapeHtml(data.workshopCaption)}"></div>
             </button>
-            <figcaption class="stage-caption">${escapeHtml(data.workshopCaption)}</figcaption>
+            <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="workshopCaption">${escapeHtml(data.workshopCaption)}</figcaption>
           </figure>`;
       } else if (activeStage === 'cad') {
         stageMarkup = `
           <figure class="stage-figure">
             <div class="stage-media stage-media--svg">${data.cadSvg}</div>
-            <figcaption class="stage-caption">${escapeHtml(data.cadCaption)}</figcaption>
+            <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="cadCaption">${escapeHtml(data.cadCaption)}</figcaption>
           </figure>`;
       } else if (data.interactive3d) {
         stageMarkup = `
           <figure class="stage-figure">
             <div class="stage-media stage-media--interactive3d" data-p3d-mount></div>
-            <figcaption class="stage-caption">${escapeHtml(data.model3dCaption)}</figcaption>
+            <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="model3dCaption">${escapeHtml(data.model3dCaption)}</figcaption>
           </figure>`;
       } else {
         stageMarkup = `
           <figure class="stage-figure">
             <div class="stage-media stage-media--svg">${data.model3dSvg}</div>
-            <figcaption class="stage-caption">${escapeHtml(data.model3dCaption)}</figcaption>
+            <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="model3dCaption">${escapeHtml(data.model3dCaption)}</figcaption>
           </figure>`;
       }
       stageEl.innerHTML = stageMarkup;
@@ -854,7 +854,13 @@
     };
 
     document.querySelectorAll('[data-open-callback]').forEach((btn) => {
-      btn.addEventListener('click', open);
+      btn.addEventListener('click', (e) => {
+        if (document.body.classList.contains('cms-editing')) {
+          e.preventDefault();
+          return;
+        }
+        open();
+      });
     });
 
     modal.querySelectorAll('[data-close-callback]').forEach((el) => {

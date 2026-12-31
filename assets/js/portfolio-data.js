@@ -15,6 +15,16 @@ window.PORTFOLIO_CATEGORIES = [
 
 window.PORTFOLIO_ITEMS = [
   {
+    id: 'classic-varshava',
+    title: 'Классический портал Варшава',
+    category: 'classic',
+    material: 'Мрамор Крема Нова',
+    details: 'Горизонтальные каннелюры на фризе, тройные вертикальные каннелюры на колоннах, биотопливный очаг',
+    img: 'assets/img/varshava-finished.jpg',
+    aspect: 'portrait',
+    featured: true
+  },
+  {
     id: 'nero-monolith',
     title: 'Угловой камин до потолка',
     category: 'modern',
@@ -373,25 +383,25 @@ window.PORTFOLIO_ITEMS = [
 window.PRICING_CASES = [
   {
     id: 'case-classic',
-    tabLabel: 'Резной классический портал',
-    title: 'Классический портал с резьбой из белого мрамора',
-    summary: 'Ручная сборка на сухую в цехе до выезда на объект. Пример показывает, как резные элементы и ручная полировка влияют на трудоемкость относительно прямой геометрии.',
-    finishedImg: 'assets/img/classic-carved-basket.jpg',
-    finishedCaption: 'Установленный портал с чугунной корзиной под свечи или дрова',
+    tabLabel: 'Классический портал №1',
+    title: 'Классический портал №1',
+    summary: 'Данная модель достаточно универсальна: в неё можно встроить топку на любой вид топлива',
+    finishedImg: 'assets/img/varshava-finished.jpg',
+    finishedCaption: 'Портал Варшава в мраморе Крема Нова в готовом интерьере',
     workshopImg: 'assets/img/workshop-white-carved.jpg',
-    workshopCaption: 'Контрольная сборка аналогичного резного портала в цехе на струбцинах',
-    cadCaption: 'Фронтальный чертеж с пропорциями фриза, каннелюр и посадочного проема',
+    workshopCaption: 'Контрольная сборка аналогичного портала в цехе на струбцинах',
+    cadCaption: 'Подробный чертеж ВАРШАВА 1200×1100×300 мм: фасад, боковой вид и разрез А-А',
     model3dCaption: 'Хватайте и оттягивайте любую деталь мышкой, либо двигайте курсор по фону, чтобы менять зазор',
     interactive3d: {
       baseSpread: 0.42,
       layers: [
-        { id: '01_plita',      group: 'plita',      img: 'assets/img/portal3d/01_plita.png',      dx:  0.00, dy:   3.8, phase: 0.0, amp: 0.28, anchorX: 63.59, anchorY: 79.42, hitPoly: [[15.33, 82.0], [60.33, 73.5], [65.0, 77.5], [64.33, 83.5], [19.67, 92.0], [15.33, 88.0]] },
-        { id: '03_kolonna_r',  group: 'kolonny',    img: 'assets/img/portal3d/03_kolonna_r.png',  dx:  4.60, dy:  -0.9, phase: 1.1, amp: 0.40, anchorX: 62.22, anchorY: 54.44, hitPoly: [[48.67, 31.5], [58.67, 29.5], [63.67, 33.5], [63.33, 77.5], [56.0, 79.0], [52.0, 78.5], [48.67, 75.5]] },
-        { id: '04_nizh_perem', group: 'nizh_perem', img: 'assets/img/portal3d/04_nizh_perem.png', dx:  2.20, dy:   2.6, phase: 2.0, amp: 0.36, anchorX: 50.75, anchorY: 75.60, hitPoly: [[26.33, 73.0], [48.67, 68.5], [52.33, 72.5], [52.0, 78.5], [30.0, 83.0], [26.33, 79.5]] },
-        { id: '05_topka',      group: 'topka',      img: 'assets/img/portal3d/05_topka.png',      dx:  3.80, dy:   2.2, phase: 2.8, amp: 0.46, anchorX: 51.30, anchorY: 56.50, hitPoly: [[26.67, 43.0], [49.0, 39.0], [52.33, 41.5], [52.33, 71.0], [29.0, 75.5], [26.67, 73.0]] },
-        { id: '02_kolonna_l',  group: 'kolonny',    img: 'assets/img/portal3d/02_kolonna_l.png',  dx: -4.60, dy:   0.9, phase: 1.1, amp: 0.40, anchorX: 26.59, anchorY: 62.14, hitPoly: [[16.33, 38.0], [26.33, 36.0], [30.0, 39.5], [30.0, 83.0], [28.33, 84.5], [20.67, 86.0], [16.33, 82.0]] },
-        { id: '06_verh_perem', group: 'verh_perem', img: 'assets/img/portal3d/06_verh_perem.png', dx:  0.00, dy:  -6.0, phase: 3.7, amp: 0.48, anchorX: 62.22, anchorY: 27.55, hitPoly: [[16.33, 27.5], [59.0, 19.5], [63.33, 23.0], [63.33, 33.5], [51.67, 42.0], [30.0, 46.0], [16.33, 38.0]] },
-        { id: '07_polka',      group: 'polka',      img: 'assets/img/portal3d/07_polka.png',      dx:  0.00, dy: -11.8, phase: 4.5, amp: 0.56, anchorX: 63.91, anchorY: 19.97, hitPoly: [[14.67, 23.0], [60.67, 14.0], [65.67, 19.5], [62.67, 23.5], [20.0, 31.5], [15.67, 27.5]] }
+        { id: '01_plita',      group: 'plita',      img: 'assets/img/portal3d/01_plita.png',      dx:  0.00, dy:   4.2, phase: 0.0, amp: 0.28, anchorX: 63.43, anchorY: 79.04, hitPoly: [[15.0, 81.5], [60.0, 73.0], [65.0, 77.5], [64.0, 83.0], [20.33, 91.5], [15.67, 87.0]] },
+        { id: '03_kolonna_r',  group: 'kolonny',    img: 'assets/img/portal3d/03_kolonna_r.png',  dx:  4.60, dy:  -0.9, phase: 1.1, amp: 0.40, anchorX: 61.96, anchorY: 52.63, hitPoly: [[49.67, 28.0], [58.33, 26.0], [63.0, 30.5], [63.67, 77.5], [56.33, 78.5], [53.33, 78.0], [49.67, 74.5]] },
+        { id: '04_nizh_perem', group: 'nizh_perem', img: 'assets/img/portal3d/04_nizh_perem.png', dx:  2.40, dy:   3.0, phase: 2.0, amp: 0.36, anchorX: 51.53, anchorY: 75.07, hitPoly: [[25.33, 72.5], [49.67, 67.5], [53.67, 71.5], [53.67, 78.0], [29.0, 83.0], [25.33, 79.5]] },
+        { id: '05_topka',      group: 'topka',      img: 'assets/img/portal3d/05_topka.png',      dx:  3.90, dy:   2.4, phase: 2.8, amp: 0.46, anchorX: 51.95, anchorY: 54.33, hitPoly: [[25.33, 40.0], [49.67, 35.0], [53.33, 38.0], [53.0, 70.5], [28.33, 75.0], [25.33, 72.0]] },
+        { id: '02_kolonna_l',  group: 'kolonny',    img: 'assets/img/portal3d/02_kolonna_l.png',  dx: -4.60, dy:   0.9, phase: 1.1, amp: 0.40, anchorX: 25.71, anchorY: 60.51, hitPoly: [[16.33, 34.5], [25.0, 32.5], [29.0, 36.0], [29.0, 83.0], [28.0, 84.5], [20.0, 85.0], [16.33, 81.0]] },
+        { id: '06_verh_perem', group: 'verh_perem', img: 'assets/img/portal3d/06_verh_perem.png', dx:  0.00, dy:  -6.4, phase: 3.7, amp: 0.48, anchorX: 61.96, anchorY: 24.78, hitPoly: [[16.33, 26.0], [58.33, 17.5], [63.0, 22.0], [63.33, 30.5], [53.67, 38.5], [29.0, 43.0], [20.0, 38.0], [16.0, 34.0]] },
+        { id: '07_polka',      group: 'polka',      img: 'assets/img/portal3d/07_polka.png',      dx:  0.00, dy: -11.8, phase: 4.5, amp: 0.56, anchorX: 63.40, anchorY: 19.77, hitPoly: [[15.67, 23.5], [59.33, 15.0], [64.33, 19.5], [63.33, 22.0], [20.67, 30.0], [15.67, 25.0]] }
       ],
       callouts: [
         { group: 'polka',      layerId: '07_polka',      label: 'Верхняя полка',             labelY: 14 },
@@ -403,58 +413,155 @@ window.PRICING_CASES = [
       ]
     },
     cadSvg: `
-      <svg class="tech-svg" viewBox="0 0 640 420" role="img" aria-label="Чертеж классического мраморного портала">
+      <svg class="tech-svg" viewBox="0 0 760 510" role="img" aria-label="Чертеж портала ВАРШАВА 1200x1100x300">
         <defs>
-          <pattern id="gridClassic" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1"/>
+          <pattern id="gridVarshava" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.07" stroke-width="1"/>
+          </pattern>
+          <pattern id="hatchVarshava" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
           </pattern>
         </defs>
-        <rect width="640" height="420" fill="url(#gridClassic)"/>
-        <!-- Floor -->
-        <line x1="60" y1="358" x2="580" y2="358" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.65"/>
-        <!-- Mantel shelf -->
-        <rect x="148" y="88" width="344" height="20" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/>
-        <!-- Frieze band -->
-        <rect x="168" y="108" width="304" height="42" fill="none" stroke="currentColor" stroke-width="1.6"/>
-        <!-- Rosettes -->
-        <rect x="180" y="116" width="26" height="26" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)" stroke-width="1.2"/>
-        <circle cx="193" cy="129" r="7" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
-        <rect x="434" y="116" width="26" height="26" fill="currentColor" fill-opacity="0.08" stroke="var(--accent)" stroke-width="1.2"/>
-        <circle cx="447" cy="129" r="7" fill="none" stroke="var(--accent)" stroke-width="1.1"/>
-        <!-- Carved center strip -->
-        <rect x="224" y="118" width="192" height="22" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity="0.65"/>
-        <!-- Left & right pilasters -->
-        <rect x="170" y="150" width="54" height="184" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
-        <line x1="184" y1="164" x2="184" y2="320" stroke="currentColor" stroke-opacity="0.5"/>
-        <line x1="197" y1="164" x2="197" y2="320" stroke="currentColor" stroke-opacity="0.5"/>
-        <line x1="210" y1="164" x2="210" y2="320" stroke="currentColor" stroke-opacity="0.5"/>
-        <rect x="416" y="150" width="54" height="184" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
-        <line x1="430" y1="164" x2="430" y2="320" stroke="currentColor" stroke-opacity="0.5"/>
-        <line x1="443" y1="164" x2="443" y2="320" stroke="currentColor" stroke-opacity="0.5"/>
-        <line x1="456" y1="164" x2="456" y2="320" stroke="currentColor" stroke-opacity="0.5"/>
-        <!-- Opening -->
-        <rect x="242" y="172" width="156" height="162" fill="none" stroke="currentColor" stroke-width="1.8"/>
-        <rect x="224" y="150" width="192" height="184" fill="none" stroke="currentColor" stroke-width="1"/>
-        <!-- Hearth plinth -->
-        <rect x="156" y="334" width="328" height="24" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.8"/>
-        <!-- Dimensions -->
-        <line x1="112" y1="88" x2="112" y2="358" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="102" y="226" text-anchor="end" fill="var(--accent)" font-size="12" font-family="inherit">1120</text>
-        <line x1="148" y1="58" x2="492" y2="58" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="320" y="48" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="inherit">1420 мм по полке</text>
-        <line x1="242" y1="382" x2="398" y2="382" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="320" y="400" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="inherit">проем 780 × 800 мм</text>
+        <rect width="760" height="510" fill="url(#gridVarshava)"/>
+
+        <!-- Scale: 1 mm = 0.28 px. Front origin X=110 (left of 1225mm base), Y_bottom=322 -->
+        <!-- 1200mm = 336px, 1225mm = 343px, 1100mm = 308px (top Y=14? Shift base Y=342 so top Y=34) -->
+        <!-- Scale: 0.26 px/mm -> 1200=312, 1225=318.5, 1100=286, 670=174.2, 560=145.6, 300=78, 320=83.2 -->
+        <!-- Front left shelf x=122, w=312 (end=434), top y=42, bot y=328 -->
+
+        <!-- FRONT ELEVATION -->
+        <!-- Top shelf (1200mm) -->
+        <rect x="122" y="42" width="312" height="7" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="125" y="49" width="306" height="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <!-- Frieze beam with 3 horizontal capsule flutes (middle wider!) -->
+        <rect x="128" y="54" width="300" height="34" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="155" y="60" width="246" height="4.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <rect x="145" y="68.7" width="266" height="4.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <rect x="155" y="77.5" width="246" height="4.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <!-- Frieze bottom collar -->
+        <rect x="124" y="88" width="308" height="4.5" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.3"/>
+
+        <!-- Left column (outer x=128..191, pilaster 128..174, inner jamb 174..191) -->
+        <rect x="128" y="92.5" width="46" height="177" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="174" y="92.5" width="17" height="177" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <!-- 3 vertical rounded-top flutes (center taller) -->
+        <path d="M137.5,269.5 L137.5,127 A2.2,2.2 0 0 1 141.9,127 L141.9,269.5" fill="none" stroke="currentColor" stroke-width="1.05"/>
+        <path d="M148.8,269.5 L148.8,117 A2.2,2.2 0 0 1 153.2,117 L153.2,269.5" fill="none" stroke="currentColor" stroke-width="1.05"/>
+        <path d="M160.1,269.5 L160.1,127 A2.2,2.2 0 0 1 164.5,127 L164.5,269.5" fill="none" stroke="currentColor" stroke-width="1.05"/>
+        <!-- Left base pedestal -->
+        <rect x="124" y="269.5" width="53" height="32.5" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="124" y1="273.5" x2="177" y2="273.5" stroke="currentColor" stroke-width="1"/>
+
+        <!-- Right column -->
+        <rect x="382" y="92.5" width="46" height="177" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="365" y="92.5" width="17" height="177" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M391.5,269.5 L391.5,127 A2.2,2.2 0 0 1 395.9,127 L395.9,269.5" fill="none" stroke="currentColor" stroke-width="1.05"/>
+        <path d="M402.8,269.5 L402.8,117 A2.2,2.2 0 0 1 407.2,117 L407.2,269.5" fill="none" stroke="currentColor" stroke-width="1.05"/>
+        <path d="M414.1,269.5 L414.1,127 A2.2,2.2 0 0 1 418.5,127 L418.5,269.5" fill="none" stroke="currentColor" stroke-width="1.05"/>
+        <!-- Right base pedestal -->
+        <rect x="379" y="269.5" width="53" height="32.5" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="379" y1="273.5" x2="432" y2="273.5" stroke="currentColor" stroke-width="1"/>
+
+        <!-- Inner lintel apron above firebox -->
+        <rect x="191" y="92.5" width="174" height="31.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <!-- Firebox opening (670x560 -> 174x145.6) -->
+        <rect x="191" y="124" width="174" height="145.5" fill="currentColor" fill-opacity="0.03" stroke="#b42318" stroke-width="1.5"/>
+        <!-- Dashed firebox outer casing -->
+        <rect x="184" y="117" width="188" height="159" fill="none" stroke="#b42318" stroke-width="0.95" stroke-dasharray="6 4" stroke-opacity="0.85"/>
+        <!-- Lower bridge (670x125) -->
+        <rect x="191" y="269.5" width="174" height="32.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <!-- Dashed bio-burner outline -->
+        <rect x="218" y="254" width="120" height="15.5" fill="none" stroke="#b42318" stroke-width="0.95" stroke-dasharray="5 3"/>
+
+        <!-- Bottom plinth (1225x100 -> 318.5x26) -->
+        <rect x="118.7" y="302" width="318.6" height="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="122" y="308" width="312" height="20" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.5"/>
+
+        <!-- Section arrows A - A -->
+        <line x1="78" y1="205" x2="108" y2="205" stroke="var(--accent)" stroke-width="1.2"/>
+        <line x1="93" y1="176" x2="93" y2="205" stroke="var(--accent)" stroke-width="1.2"/>
+        <polyline points="87,197 93,205 99,197" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="80" y="170" fill="var(--accent)" font-size="13" font-weight="600" font-family="inherit">А</text>
+
+        <line x1="448" y1="205" x2="478" y2="205" stroke="var(--accent)" stroke-width="1.2"/>
+        <line x1="463" y1="176" x2="463" y2="205" stroke="var(--accent)" stroke-width="1.2"/>
+        <polyline points="457,197 463,205 469,197" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="458" y="170" fill="var(--accent)" font-size="13" font-weight="600" font-family="inherit">А</text>
+
+        <!-- Front Dimensions -->
+        <line x1="122" y1="24" x2="434" y2="24" stroke="currentColor" stroke-width="1"/>
+        <line x1="122" y1="18" x2="122" y2="42" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.5"/>
+        <line x1="434" y1="18" x2="434" y2="42" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.5"/>
+        <text x="278" y="19" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="inherit">1200 мм</text>
+
+        <line x1="118.7" y1="348" x2="437.3" y2="348" stroke="currentColor" stroke-width="1"/>
+        <line x1="118.7" y1="328" x2="118.7" y2="354" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.5"/>
+        <line x1="437.3" y1="328" x2="437.3" y2="354" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.5"/>
+        <text x="278" y="363" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="inherit">1225 мм (нижняя плита)</text>
+
+        <line x1="191" y1="154" x2="365" y2="154" stroke="currentColor" stroke-width="0.95"/>
+        <text x="278" y="149" text-anchor="middle" fill="currentColor" font-size="11" font-family="inherit">670 мм</text>
+
+        <line x1="216" y1="124" x2="216" y2="269.5" stroke="currentColor" stroke-width="0.95"/>
+        <text x="221" y="200" text-anchor="start" fill="currentColor" font-size="11" font-family="inherit">560</text>
+
+        <line x1="498" y1="42" x2="498" y2="328" stroke="var(--accent)" stroke-width="1.1"/>
+        <line x1="434" y1="42" x2="504" y2="42" stroke="var(--accent)" stroke-width="0.6" stroke-opacity="0.5"/>
+        <line x1="434" y1="328" x2="504" y2="328" stroke="var(--accent)" stroke-width="0.6" stroke-opacity="0.5"/>
+        <text x="505" y="188" fill="var(--accent)" font-size="11.5" font-weight="600" font-family="inherit">1100</text>
+
+        <!-- SIDE ELEVATION (X=605..683 -> 300mm=78px, plinth 320mm=83.2px) -->
+        <rect x="605" y="42" width="78" height="12" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="609" y="54" width="74" height="34" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="606" y="88" width="77" height="4.5" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.2"/>
+        <rect x="609" y="92.5" width="74" height="177" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="605" y="269.5" width="78" height="32.5" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="600" y="302" width="83" height="6" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="604" y="308" width="79" height="20" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Dashed firebox side -->
+        <rect x="631" y="124" width="52" height="145.5" fill="none" stroke="#b42318" stroke-width="1" stroke-dasharray="6 4"/>
+        <rect x="642" y="256" width="26" height="13.5" fill="none" stroke="#b42318" stroke-width="0.9"/>
+
+        <!-- Side dimensions -->
+        <line x1="605" y1="24" x2="683" y2="24" stroke="currentColor" stroke-width="1"/>
+        <text x="644" y="19" text-anchor="middle" fill="currentColor" font-size="11" font-family="inherit">300</text>
+        <line x1="600" y1="348" x2="683" y2="348" stroke="currentColor" stroke-width="1"/>
+        <text x="642" y="363" text-anchor="middle" fill="currentColor" font-size="11" font-family="inherit">320</text>
+
+        <!-- Vertical section ticks on side view -->
+        <line x1="582" y1="42" x2="582" y2="328" stroke="currentColor" stroke-width="0.9"/>
+        <line x1="576" y1="42" x2="605" y2="42" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="576" y1="91" x2="605" y2="91" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="576" y1="138" x2="609" y2="138" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="576" y1="269.5" x2="605" y2="269.5" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="576" y1="302" x2="600" y2="302" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="576" y1="328" x2="604" y2="328" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <text x="572" y="70" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">190</text>
+        <text x="572" y="118" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">182</text>
+        <text x="572" y="206" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">498</text>
+        <text x="572" y="289" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">125</text>
+        <text x="572" y="319" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">100</text>
+
+        <!-- SECTION A-A (bottom plan) -->
+        <text x="278" y="394" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="600" font-family="inherit">Разрез А-А (вид сверху)</text>
+        <rect x="118.7" y="406" width="318.6" height="82" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <!-- Left hatched L-column -->
+        <polygon points="128,406 141,406 141,468 174,468 174,460 191,460 191,466 179,466 179,476 128,476" fill="url(#hatchVarshava)" stroke="currentColor" stroke-width="1.2"/>
+        <!-- Right hatched L-column -->
+        <polygon points="428,406 415,406 415,468 382,468 382,460 365,460 365,466 377,466 377,476 428,476" fill="url(#hatchVarshava)" stroke="currentColor" stroke-width="1.2"/>
+        <!-- Firebox plan outline -->
+        <polyline points="186,460 186,416 370,416 370,460" fill="none" stroke="#b42318" stroke-width="1.3"/>
       </svg>
     `,
     model3dSvg: ``,
     parts: [
-      { key: 'Модель и проект', desc: 'Согласование профиля карниза, рисунка резьбы и размеров проема', price: 'от 30 000 ₽' },
-      { key: 'Камень (Б)', desc: 'Отборные белые мраморные блоки и слэбы для портала и полки', price: 'от 150 000 ₽' },
-      { key: 'Топка', desc: 'Дровяная кассета, биотопливный блок или декоративная чугунная корзина', price: 'от 40 000 ₽' },
-      { key: 'Работа цеха', desc: 'Фрезеровка каннелюр, ручная резьба, сухая примерка и полировка', price: 'от 175 000 ₽' },
-      { key: 'Доставка и монтаж', desc: 'Упаковка резных элементов, доставка и чистовая установка в интерьере', price: 'от 45 000 ₽' }
+      { key: 'Модель и чертеж', desc: '1200х1100х300 мм', price: 'от 15 000 ₽' },
+      { key: 'Камень', desc: 'Мрамор Крема Нова (Турция)', price: 'от 50 000 ₽' },
+      { key: 'Топка', desc: 'Стальной очаг и биогорелка (РФ, Китай)', price: 'от 40 000 ₽' },
+      { key: 'Работа цеха', desc: 'Изготовление и сборка "в сухую"', price: 'от 55 000 ₽' },
+      { key: 'Доставка и монтаж', desc: 'Доставка деталей портала, монтаж-склейка', price: 'от 35 000 ₽' }
     ],
-    total: 'пример: ~440 000 ₽'
+    total: 'от 195 000 ₽'
   },
   {
     id: 'case-nero',

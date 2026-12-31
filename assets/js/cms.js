@@ -106,18 +106,18 @@ window.CMS_CONFIG = {
   function applyStateToPage(state, skipRerender) {
     if (state.texts) {
       Object.keys(state.texts).forEach((key) => {
-        const val = String(state.texts[key] || '').trim();
-        if (!val) return;
+        if (state.texts[key] === undefined || state.texts[key] === null) return;
+        const val = String(state.texts[key]);
         document.querySelectorAll(`[data-cms="${key}"]`).forEach((el) => {
           if (document.activeElement !== el) {
             el.textContent = val;
           }
-          if (key === 'contact_phone' && el.tagName === 'A') {
+          if (key === 'contact_phone' && el.tagName === 'A' && val.trim()) {
             const digits = val.replace(/[^\d+]/g, '');
             if (digits) el.setAttribute('href', `tel:${digits}`);
           }
         });
-        if (key === 'brand_name') document.title = val;
+        if (key === 'brand_name' && val.trim()) document.title = val.trim();
       });
     }
 
@@ -173,7 +173,7 @@ window.CMS_CONFIG = {
     if (el.dataset.cmsBound === '1') return;
     el.dataset.cmsBound = '1';
 
-    if (el.tagName === 'A') {
+    if (el.tagName === 'A' || (el.tagName === 'BUTTON' && el.getAttribute('type') === 'submit')) {
       el.addEventListener('click', (e) => {
         if (editActive) e.preventDefault();
       });
@@ -181,7 +181,8 @@ window.CMS_CONFIG = {
 
     el.addEventListener('input', () => {
       if (!editActive) return;
-      onUpdate(el.textContent.replace(/\s+/g, ' ').trim());
+      const raw = (el.innerText || el.textContent || '').replace(/\r\n/g, '\n');
+      onUpdate(raw);
       saveDraft();
     });
   }
@@ -518,8 +519,9 @@ window.CMS_CONFIG = {
     editorBar.hidden = !editActive;
 
     syncEditableAttributes();
+    applyStateToPage(contentState, true);
     if (editActive && !hasUnsaved) {
-      setStatus('Режим правки: кликните по любому тексту, заголовку или цене', '');
+      setStatus('Режим правки: кликните по любому тексту, вкладке, кнопке или цене', '');
     }
   }
 
@@ -537,7 +539,21 @@ window.CMS_CONFIG = {
   }
 
   document.addEventListener('cms:dom-updated', () => {
-    if (editActive) syncEditableAttributes();
+    syncEditableAttributes();
+    if (contentState && contentState.texts) {
+      Object.keys(contentState.texts).forEach((key) => {
+        if (contentState.texts[key] === undefined || contentState.texts[key] === null) return;
+        const val = String(contentState.texts[key]);
+        document.querySelectorAll(`[data-cms="${key}"]`).forEach((el) => {
+          if (document.activeElement !== el && el.hasAttribute('data-cms')) {
+            if (!el.dataset.cmsHydrated && (el.classList.contains('filter-tab') || el.classList.contains('stage-tab') || el.classList.contains('portal3d-label') || el.classList.contains('portal3d-mode-btn'))) {
+              el.textContent = val;
+              el.dataset.cmsHydrated = '1';
+            }
+          }
+        });
+      });
+    }
   });
 
   document.addEventListener('DOMContentLoaded', async () => {
