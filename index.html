@@ -52,19 +52,57 @@
             </ol>
           </div>
 
-          <div class="about-media">
-            <button type="button" class="photo-btn" data-zoom-img="assets/img/master-showroom.jpg" data-zoom-title="Выставочные порталы" data-zoom-meta="Сравнение разных пород мрамора и типов топок">
-              <div class="photo-frame is-orient-landscape" data-crop-id="about-master" data-crop-orientations="landscape,portrait" data-crop-default-orient="landscape" data-crop-ratio="1.5" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75">
+          <div class="about-slideshow" data-about-slideshow aria-roledescription="carousel" aria-label="Фотографии мастера и производства">
+            <div class="about-slide-stage">
+              <div class="about-slide about-slide--showroom is-active" data-about-slide="0" data-crop-id="about-master" data-crop-ratio="1.3333" data-crop-lock-orientation="true" data-zoom-src="assets/img/master-showroom.jpg" data-zoom-title="Мастер и выставочные порталы" data-zoom-meta="Сравнение разных пород мрамора и типов топок">
                 <img src="assets/img/master-showroom.jpg" alt="Мастер возле трех готовых мраморных порталов в шоуруме">
               </div>
-              <div class="photo-caption" data-cms="about_caption_1" data-cms-label="Подпись к фото мастера">Представленные мной порталы для био- и электротопок из разных сортов мрамора</div>
-            </button>
-            <button type="button" class="photo-btn" data-zoom-img="assets/img/workshop-beige-carved.jpg" data-zoom-title="Детали в мастерской" data-zoom-meta="Ручная сборка светлого портала с резьбой">
-              <div class="photo-frame is-orient-landscape" data-crop-id="about-workshop" data-crop-orientations="landscape,portrait" data-crop-default-orient="landscape" data-crop-ratio="1.3333" data-crop-ratio-landscape="1.3333" data-crop-ratio-portrait="0.75">
+              <div class="about-slide about-slide--top" data-about-slide="1" data-crop-id="about-master-2" data-crop-ratio="1.3333" data-crop-lock-orientation="true" data-zoom-src="assets/img/master-portrait-bookmatch.jpg" data-zoom-title="Мастер у камина с раскладкой bookmatch" data-zoom-meta="Зеркальная стыковка камня на объекте">
+                <img src="assets/img/master-portrait-bookmatch.jpg" alt="Мастер возле готового камина с зеркальной раскладкой камня">
+              </div>
+              <div class="about-slide about-slide--mid" data-about-slide="2" data-crop-id="about-workshop" data-crop-ratio="1.3333" data-crop-lock-orientation="true" data-zoom-src="assets/img/workshop-beige-carved.jpg" data-zoom-title="Сборка резного портала в мастерской" data-zoom-meta="Ручная сборка светлого портала с резьбой">
                 <img src="assets/img/workshop-beige-carved.jpg" alt="Бежевый резной мраморный портал на струбцинах в цехе">
               </div>
-              <div class="photo-caption" data-cms="about_caption_2" data-cms-label="Подпись к фото из цеха">Пример готового изделия в мастерской перед выездом на монтаж</div>
-            </button>
+              <div class="about-slide about-slide--mid" data-about-slide="3" data-crop-id="about-workshop-2" data-crop-ratio="1.3333" data-crop-lock-orientation="true" data-zoom-src="assets/img/workshop-onyx-portal.jpg" data-zoom-title="Портал из оникса с подсветкой в цехе" data-zoom-meta="Контрольная сборка и проверка подсветки">
+                <img src="assets/img/workshop-onyx-portal.jpg" alt="Портал с подсветкой из оникса на сборке в мастерской">
+              </div>
+              <div class="about-slide about-slide--center" data-about-slide="4" data-crop-id="about-delivery" data-crop-ratio="1.3333" data-crop-lock-orientation="true" data-zoom-src="assets/img/delivery-slab-trailer.jpg" data-zoom-title="Перевозка крупноформатных слэбов" data-zoom-meta="Специальный прицеп-пирамида для слэбов">
+                <img src="assets/img/delivery-slab-trailer.jpg" alt="Перевозка слэба оникса на прицепе-пирамиде">
+              </div>
+            </div>
+
+            <div class="about-slide-bar">
+              <div class="about-slide-captions">
+                <p class="about-slide-caption is-active" data-about-caption="0" data-cms="about_caption_1" data-cms-label="Подпись к фото мастера">Представленные мной порталы для био- и электротопок из разных сортов мрамора</p>
+                <p class="about-slide-caption" data-about-caption="1" data-cms="about_caption_3" data-cms-label="Подпись к портрету мастера">Мастер у готового камина с зеркальной раскладкой камня в загородном доме</p>
+                <p class="about-slide-caption" data-about-caption="2" data-cms="about_caption_2" data-cms-label="Подпись к фото из цеха">Пример готового изделия в мастерской перед выездом на монтаж</p>
+                <p class="about-slide-caption" data-about-caption="3" data-cms="about_caption_4" data-cms-label="Подпись к фото оникса в цехе">Контрольная сборка и проверка подсветки портала из оникса в цехе</p>
+                <p class="about-slide-caption" data-about-caption="4" data-cms="about_caption_5" data-cms-label="Подпись к фото доставки">Перевозка крупноформатных слэбов на пирамиде до цеха и объекта</p>
+              </div>
+              <div class="about-slide-controls" role="group" aria-label="Управление слайдшоу">
+                <span class="about-slide-counter" data-about-counter aria-live="polite">1 / 5</span>
+                <button type="button" class="about-nav-btn" data-about-prev aria-label="Предыдущее фото">&#8249;</button>
+                <button type="button" class="about-nav-btn" data-about-next aria-label="Следующее фото">&#8250;</button>
+              </div>
+            </div>
+
+            <div class="about-thumbs" role="tablist" aria-label="Миниатюры фотографий мастера и цеха">
+              <button type="button" role="tab" class="about-thumb is-active" data-about-thumb="0" aria-selected="true" aria-label="Фото 1: Мастер и выставочные порталы">
+                <img src="assets/img/master-showroom.jpg" alt="">
+              </button>
+              <button type="button" role="tab" class="about-thumb" data-about-thumb="1" aria-selected="false" aria-label="Фото 2: Мастер у камина bookmatch">
+                <img src="assets/img/master-portrait-bookmatch.jpg" alt="" class="about-thumb-img--top">
+              </button>
+              <button type="button" role="tab" class="about-thumb" data-about-thumb="2" aria-selected="false" aria-label="Фото 3: Сборка резного портала в мастерской">
+                <img src="assets/img/workshop-beige-carved.jpg" alt="">
+              </button>
+              <button type="button" role="tab" class="about-thumb" data-about-thumb="3" aria-selected="false" aria-label="Фото 4: Портал из оникса с подсветкой в цехе">
+                <img src="assets/img/workshop-onyx-portal.jpg" alt="">
+              </button>
+              <button type="button" role="tab" class="about-thumb" data-about-thumb="4" aria-selected="false" aria-label="Фото 5: Перевозка крупноформатных слэбов">
+                <img src="assets/img/delivery-slab-trailer.jpg" alt="">
+              </button>
+            </div>
           </div>
         </div>
       </div>
