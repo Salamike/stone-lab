@@ -29,7 +29,7 @@ window.PORTFOLIO_ITEMS = [
     title: 'Пристенный камин (высота 3м)',
     category: 'modern',
     material: 'Мрамор (Неро Марквина)',
-    details: 'Дровяная топка с панорамным стеклом, задняя каменная перемычка и полированный короб в потолок',
+    details: 'Дровяная топка с панорамным стеклом на кирпичном основании, два Г-образных столбика и полые П-образные ярусы короба в потолок',
     img: 'assets/img/hero-nero-monolith.jpg',
     aspect: 'portrait',
     featured: true
@@ -660,20 +660,22 @@ window.PRICING_CASES = [
       cmsPrefix: 'ht3d_label_',
       baseSpread: 0.44,
       layers: [
-        { id: '01_podium',     group: 'podium',     img: 'assets/img/hitech3d/01_podium.png',     dx:  0.00, dy:   5.0, phase: 0.0, amp: 0.25, anchorX: 41.20, anchorY: 84.38, hitPoly: [[21.08, 88.0], [22.25, 79.62], [28.5, 75.88], [41.08, 79.75], [42.0, 87.75], [41.33, 88.75], [33.33, 92.62], [24.0, 89.62]] },
-        { id: '02_peremychka', group: 'peremychka', img: 'assets/img/hitech3d/02_peremychka.png', dx:  5.80, dy:  -0.6, phase: 0.9, amp: 0.36, anchorX: 41.20, anchorY: 71.19, hitPoly: [[27.25, 63.25], [27.75, 62.12], [30.08, 61.88], [41.25, 65.5], [42.0, 66.12], [41.5, 80.38], [29.33, 77.38], [27.5, 76.62]] },
-        { id: '03_topka',      group: 'topka',      img: 'assets/img/hitech3d/03_topka.png',      dx: -4.20, dy:   2.2, phase: 1.8, amp: 0.42, anchorX: 37.87, anchorY: 73.19, hitPoly: [[23.5, 66.12], [24.92, 65.12], [29.58, 63.25], [38.5, 66.12], [39.0, 66.62], [35.5, 82.5], [32.42, 83.0], [23.92, 80.25]] },
-        { id: '04_korob_niz',  group: 'korob_niz',  img: 'assets/img/hitech3d/04_korob_niz.png',  dx:  0.00, dy:  -3.2, phase: 2.7, amp: 0.38, anchorX: 41.20, anchorY: 55.44, hitPoly: [[21.25, 45.12], [24.42, 43.12], [29.08, 40.75], [33.58, 42.12], [41.58, 44.75], [41.83, 65.75], [34.92, 69.88], [31.58, 69.38]] },
-        { id: '05_korob_sred', group: 'korob_sred', img: 'assets/img/hitech3d/05_korob_sred.png', dx:  0.00, dy:  -7.0, phase: 3.5, amp: 0.45, anchorX: 41.20, anchorY: 34.25, hitPoly: [[21.25, 23.62], [28.67, 19.12], [35.08, 21.12], [41.5, 23.25], [40.5, 45.75], [35.25, 48.88], [33.58, 49.12], [23.0, 45.75]] },
-        { id: '06_korob_verh', group: 'korob_verh', img: 'assets/img/hitech3d/06_korob_verh.png', dx:  0.00, dy: -11.4, phase: 4.3, amp: 0.52, anchorX: 41.20, anchorY: 18.19, hitPoly: [[21.08, 10.75], [22.58, 9.12], [35.75, 12.38], [41.92, 14.5], [41.5, 23.62], [36.5, 26.62], [32.67, 27.38], [22.0, 23.88]] }
+        { id: '00_osnovanie',  group: 'osnovanie',  img: 'assets/img/hitech3d/00_osnovanie.png',  dx:  1.50, dy:   2.0, phase: 0.3, amp: 0.22, anchorX: 39.42, anchorY: 82.06, hitPoly: [[24.0, 78.38], [25.08, 77.5], [31.42, 74.38], [39.42, 78.5], [34.25, 89.62], [32.58, 90.0], [26.42, 87.5], [25.0, 86.88]] },
+        { id: '01_podium',     group: 'podium',     img: 'assets/img/hitech3d/01_podium.png',     dx: -5.50, dy:   5.8, phase: 0.0, amp: 0.25, anchorX: 41.42, anchorY: 82.44, hitPoly: [[20.92, 79.25], [22.5, 77.38], [28.33, 73.12], [41.42, 78.5], [41.25, 86.0], [40.58, 86.88], [33.0, 91.5], [21.92, 86.88]] },
+        { id: '02_peremychka', group: 'peremychka', img: 'assets/img/hitech3d/02_peremychka.png', dx:  6.20, dy:  -0.6, phase: 0.9, amp: 0.36, anchorX: 41.42, anchorY: 69.31, hitPoly: [[27.25, 60.75], [27.42, 60.12], [28.67, 59.38], [41.33, 64.62], [41.42, 78.12], [40.75, 78.88], [38.92, 78.75], [27.33, 74.0]] },
+        { id: '03_topka',      group: 'topka',      img: 'assets/img/hitech3d/03_topka.png',      dx: -4.60, dy:   0.6, phase: 1.8, amp: 0.42, anchorX: 38.42, anchorY: 71.56, hitPoly: [[23.5, 77.12], [23.75, 64.62], [24.83, 63.62], [36.33, 64.0], [38.42, 66.12], [37.75, 79.38], [33.75, 82.12], [28.5, 80.25]] },
+        { id: '04_korob_niz',  group: 'korob_niz',  img: 'assets/img/hitech3d/04_korob_niz.png',  dx:  0.00, dy:  -2.8, phase: 2.7, amp: 0.38, anchorX: 41.42, anchorY: 54.75, hitPoly: [[20.92, 51.38], [22.75, 43.38], [41.0, 45.25], [41.42, 48.12], [39.83, 65.75], [33.83, 69.88], [29.58, 68.38], [21.5, 64.88]] },
+        { id: '05_korob_sred', group: 'korob_sred', img: 'assets/img/hitech3d/05_korob_sred.png', dx:  0.00, dy:  -6.4, phase: 3.5, amp: 0.45, anchorX: 41.42, anchorY: 34.44, hitPoly: [[20.92, 31.13], [21.33, 24.5], [26.5, 20.12], [41.33, 24.25], [40.75, 44.88], [38.92, 46.5], [33.5, 50.0], [21.42, 44.88]] },
+        { id: '06_korob_verh', group: 'korob_verh', img: 'assets/img/hitech3d/06_korob_verh.png', dx:  0.00, dy: -10.0, phase: 4.3, amp: 0.52, anchorX: 41.42, anchorY: 19.44, hitPoly: [[20.92, 11.62], [21.33, 10.88], [41.17, 15.38], [41.42, 19.62], [41.17, 24.12], [37.25, 27.12], [30.67, 28.25], [21.75, 24.62]] }
       ],
       callouts: [
-        { group: 'korob_verh', layerId: '06_korob_verh', label: 'Верхний ярус с вентрешёткой',          labelY: 13 },
-        { group: 'korob_sred', layerId: '05_korob_sred', label: 'Средний ярус короба',                 labelY: 28 },
-        { group: 'korob_niz',  layerId: '04_korob_niz',  label: 'Нижний ярус короба (запил 45°)',       labelY: 44 },
-        { group: 'peremychka', layerId: '02_peremychka', label: 'Задняя каменная перемычка',            labelY: 60 },
-        { group: 'topka',      layerId: '03_topka',      label: 'Дровяная топка с панорамным стеклом',  labelY: 75 },
-        { group: 'podium',     layerId: '01_podium',     label: 'Нижний подиум с приточными решётками', labelY: 89 }
+        { group: 'korob_verh', layerId: '06_korob_verh', label: 'Верхний П-образный ярус',             labelY: 11 },
+        { group: 'korob_sred', layerId: '05_korob_sred', label: 'Средний П-образный ярус',             labelY: 24 },
+        { group: 'korob_niz',  layerId: '04_korob_niz',  label: 'Нижний П-образный ярус (45°)',        labelY: 37 },
+        { group: 'peremychka', layerId: '02_peremychka', label: 'Два Г-образных столбика',             labelY: 50 },
+        { group: 'topka',      layerId: '03_topka',      label: 'Дровяная топка с панорамным стеклом', labelY: 63 },
+        { group: 'osnovanie',  layerId: '00_osnovanie',  label: 'Кирпичное основание топки',           labelY: 76 },
+        { group: 'podium',     layerId: '01_podium',     label: 'П-образный подиум с решётками',       labelY: 89 }
       ]
     },
     cadSvg: `
@@ -706,8 +708,9 @@ window.PRICING_CASES = [
         <!-- Middle zone 585mm = 66px (y=291..357): rear stone bridge 125mm=14px (x=176..190) + 500mm glass=56px (x=118..174) -->
         <rect x="176" y="291" width="14" height="66" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.4"/>
         <rect x="118" y="292" width="56" height="64" fill="var(--accent)" fill-opacity="0.06" stroke="#b42318" stroke-width="1.4"/>
-        <!-- Podium 345mm = 39px (y=357..396) + cold-air intake slot 202x62 (155mm from floor) -->
-        <rect x="106" y="357" width="84" height="39" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Podium 345mm = 39px (y=357..396) framing brick pedestal (dashed terracotta) + intake slot 202x62 -->
+        <rect x="106" y="357" width="84" height="39" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="120" y="360" width="70" height="36" fill="#b42318" fill-opacity="0.08" stroke="#b42318" stroke-width="0.95" stroke-dasharray="4 3"/>
         <rect x="137" y="371" width="23" height="7" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1"/>
         <!-- Floor line -->
         <line x1="76" y1="396" x2="438" y2="396" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65"/>
@@ -744,12 +747,14 @@ window.PRICING_CASES = [
         <rect x="321.5" y="79" width="73" height="7" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.1"/>
         <!-- Firebox dashed upper casing -->
         <polyline points="317,291 317,232 399,232 399,291" fill="none" stroke="#b42318" stroke-width="0.95" stroke-dasharray="5 3"/>
-        <!-- Rear stone bridge behind firebox (full width) -->
-        <rect x="304" y="291" width="108" height="66" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <!-- Two L-shaped corner pillars behind firebox (left & right) -->
+        <rect x="304" y="291" width="14.5" height="66" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.1"/>
+        <rect x="397.5" y="291" width="14.5" height="66" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.1"/>
         <!-- Panoramic firebox 732x570 -> 82x64px -->
         <rect x="317" y="292" width="82" height="64" fill="var(--accent)" fill-opacity="0.06" stroke="#b42318" stroke-width="1.5"/>
-        <!-- Podium 965x345 -->
-        <rect x="304" y="357" width="108" height="39" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Hollow U-shaped podium 965x345 framing brick base (dashed terracotta) -->
+        <rect x="304" y="357" width="108" height="39" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="319" y="360" width="78" height="36" fill="#b42318" fill-opacity="0.08" stroke="#b42318" stroke-width="0.95" stroke-dasharray="4 3"/>
         <!-- Section arrows A - A -->
         <line x1="278" y1="324" x2="300" y2="324" stroke="var(--accent)" stroke-width="1.2"/>
         <text x="272" y="328" text-anchor="end" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">А</text>
@@ -778,15 +783,16 @@ window.PRICING_CASES = [
         <text x="598" y="58" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.65" font-family="inherit">Стена (пристенный монтаж)</text>
         <!-- Podium dashed footprint 965x752 -> 144x112px (x=526..670, y=68..180) -->
         <rect x="526" y="68" width="144" height="112" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.65"/>
-        <!-- Rear stone bridge (965x125 -> 144x20px) hatched -->
-        <rect x="526" y="68" width="144" height="20" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.5"/>
-        <text x="598" y="103" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">Каменная перемычка 965×125</text>
+        <!-- Two L-shaped (Г-образных) corner stone pillars (130x125 each, hollow 20mm wall) -->
+        <polygon points="526,68 534,68 534,82 548,82 548,90 526,90" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.4"/>
+        <polygon points="670,68 662,68 662,82 648,82 648,90 670,90" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.4"/>
+        <text x="598" y="103" text-anchor="middle" fill="currentColor" font-size="9" font-weight="600" font-family="inherit">Два Г-образных столбика 130×125 мм</text>
         <!-- Panoramic firebox (732x500 -> 109x74px) centered -->
-        <rect x="543.5" y="108" width="109" height="58" fill="var(--accent)" fill-opacity="0.06" stroke="#b42318" stroke-width="1.5"/>
+        <rect x="543.5" y="112" width="109" height="54" fill="var(--accent)" fill-opacity="0.06" stroke="#b42318" stroke-width="1.5"/>
         <!-- Glass arrows (3 sides!) -->
-        <text x="598" y="140" text-anchor="middle" fill="#b42318" font-size="9.5" font-weight="600" font-family="inherit">Топка 732×500</text>
-        <text x="598" y="153" text-anchor="middle" fill="#b42318" font-size="8.5" font-family="inherit">(стекло с 3 сторон)</text>
-        <text x="598" y="198" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.7" font-family="inherit">Запил наружных углов подиума и короба 45°</text>
+        <text x="598" y="138" text-anchor="middle" fill="#b42318" font-size="9.5" font-weight="600" font-family="inherit">Топка 732×500</text>
+        <text x="598" y="151" text-anchor="middle" fill="#b42318" font-size="8.5" font-family="inherit">(стекло с 3 сторон)</text>
+        <text x="598" y="198" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.7" font-family="inherit">Кирпичное основание внутри П-образного подиума</text>
 
         <!-- Vent Grille Details -->
         <line x1="504" y1="226" x2="692" y2="226" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.25"/>
@@ -806,13 +812,13 @@ window.PRICING_CASES = [
         <text x="598" y="394" text-anchor="middle" fill="currentColor" font-size="8.8" fill-opacity="0.65" font-family="inherit">наруж. размер 230 × 90 мм</text>
 
         <!-- Bottom note -->
-        <text x="358" y="468" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">Пристенный камин: задняя каменная перемычка 125 мм соединяет подиум и короб за топкой</text>
+        <text x="358" y="468" text-anchor="middle" fill="var(--accent)" font-size="10.8" font-weight="600" font-family="inherit">Пристенный камин 965×3212×752 мм: топка на кирпичном основании, два Г-образных столбика и полые П-образные ярусы (запил 45°)</text>
         <text x="358" y="486" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.7" font-family="inherit">Облицовка из слэбов мрамора Nero Marquina (20 мм), скрытые швы под 45°</text>
       </svg>
     `,
     model3dSvg: ``,
     parts: [
-      { key: 'Модель и проект', desc: 'Выезд на замеры: 750х2850х500мм', price: 'от 15 000 ₽' },
+      { key: 'Модель и проект', desc: 'Выезд на замеры: 965х3212х752мм', price: 'от 15 000 ₽' },
       { key: 'Камень', desc: 'Слэбы натурального мрамора Неро Марквина, 2 шт', price: 'от 180 000 ₽' },
       { key: 'Топка', desc: 'Дровяная топка с подъемным механизмом и панорамным стеклом', price: 'от 200 000 ₽' },
       { key: 'Работа цеха', desc: 'Раскрой деталей, запил всех наружных углов под 45°', price: 'от 120 000 ₽' },
