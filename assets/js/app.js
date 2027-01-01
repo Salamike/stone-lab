@@ -822,6 +822,526 @@
       };
     }
 
+    function mountBookmatch3D(rootEl, cfg) {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const litUrl = escapeHtml(cfg.litTex);
+      const unlitUrl = escapeHtml(cfg.unlitTex || cfg.litTex);
+
+      rootEl.innerHTML = `
+        <div class="anim3d-stage bm3d-stage" data-bm3d-stage>
+          <div class="anim3d-step-caption" data-bm-caption>1/4 · Два соседних среза блока камня</div>
+          <div class="bm3d-world">
+            <div class="bm3d-cam" data-bm-cam>
+              <div class="bm3d-led-back" data-bm-led></div>
+              <div class="bm3d-ghost bm3d-ghost--l" data-bm-gl></div>
+              <div class="bm3d-ghost bm3d-ghost--r" data-bm-gr></div>
+              <div class="bm3d-saw-plane" data-bm-saw></div>
+
+              <div class="bm3d-hinge bm3d-hinge--left" data-bm-hl>
+                <div class="bm3d-slab">
+                  <div class="bm3d-face bm3d-face--front bm3d-front--l">
+                    <div class="bm3d-tex bm3d-tex--unlit" style="background-image:url('${unlitUrl}')"></div>
+                    <div class="bm3d-tex bm3d-tex--lit" data-bm-lit-l style="background-image:url('${litUrl}')"></div>
+                    <div class="bm3d-sheen" data-bm-sheen-l></div>
+                  </div>
+                  <div class="bm3d-face bm3d-face--back"></div>
+                  <div class="bm3d-face bm3d-face--spine-l"></div>
+                  <div class="bm3d-face bm3d-face--outer-l"></div>
+                  <div class="bm3d-face bm3d-face--top"></div>
+                  <div class="bm3d-face bm3d-face--bottom"></div>
+                </div>
+              </div>
+
+              <div class="bm3d-hinge bm3d-hinge--right" data-bm-hr>
+                <div class="bm3d-slab">
+                  <div class="bm3d-face bm3d-face--front bm3d-front--r">
+                    <div class="bm3d-tex bm3d-tex--unlit" style="background-image:url('${unlitUrl}')"></div>
+                    <div class="bm3d-tex bm3d-tex--lit" data-bm-lit-r style="background-image:url('${litUrl}')"></div>
+                    <div class="bm3d-sheen" data-bm-sheen-r></div>
+                  </div>
+                  <div class="bm3d-face bm3d-face--back"></div>
+                  <div class="bm3d-face bm3d-face--spine-r"></div>
+                  <div class="bm3d-face bm3d-face--outer-r"></div>
+                  <div class="bm3d-face bm3d-face--top"></div>
+                  <div class="bm3d-face bm3d-face--bottom"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="anim3d-bar" data-anim-bar>
+            <button type="button" class="anim3d-play-btn" data-bm-play aria-pressed="${reducedMotion ? 'true' : 'false'}">${reducedMotion ? 'Играть' : 'Пауза'}</button>
+            <div class="anim3d-steps" role="group" aria-label="Этапы сборки панно">
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.08">Блок</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.34">Полировка</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.76">Разворот</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.98">Свет</button>
+            </div>
+            <input type="range" class="anim3d-scrubber" min="0" max="1000" value="${reducedMotion ? 760 : 0}" aria-label="Фаза анимации" data-bm-scrub>
+          </div>
+        </div>
+      `;
+
+      const stage = rootEl.querySelector('[data-bm3d-stage]');
+      const cam = rootEl.querySelector('[data-bm-cam]');
+      const hl = rootEl.querySelector('[data-bm-hl]');
+      const hr = rootEl.querySelector('[data-bm-hr]');
+      const gl = rootEl.querySelector('[data-bm-gl]');
+      const gr = rootEl.querySelector('[data-bm-gr]');
+      const saw = rootEl.querySelector('[data-bm-saw]');
+      const led = rootEl.querySelector('[data-bm-led]');
+      const litL = rootEl.querySelector('[data-bm-lit-l]');
+      const litR = rootEl.querySelector('[data-bm-lit-r]');
+      const sheenL = rootEl.querySelector('[data-bm-sheen-l]');
+      const sheenR = rootEl.querySelector('[data-bm-sheen-r]');
+      const caption = rootEl.querySelector('[data-bm-caption]');
+      const playBtn = rootEl.querySelector('[data-bm-play]');
+      const scrub = rootEl.querySelector('[data-bm-scrub]');
+      const stepBtns = Array.from(rootEl.querySelectorAll('[data-bm-jump]'));
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+      let progress = reducedMotion ? 0.76 : 0.0;
+      let playing = !reducedMotion;
+      let hoverPause = false;
+      let dragging = false;
+      let userRotY = 0;
+      let userRotX = 0;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let origRotY = 0;
+      let origRotX = 0;
+      let rafId = null;
+      let dead = false;
+      let lastNow = performance.now();
+
+      function applyFrame(p) {
+        let openAngle, sep, ghostOp, sawOp, sheenOp, sheenPos, litOp, camX, camY, stepIdx, stepTxt;
+
+        if (p < 0.22) {
+          const t = easeInOut(p / 0.22);
+          openAngle = 86;
+          sep = lerp(4, 14, t);
+          ghostOp = lerp(0.58, 0.36, t);
+          sawOp = lerp(0.85, 0.45, t);
+          sheenOp = 0;
+          sheenPos = -120;
+          litOp = 0;
+          camX = lerp(-15, -14, t);
+          camY = lerp(-34, -26, t);
+          stepIdx = 0;
+          stepTxt = '1/4 · Два соседних среза одного блока камня';
+        } else if (p < 0.46) {
+          const t = easeInOut((p - 0.22) / 0.24);
+          openAngle = lerp(86, 62, t);
+          sep = lerp(14, 28, t);
+          ghostOp = lerp(0.36, 0, t);
+          sawOp = lerp(0.45, 0, t);
+          sheenOp = Math.sin(t * Math.PI) * 0.9;
+          sheenPos = lerp(-110, 125, t);
+          litOp = 0;
+          camX = lerp(-14, -12, t);
+          camY = lerp(-26, -16, t);
+          stepIdx = 1;
+          stepTxt = '2/4 · Полировка двух внутренних сторон одного распила';
+        } else if (p < 0.80) {
+          const t = easeInOut((p - 0.46) / 0.34);
+          openAngle = lerp(62, 0, t);
+          sep = lerp(28, 0, t);
+          ghostOp = 0;
+          sawOp = 0;
+          sheenOp = 0;
+          sheenPos = 130;
+          litOp = 0;
+          camX = lerp(-12, -6, t);
+          camY = lerp(-16, -4, t);
+          stepIdx = 2;
+          stepTxt = '3/4 · Разворот «книжкой»: один вертикальный шов';
+        } else {
+          const t = easeInOut((p - 0.80) / 0.20);
+          openAngle = 0;
+          sep = 0;
+          ghostOp = 0;
+          sawOp = 0;
+          sheenOp = 0;
+          sheenPos = 130;
+          litOp = t;
+          camX = lerp(-6, -3, t);
+          camY = lerp(-4, 0, t);
+          stepIdx = 3;
+          stepTxt = '4/4 · Включение LED-подсветки: зеркальная «бабочка»';
+        }
+
+        hl.style.transform = `translate3d(${(-sep).toFixed(2)}px, 0, 8px) rotateY(${openAngle.toFixed(2)}deg)`;
+        hr.style.transform = `translate3d(${sep.toFixed(2)}px, 0, 8px) rotateY(${(-openAngle).toFixed(2)}deg)`;
+        gl.style.opacity = ghostOp.toFixed(3);
+        gr.style.opacity = ghostOp.toFixed(3);
+        saw.style.opacity = sawOp.toFixed(3);
+        led.style.opacity = (litOp * 0.92).toFixed(3);
+        litL.style.opacity = litOp.toFixed(3);
+        litR.style.opacity = litOp.toFixed(3);
+        sheenL.style.opacity = sheenOp.toFixed(3);
+        sheenR.style.opacity = sheenOp.toFixed(3);
+        sheenL.style.transform = `translateX(${sheenPos.toFixed(1)}%) skewX(-18deg)`;
+        sheenR.style.transform = `translateX(${(-sheenPos).toFixed(1)}%) skewX(18deg)`;
+        cam.style.transform = `rotateX(${(camX + userRotX).toFixed(2)}deg) rotateY(${(camY + userRotY).toFixed(2)}deg)`;
+        caption.textContent = stepTxt;
+        scrub.value = String(Math.round(p * 1000));
+        stepBtns.forEach((b, i) => b.classList.toggle('is-active', i === stepIdx));
+      }
+
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playing = !playing;
+        playBtn.textContent = playing ? 'Пауза' : 'Играть';
+        playBtn.setAttribute('aria-pressed', String(!playing));
+      });
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          progress = clamp01(parseFloat(btn.getAttribute('data-bm-jump')) || 0);
+          playing = false;
+          playBtn.textContent = 'Играть';
+          playBtn.setAttribute('aria-pressed', 'true');
+          applyFrame(progress);
+        });
+      });
+
+      scrub.addEventListener('input', (e) => {
+        e.stopPropagation();
+        progress = clamp01((parseFloat(scrub.value) || 0) / 1000);
+        playing = false;
+        playBtn.textContent = 'Играть';
+        playBtn.setAttribute('aria-pressed', 'true');
+        applyFrame(progress);
+      });
+
+      stage.addEventListener('mouseenter', () => { hoverPause = true; });
+      stage.addEventListener('mouseleave', () => { hoverPause = false; });
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-anim-bar]')) return;
+        dragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        origRotY = userRotY;
+        origRotX = userRotX;
+        stage.classList.add('is-grabbing');
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        userRotY = Math.max(-36, Math.min(36, origRotY + (e.clientX - dragStartX) * 0.25));
+        userRotX = Math.max(-18, Math.min(18, origRotX - (e.clientY - dragStartY) * 0.2));
+        applyFrame(progress);
+      });
+
+      const endOrbit = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove('is-grabbing');
+        try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      stage.addEventListener('pointerup', endOrbit);
+      stage.addEventListener('pointercancel', endOrbit);
+
+      applyFrame(progress);
+
+      function tick(now) {
+        if (dead) return;
+        const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
+        lastNow = now;
+        if (playing && !hoverPause && !dragging && !document.hidden) {
+          // Subtle dwell near end so finished lit bookmatch lingers nicely
+          const speed = progress > 0.90 ? 0.05 : 0.095;
+          progress = (progress + dt * speed) % 1.0;
+          applyFrame(progress);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      rafId = requestAnimationFrame(tick);
+      return () => {
+        dead = true;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
+    }
+
+    function mountSlabFold3D(rootEl, cfg) {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const texUrl = escapeHtml(cfg.slabTex);
+
+      rootEl.innerHTML = `
+        <div class="anim3d-stage sf3d-stage" data-sf3d-stage>
+          <div class="anim3d-step-caption" data-sf-caption>1/4 · Цельный слэб полосатого оникса</div>
+          <div class="sf3d-world">
+            <div class="sf3d-cam" data-sf-cam>
+              <div class="sf3d-deck" data-sf-deck style="background-image:url('${texUrl}')">
+                <div class="sf3d-cutout"></div>
+                <div class="sf3d-miter-lines" data-sf-miters></div>
+
+                <div class="sf3d-offcut sf3d-offcut--tl" data-sf-o="tl" style="background-image:url('${texUrl}')"></div>
+                <div class="sf3d-offcut sf3d-offcut--tr" data-sf-o="tr" style="background-image:url('${texUrl}')"></div>
+                <div class="sf3d-offcut sf3d-offcut--bl" data-sf-o="bl" style="background-image:url('${texUrl}')"></div>
+                <div class="sf3d-offcut sf3d-offcut--br" data-sf-o="br" style="background-image:url('${texUrl}')"></div>
+
+                <div class="sf3d-panel sf3d-back" data-sf-back style="background-image:url('${texUrl}')">
+                  <div class="sf3d-panel-back"></div>
+                </div>
+                <div class="sf3d-panel sf3d-front" data-sf-front style="background-image:url('${texUrl}')">
+                  <div class="sf3d-panel-back"></div>
+                </div>
+                <div class="sf3d-panel sf3d-left" data-sf-left style="background-image:url('${texUrl}')">
+                  <div class="sf3d-panel-back"></div>
+                </div>
+                <div class="sf3d-panel sf3d-right" data-sf-right style="background-image:url('${texUrl}')">
+                  <div class="sf3d-panel-back"></div>
+                </div>
+
+                <div class="sf3d-burner" data-sf-burner>
+                  <div class="sf3d-burner-plate">
+                    <div class="sf3d-flames" data-sf-flames>
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="anim3d-bar" data-anim-bar>
+            <button type="button" class="anim3d-play-btn" data-sf-play aria-pressed="${reducedMotion ? 'true' : 'false'}">${reducedMotion ? 'Играть' : 'Пауза'}</button>
+            <div class="anim3d-steps" role="group" aria-label="Этапы складывания слэба">
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.06">Слэб</button>
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.30">Раскрой 45°</button>
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.62">Сборка</button>
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.96">Биогорелка</button>
+            </div>
+            <input type="range" class="anim3d-scrubber" min="0" max="1000" value="${reducedMotion ? 960 : 0}" aria-label="Фаза анимации" data-sf-scrub>
+          </div>
+        </div>
+      `;
+
+      const stage = rootEl.querySelector('[data-sf3d-stage]');
+      const cam = rootEl.querySelector('[data-sf-cam]');
+      const back = rootEl.querySelector('[data-sf-back]');
+      const front = rootEl.querySelector('[data-sf-front]');
+      const left = rootEl.querySelector('[data-sf-left]');
+      const right = rootEl.querySelector('[data-sf-right]');
+      const miters = rootEl.querySelector('[data-sf-miters]');
+      const burner = rootEl.querySelector('[data-sf-burner]');
+      const flames = rootEl.querySelector('[data-sf-flames]');
+      const offcuts = {
+        tl: rootEl.querySelector('[data-sf-o="tl"]'),
+        tr: rootEl.querySelector('[data-sf-o="tr"]'),
+        bl: rootEl.querySelector('[data-sf-o="bl"]'),
+        br: rootEl.querySelector('[data-sf-o="br"]')
+      };
+      const caption = rootEl.querySelector('[data-sf-caption]');
+      const playBtn = rootEl.querySelector('[data-sf-play]');
+      const scrub = rootEl.querySelector('[data-sf-scrub]');
+      const stepBtns = Array.from(rootEl.querySelectorAll('[data-sf-jump]'));
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+
+      let progress = reducedMotion ? 0.96 : 0.0;
+      let playing = !reducedMotion;
+      let hoverPause = false;
+      let dragging = false;
+      let userRotZ = 0;
+      let userRotX = 0;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let origRotZ = 0;
+      let origRotX = 0;
+      let rafId = null;
+      let dead = false;
+      let lastNow = performance.now();
+
+      function applyFrame(p) {
+        let foldBack, foldFront, foldSides, offOp, offDrift, miterOp, burnerOp, burnerZ, flameOp, camX, camZ, camY, camS, stepIdx, stepTxt;
+
+        if (p < 0.20) {
+          const t = easeInOut(p / 0.20);
+          foldBack = 0;
+          foldFront = 0;
+          foldSides = 0;
+          offOp = lerp(0.88, 0.72, t);
+          offDrift = 0;
+          miterOp = lerp(0.15, 0.85, t);
+          burnerOp = 0;
+          burnerZ = 56;
+          flameOp = 0;
+          camX = lerp(8, 14, t);
+          camZ = 0;
+          camY = lerp(-4, -2, t);
+          camS = 0.88;
+          stepIdx = 0;
+          stepTxt = '1/4 · Цельный слэб полосатого оникса';
+        } else if (p < 0.40) {
+          const t = easeInOut((p - 0.20) / 0.20);
+          foldBack = 0;
+          foldFront = 0;
+          foldSides = 0;
+          offOp = lerp(0.72, 0, t);
+          offDrift = lerp(0, 22, t);
+          miterOp = lerp(0.85, 1, t);
+          burnerOp = 0;
+          burnerZ = 56;
+          flameOp = 0;
+          camX = lerp(14, 34, t);
+          camZ = lerp(0, -14, t);
+          camY = lerp(-2, 6, t);
+          camS = lerp(0.88, 0.92, t);
+          stepIdx = 1;
+          stepTxt = '2/4 · Раскрой плоской развёртки с запилом 45°';
+        } else if (p < 0.78) {
+          const raw = (p - 0.40) / 0.38;
+          const tBack = easeInOut(clamp01(raw / 0.72));
+          const tSide = easeInOut(clamp01((raw - 0.14) / 0.72));
+          const tFront = easeInOut(clamp01((raw - 0.24) / 0.72));
+          const tCam = easeInOut(raw);
+          foldBack = lerp(0, -90, tBack);
+          foldSides = lerp(0, 90, tSide);
+          foldFront = lerp(0, -90, tFront);
+          offOp = 0;
+          offDrift = 24;
+          miterOp = lerp(1, 0.15, tCam);
+          burnerOp = 0;
+          burnerZ = 56;
+          flameOp = 0;
+          camX = lerp(34, 62, tCam);
+          camZ = lerp(-14, -26, tCam);
+          camY = lerp(6, 20, tCam);
+          camS = lerp(0.92, 1.02, tCam);
+          stepIdx = 2;
+          stepTxt = '3/4 · Складывание граней: полосы переходят без разрыва';
+        } else {
+          const t = easeInOut((p - 0.78) / 0.22);
+          foldBack = -90;
+          foldSides = 90;
+          foldFront = -90;
+          offOp = 0;
+          offDrift = 24;
+          miterOp = 0;
+          burnerOp = clamp01(t * 2.2);
+          burnerZ = lerp(52, 2, easeInOut(clamp01(t / 0.72)));
+          flameOp = clamp01((t - 0.40) / 0.45);
+          camX = 62;
+          camZ = lerp(-26, -24, t);
+          camY = 20;
+          camS = 1.02;
+          stepIdx = 3;
+          stepTxt = '4/4 · Установка биогорелки в готовый монолит';
+        }
+
+        back.style.transform = `rotateX(${foldBack.toFixed(2)}deg)`;
+        front.style.transform = `rotateX(${foldFront.toFixed(2)}deg)`;
+        left.style.transform = `rotateY(${(-foldSides).toFixed(2)}deg)`;
+        right.style.transform = `rotateY(${foldSides.toFixed(2)}deg)`;
+        miters.style.opacity = miterOp.toFixed(3);
+
+        offcuts.tl.style.opacity = offOp.toFixed(3);
+        offcuts.tr.style.opacity = offOp.toFixed(3);
+        offcuts.bl.style.opacity = offOp.toFixed(3);
+        offcuts.br.style.opacity = offOp.toFixed(3);
+        offcuts.tl.style.transform = `translate3d(${(-offDrift).toFixed(1)}px, ${(-offDrift).toFixed(1)}px, 0)`;
+        offcuts.tr.style.transform = `translate3d(${offDrift.toFixed(1)}px, ${(-offDrift).toFixed(1)}px, 0)`;
+        offcuts.bl.style.transform = `translate3d(${(-offDrift).toFixed(1)}px, ${offDrift.toFixed(1)}px, 0)`;
+        offcuts.br.style.transform = `translate3d(${offDrift.toFixed(1)}px, ${offDrift.toFixed(1)}px, 0)`;
+
+        burner.style.opacity = burnerOp.toFixed(3);
+        burner.style.transform = `translate3d(-50%, -50%, ${burnerZ.toFixed(1)}px)`;
+        flames.style.opacity = flameOp.toFixed(3);
+
+        cam.style.transform = `translate3d(0, ${camY.toFixed(1)}px, 0) scale(${camS.toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateZ(${(camZ + userRotZ).toFixed(2)}deg)`;
+        caption.textContent = stepTxt;
+        scrub.value = String(Math.round(p * 1000));
+        stepBtns.forEach((b, i) => b.classList.toggle('is-active', i === stepIdx));
+      }
+
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playing = !playing;
+        playBtn.textContent = playing ? 'Пауза' : 'Играть';
+        playBtn.setAttribute('aria-pressed', String(!playing));
+      });
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          progress = clamp01(parseFloat(btn.getAttribute('data-sf-jump')) || 0);
+          playing = false;
+          playBtn.textContent = 'Играть';
+          playBtn.setAttribute('aria-pressed', 'true');
+          applyFrame(progress);
+        });
+      });
+
+      scrub.addEventListener('input', (e) => {
+        e.stopPropagation();
+        progress = clamp01((parseFloat(scrub.value) || 0) / 1000);
+        playing = false;
+        playBtn.textContent = 'Играть';
+        playBtn.setAttribute('aria-pressed', 'true');
+        applyFrame(progress);
+      });
+
+      stage.addEventListener('mouseenter', () => { hoverPause = true; });
+      stage.addEventListener('mouseleave', () => { hoverPause = false; });
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-anim-bar]')) return;
+        dragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        origRotZ = userRotZ;
+        origRotX = userRotX;
+        stage.classList.add('is-grabbing');
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        userRotZ = Math.max(-45, Math.min(45, origRotZ - (e.clientX - dragStartX) * 0.3));
+        userRotX = Math.max(-22, Math.min(20, origRotX - (e.clientY - dragStartY) * 0.22));
+        applyFrame(progress);
+      });
+
+      const endOrbit = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        stage.classList.remove('is-grabbing');
+        try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+      };
+      stage.addEventListener('pointerup', endOrbit);
+      stage.addEventListener('pointercancel', endOrbit);
+
+      applyFrame(progress);
+
+      function tick(now) {
+        if (dead) return;
+        const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
+        lastNow = now;
+        if (playing && !hoverPause && !dragging && !document.hidden) {
+          const speed = progress > 0.90 ? 0.045 : 0.088;
+          progress = (progress + dt * speed) % 1.0;
+          applyFrame(progress);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      rafId = requestAnimationFrame(tick);
+      return () => {
+        dead = true;
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
+    }
+
     function renderCase() {
       if (cleanup3D) {
         cleanup3D();
@@ -903,7 +1423,13 @@
 
       const p3dMount = stageEl.querySelector('[data-p3d-mount]');
       if (p3dMount && data.interactive3d) {
-        cleanup3D = mountInteractive3D(p3dMount, data.interactive3d);
+        if (data.interactive3d.type === 'bookmatch3d') {
+          cleanup3D = mountBookmatch3D(p3dMount, data.interactive3d);
+        } else if (data.interactive3d.type === 'slabfold3d') {
+          cleanup3D = mountSlabFold3D(p3dMount, data.interactive3d);
+        } else {
+          cleanup3D = mountInteractive3D(p3dMount, data.interactive3d);
+        }
       }
 
       const zoomBtn = stageEl.querySelector('[data-stage-zoom]');

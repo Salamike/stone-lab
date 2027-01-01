@@ -85,6 +85,16 @@ window.PORTFOLIO_ITEMS = [
     featured: true
   },
   {
+    id: 'onyx-shelf-lit',
+    title: 'Полка с подсветкой из бежевого оникса',
+    category: 'onyx',
+    material: 'Бежевый оникс с LED-подсветкой',
+    details: 'Сквозная подсвеченная ниша-полка из натурального полупрозрачного оникса с запилом торцов под 45°',
+    img: 'assets/img/onyx-shelf-lit.jpg',
+    aspect: 'landscape',
+    featured: true
+  },
+  {
     id: 'onyx-vertical-panel',
     title: 'Вертикальное световое панно',
     category: 'onyx',
@@ -751,33 +761,41 @@ window.PRICING_CASES = [
     id: 'case-onyx',
     tabLabel: 'Панно из оникса с подсветкой',
     title: 'Панно из оникса bookmatch с равномерной подсветкой',
-    summary: 'Зеркальная раскладка четырех плит полупрозрачного оникса с диммируемой светодиодной матрицей и обслуживаемым узлом крепления. Без ярких пятен и видимых швов.',
+    summary: 'Зеркальная раскладка двух половин полупрозрачного оникса с одним вертикальным швом по центру, диммируемой LED-матрицей и обслуживаемым креплением. Рисунок сходится «бабочкой» за счет полировки соседних сторон одного распила блока.',
     finishedImg: 'assets/img/hero-onyx-lit.jpg',
     finishedOrient: 'landscape',
     finishedCaption: 'Панно с включенной теплой подсветкой в интерьере гостиной',
     workshopImg: 'assets/img/workshop-onyx-portal.jpg',
     workshopOrient: 'landscape',
     workshopCaption: 'Проверка просвета и температуры свечения оникса еще на этапе цеха',
-    cadCaption: 'Схема раскладки 4 плит bookmatch и разрез светового короба',
-    model3dCaption: 'Послойная 3D-схема: стена, матрица LED, рассеиватель и слэб оникса',
+    cadCaption: 'Схема раскладки 2 половин bookmatch (вертикальный шов) и разрез светового короба',
+    model3dCaption: 'Анимация bookmatch: два соседних среза блока камня полируются и разворачиваются «книжкой». Вращайте мышкой или двигайте ползунок',
+    interactive3d: {
+      type: 'bookmatch3d',
+      litTex: 'assets/img/onyx-bookmatch-tex.jpg',
+      unlitTex: 'assets/img/onyx-bookmatch-unlit-tex.jpg'
+    },
     cadSvg: `
-      <svg class="tech-svg" viewBox="0 0 640 420" role="img" aria-label="Чертеж панно из оникса с подсветкой">
+      <svg class="tech-svg" viewBox="0 0 680 420" role="img" aria-label="Чертеж панно из оникса из 2 половин с вертикальным швом">
         <defs>
           <pattern id="gridOnyx" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1"/>
           </pattern>
         </defs>
-        <rect width="640" height="420" fill="url(#gridOnyx)"/>
-        <!-- 4 bookmatch slabs -->
+        <rect width="680" height="420" fill="url(#gridOnyx)"/>
+        <!-- 2 bookmatch halves with ONE vertical center seam -->
         <rect x="86" y="70" width="280" height="260" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="2"/>
-        <line x1="226" y1="70" x2="226" y2="330" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="6 4"/>
-        <line x1="86" y1="200" x2="366" y2="200" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="6 4"/>
-        <!-- Mirrored wave lines -->
-        <path d="M226,130 Q180,150 130,115 M226,130 Q272,150 322,115 M226,270 Q180,250 130,285 M226,270 Q272,250 322,285" fill="none" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.3"/>
-        <text x="156" y="138" text-anchor="middle" fill="currentColor" font-size="11" fill-opacity="0.7" font-family="inherit">Плита A</text>
-        <text x="296" y="138" text-anchor="middle" fill="currentColor" font-size="11" fill-opacity="0.7" font-family="inherit">Плита A*</text>
-        <text x="156" y="276" text-anchor="middle" fill="currentColor" font-size="11" fill-opacity="0.7" font-family="inherit">Плита B</text>
-        <text x="296" y="276" text-anchor="middle" fill="currentColor" font-size="11" fill-opacity="0.7" font-family="inherit">Плита B*</text>
+        <line x1="226" y1="62" x2="226" y2="338" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <!-- Mirrored butterfly wave lines across the vertical seam -->
+        <path d="M226,112 Q188,136 146,102 M226,112 Q264,136 306,102" fill="none" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.4"/>
+        <path d="M226,168 Q170,192 126,154 M226,168 Q282,192 326,154" fill="none" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.4"/>
+        <path d="M226,232 Q178,214 134,252 M226,232 Q274,214 318,252" fill="none" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.4"/>
+        <path d="M226,288 Q186,272 150,308 M226,288 Q266,272 302,308" fill="none" stroke="currentColor" stroke-opacity="0.42" stroke-width="1.4"/>
+        <text x="156" y="204" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600" fill-opacity="0.82" font-family="inherit">Плита А</text>
+        <text x="156" y="221" text-anchor="middle" fill="currentColor" font-size="10.5" fill-opacity="0.62" font-family="inherit">левый срез</text>
+        <text x="296" y="204" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600" fill-opacity="0.82" font-family="inherit">Плита А*</text>
+        <text x="296" y="221" text-anchor="middle" fill="currentColor" font-size="10.5" fill-opacity="0.62" font-family="inherit">зеркальный срез</text>
+        <text x="226" y="54" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">Вертикальный шов (bookmatch)</text>
         <!-- Section view -->
         <text x="488" y="48" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600" font-family="inherit">Разрез светового короба</text>
         <rect x="440" y="70" width="16" height="260" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.2"/>
@@ -790,48 +808,130 @@ window.PRICING_CASES = [
         <text x="526" y="248" fill="currentColor" font-size="11" font-family="inherit">Несущая рама</text>
         <!-- Dimensions -->
         <line x1="86" y1="358" x2="366" y2="358" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="226" y="378" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="inherit">2800 мм (раскладка бабочка)</text>
+        <text x="226" y="378" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="inherit">2800 мм (2 половины по 1400 мм)</text>
         <line x1="60" y1="70" x2="60" y2="330" stroke="var(--accent)" stroke-width="1.3"/>
         <text x="50" y="204" text-anchor="end" fill="var(--accent)" font-size="12" font-family="inherit">2600</text>
       </svg>
     `,
-    model3dSvg: `
-      <svg class="tech-svg" viewBox="0 0 640 420" role="img" aria-label="Послойная 3D-схема подсветки оникса">
-        <defs>
-          <pattern id="isoGridOnyx" width="28" height="28" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1" fill="currentColor" fill-opacity="0.16"/>
-          </pattern>
-        </defs>
-        <rect width="640" height="420" fill="url(#isoGridOnyx)"/>
-        <!-- Layer 1: aluminum frame -->
-        <polygon points="150,92 260,136 260,318 150,274" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.6"/>
-        <!-- Layer 2: LED matrix -->
-        <polygon points="218,108 328,152 328,334 218,290" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="1.4"/>
-        <line x1="242" y1="128" x2="242" y2="296" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="4 8"/>
-        <line x1="274" y1="141" x2="274" y2="309" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="4 8"/>
-        <line x1="306" y1="154" x2="306" y2="322" stroke="var(--accent)" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="4 8"/>
-        <!-- Layer 3: Onyx slab bookmatch -->
-        <polygon points="292,126 410,174 410,356 292,308" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2"/>
-        <line x1="351" y1="150" x2="351" y2="332" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity="0.6"/>
-        <line x1="292" y1="217" x2="410" y2="265" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity="0.6"/>
-        <!-- Callouts -->
-        <line x1="176" y1="92" x2="128" y2="70" stroke="currentColor" stroke-width="1"/>
-        <text x="122" y="74" text-anchor="end" fill="currentColor" font-size="11.5" font-family="inherit">1. Каркас</text>
-        <line x1="272" y1="126" x2="310" y2="70" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="318" y="74" fill="var(--accent)" font-size="11.5" font-family="inherit">2. LED-матрица</text>
-        <line x1="406" y1="218" x2="458" y2="218" stroke="currentColor" stroke-width="1.2"/>
-        <text x="466" y="214" fill="currentColor" font-size="11.5" font-family="inherit">3. Плиты оникса</text>
-        <text x="466" y="232" fill="currentColor" fill-opacity="0.7" font-size="11" font-family="inherit">Подгонка рисунка</text>
-        <text x="466" y="248" fill="currentColor" fill-opacity="0.7" font-size="11" font-family="inherit">в одну линию</text>
-      </svg>
-    `,
+    model3dSvg: ``,
     parts: [
       { key: 'Модель и проект', desc: 'Отбор слэбов bookmatch, световой расчет и схема доступа к блокам питания', price: 'от 35 000 ₽' },
-      { key: 'Камень (Б)', desc: 'Четыре сопряженных слэба полупрозрачного натурального оникса', price: 'от 360 000 ₽' },
+      { key: 'Камень (Б)', desc: 'Два сопряженных слэба (2 половины) полупрозрачного натурального оникса из одного блока', price: 'от 360 000 ₽' },
       { key: 'Топка или подсветка', desc: 'Для панно: LED-матрица, рассеиватель и диммер (при встройке очага: биотопливный блок)', price: 'от 60 000 ₽' },
       { key: 'Работа цеха', desc: 'Армирование, калибровка стыков, сборка рамы и тест свечения', price: 'от 130 000 ₽' },
       { key: 'Доставка и монтаж', desc: 'Бережная доставка, навеска слэбов и подключение электрики', price: 'от 95 000 ₽' }
     ],
     total: 'пример: ~680 000 ₽'
+  },
+  {
+    id: 'case-slab-bio',
+    tabLabel: 'Биокамин из одного слэба',
+    title: 'Линейный биокамин из полосатого оникса (развёртка из одного слэба)',
+    summary: 'Пристенный биокамин с настенным панно и монолитным подиумом. Все пять граней выкроены из одного слэба с запилом под 45°, поэтому природные полосы камня без разрыва переходят со стены на столешницу, фасад и торцы.',
+    finishedImg: 'assets/img/modern-onyx-bio.jpg',
+    finishedOrient: 'portrait',
+    finishedCaption: 'Готовый биокамин из полосатого оникса Тайгер с непрерывным переходом рисунка по граням',
+    workshopImg: 'assets/img/master-bookmatch.jpg',
+    workshopOrient: 'landscape',
+    workshopCaption: 'Подгонка рисунка слэбов по углам и контрольный монтаж на объекте',
+    cadCaption: 'Плоская развёртка деталей на одном слэбе (запил 45°) и основные габариты камина',
+    model3dCaption: 'Анимация складывания камина из плоской развёртки одного слэба: вращайте мышкой или двигайте ползунок',
+    interactive3d: {
+      type: 'slabfold3d',
+      slabTex: 'assets/img/slab-fold-tex.jpg'
+    },
+    cadSvg: `
+      <svg class="tech-svg" viewBox="0 0 680 430" role="img" aria-label="Развёртка биокамина из одного слэба с запилом 45 градусов">
+        <defs>
+          <pattern id="gridSlab" width="22" height="22" patternUnits="userSpaceOnUse">
+            <path d="M 22 0 L 0 0 0 22" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="680" height="430" fill="url(#gridSlab)"/>
+
+        <!-- Left: Flat net on 1 slab (2600x1800 mm) -->
+        <text x="235" y="34" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600" font-family="inherit">Плоская развёртка на 1 слэбе (2600×1800 мм)</text>
+        <!-- Outer slab boundary -->
+        <rect x="40" y="54" width="390" height="286" fill="currentColor" fill-opacity="0.03" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4" stroke-opacity="0.5"/>
+
+        <!-- Continuous vein guides crossing all seams -->
+        <path d="M40,94 Q140,86 240,96 T430,90" fill="none" stroke="#9a6b32" stroke-opacity="0.32" stroke-width="1.2"/>
+        <path d="M40,148 Q150,158 260,144 T430,152" fill="none" stroke="#9a6b32" stroke-opacity="0.32" stroke-width="1.2"/>
+        <path d="M40,218 Q135,212 235,222 T430,214" fill="none" stroke="#9a6b32" stroke-opacity="0.38" stroke-width="1.3"/>
+        <path d="M40,248 Q150,256 260,244 T430,250" fill="none" stroke="#9a6b32" stroke-opacity="0.38" stroke-width="1.3"/>
+        <path d="M40,296 Q140,288 240,298 T430,292" fill="none" stroke="#9a6b32" stroke-opacity="0.32" stroke-width="1.2"/>
+
+        <!-- Part 1: Back wall panel (1500x1250 -> x=112..358, y=64..210) -->
+        <rect x="112" y="64" width="246" height="146" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
+        <text x="235" y="132" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600" font-family="inherit">1. Настенное панно</text>
+        <text x="235" y="149" text-anchor="middle" fill="currentColor" font-size="10.5" fill-opacity="0.7" font-family="inherit">1500 × 1250 мм</text>
+
+        <!-- Part 2: Podium deck (1500x420 -> x=112..358, y=210..272) -->
+        <rect x="112" y="210" width="246" height="62" fill="var(--accent)" fill-opacity="0.08" stroke="currentColor" stroke-width="1.7"/>
+        <!-- Burner cutout (900x180) -->
+        <rect x="166" y="227" width="138" height="28" fill="#0f172a" fill-opacity="0.14" stroke="#b42318" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="235" y="245" text-anchor="middle" fill="#b42318" font-size="9.5" font-weight="600" font-family="inherit">Вырез под биотопку 900×180</text>
+        <text x="235" y="221" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.75" font-family="inherit">2. Верх подиума (1500×420)</text>
+
+        <!-- Part 3: Front apron (1500x320 -> x=112..358, y=272..324) -->
+        <rect x="112" y="272" width="246" height="52" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
+        <text x="235" y="295" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600" font-family="inherit">3. Фасад подиума</text>
+        <text x="235" y="311" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.7" font-family="inherit">1500 × 320 мм</text>
+
+        <!-- Part 4: Left end (420x320 -> x=58..112, y=210..272) -->
+        <rect x="58" y="210" width="54" height="62" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
+        <text x="85" y="237" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">4. Торец</text>
+        <text x="85" y="252" text-anchor="middle" fill="currentColor" font-size="9" fill-opacity="0.7" font-family="inherit">420×320</text>
+
+        <!-- Part 5: Right end (420x320 -> x=358..412, y=210..272) -->
+        <rect x="358" y="210" width="54" height="62" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
+        <text x="385" y="237" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">5. Торец</text>
+        <text x="385" y="252" text-anchor="middle" fill="currentColor" font-size="9" fill-opacity="0.7" font-family="inherit">420×320</text>
+
+        <!-- Highlighted 45-degree fold lines -->
+        <line x1="112" y1="210" x2="358" y2="210" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="112" y1="272" x2="358" y2="272" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="112" y1="210" x2="112" y2="272" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="358" y1="210" x2="358" y2="272" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+
+        <!-- Bottom note -->
+        <text x="235" y="366" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">Синий пунктир: линии сгиба и запила под 45°</text>
+        <text x="235" y="384" text-anchor="middle" fill="currentColor" font-size="10.5" fill-opacity="0.72" font-family="inherit">Все 5 граней стыкуются в точном продолжении полос камня</text>
+
+        <!-- Right: Side section view -->
+        <text x="562" y="34" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600" font-family="inherit">Вид сбоку (разрез)</text>
+        <!-- Floor line -->
+        <line x1="476" y1="324" x2="646" y2="324" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65"/>
+        <!-- Wall line -->
+        <line x1="510" y1="54" x2="510" y2="324" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.45"/>
+        <!-- Back slab -->
+        <rect x="510" y="64" width="12" height="202" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6"/>
+        <!-- Podium top slab -->
+        <rect x="510" y="266" width="84" height="12" fill="var(--accent)" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>
+        <!-- Podium front slab -->
+        <rect x="582" y="266" width="12" height="58" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6"/>
+        <!-- Miter 45 corner markers -->
+        <line x1="582" y1="266" x2="594" y2="278" stroke="var(--accent)" stroke-width="1.5"/>
+        <!-- Burner inset -->
+        <rect x="536" y="263" width="32" height="11" fill="#b42318" fill-opacity="0.2" stroke="#b42318" stroke-width="1.2"/>
+        <!-- Side dimensions -->
+        <line x1="490" y1="64" x2="490" y2="324" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="484" y="198" text-anchor="end" fill="var(--accent)" font-size="11" font-family="inherit">1570</text>
+        <line x1="612" y1="266" x2="612" y2="324" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="619" y="299" fill="var(--accent)" font-size="11" font-family="inherit">320</text>
+        <line x1="510" y1="348" x2="594" y2="348" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="552" y="366" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="inherit">420 мм</text>
+        <text x="552" y="384" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.7" font-family="inherit">запил угла 45°</text>
+      </svg>
+    `,
+    model3dSvg: ``,
+    parts: [
+      { key: 'Модель и проект', desc: 'Замер, карта раскроя одного слэба под переход полос, чертеж и 3D-развёртка', price: 'от 25 000 ₽' },
+      { key: 'Камень (Б)', desc: 'Один крупноформатный слэб полосатого оникса Тайгер (20 мм) и несущая основа подиума', price: 'от 165 000 ₽' },
+      { key: 'Топка', desc: 'Встраиваемая линейная биогорелка из нержавеющей стали (900 мм) с защитным стеклом', price: 'от 65 000 ₽' },
+      { key: 'Работа цеха', desc: 'Прецизионный раскрой развёртки, запил стыков под 45°, склейка в монолит и полировка', price: 'от 115 000 ₽' },
+      { key: 'Доставка и монтаж', desc: 'Бережная доставка, навеска настенного панно, установка подиума и биогорелки', price: 'от 60 000 ₽' }
+    ],
+    total: 'пример: ~430 000 ₽'
   }
 ];
