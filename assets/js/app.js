@@ -279,9 +279,17 @@
                 <img class="work-img-lit is-visible" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)} с подсветкой, ${escapeHtml(item.material)}" decoding="async">`
           : `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">`;
         const lightToggleMarkup = hasDual
-          ? `<button type="button" class="work-light-toggle is-lit" data-light-toggle aria-pressed="true" aria-label="Переключить освещение: ${escapeHtml(item.title)}" title="Переключить освещение">
-              <span class="work-light-dot" aria-hidden="true"></span>
-              <span data-light-label>Свет</span>
+          ? `<button type="button" class="work-light-toggle is-lit" data-light-toggle aria-pressed="true" aria-label="Выключить подсветку: ${escapeHtml(item.title)}" title="Выключить подсветку">
+              <svg class="work-light-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g class="bulb-on">
+                  <path fill="currentColor" fill-opacity="0.28" d="M9 18h6M10 21h4M12 6a4 4 0 0 0-2.5 7.1c.6.5 1 1.2 1 2h3c0-.8.4-1.5 1-2A4 4 0 0 0 12 6Z"/>
+                  <path d="M12 2.2v1.6M4.9 5.2l1.1 1.1M19.1 5.2l-1.1 1.1M2.5 10.5h1.6M19.9 10.5h1.6"/>
+                </g>
+                <g class="bulb-off">
+                  <path d="M9 18h6M10 21h4M10.5 15.1c0-.8-.4-1.5-1-2A4 4 0 0 1 12 6a4 4 0 0 1 2.5 7.1c-.6.5-1 1.2-1 2"/>
+                  <path d="M4 4l16 16"/>
+                </g>
+              </svg>
             </button>`
           : '';
         cols[minIdx].push(`
@@ -318,12 +326,13 @@
           e.stopPropagation();
           const fig = tBtn.closest('.work-item');
           const litEl = fig ? fig.querySelector('.work-img-lit') : null;
-          const labelEl = tBtn.querySelector('[data-light-label]');
           const isLit = !tBtn.classList.contains('is-lit');
           tBtn.classList.toggle('is-lit', isLit);
           tBtn.setAttribute('aria-pressed', String(isLit));
+          const title = isLit ? 'Выключить подсветку' : 'Включить подсветку';
+          tBtn.setAttribute('title', title);
+          tBtn.setAttribute('aria-label', title);
           if (litEl) litEl.classList.toggle('is-visible', isLit);
-          if (labelEl) labelEl.textContent = isLit ? 'Свет' : 'День';
         });
       });
 
@@ -498,93 +507,101 @@
 
     function buildInteriorSvg(theme) {
       if (theme === 'varshava') {
+        // Projected directly from 3d/fireplace_portal_varshava.blend Camera_Iso3D
         return `
           <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="vWall" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#4e4740"/>
-                <stop offset="72%" stop-color="#60564d"/>
-                <stop offset="100%" stop-color="#49413a"/>
+                <stop offset="0%" stop-color="#52483f"/>
+                <stop offset="70%" stop-color="#65584c"/>
+                <stop offset="100%" stop-color="#4e433a"/>
               </linearGradient>
-              <linearGradient id="vFloor" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#3e2d21"/>
-                <stop offset="100%" stop-color="#2a1d14"/>
+              <linearGradient id="vFloor" x1="0" y1="0" x2="0.4" y2="1">
+                <stop offset="0%" stop-color="#463122"/>
+                <stop offset="100%" stop-color="#2c1d13"/>
               </linearGradient>
-              <radialGradient id="vGlow" cx="42%" cy="56%" r="48%">
-                <stop offset="0%" stop-color="#f5e6d2" stop-opacity="0.18"/>
+              <radialGradient id="vGlow" cx="39%" cy="56%" r="48%">
+                <stop offset="0%" stop-color="#f5e6d2" stop-opacity="0.16"/>
                 <stop offset="100%" stop-color="#f5e6d2" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <rect width="600" height="400" fill="url(#vWall)"/>
+            <polygon points="0,0 600,0 600,282.5 0,361.1" fill="url(#vWall)"/>
             <rect width="600" height="400" fill="url(#vGlow)"/>
-            <rect x="0" y="0" width="600" height="16" fill="#3b3530"/>
-            <line x1="0" y1="16" x2="600" y2="16" stroke="#786c60" stroke-width="1.5"/>
-            <rect x="18" y="38" width="96" height="238" fill="none" stroke="#786c60" stroke-opacity="0.45" stroke-width="1.5"/>
-            <rect x="132" y="38" width="290" height="238" fill="none" stroke="#786c60" stroke-opacity="0.35" stroke-width="1.5"/>
-            <rect x="440" y="38" width="142" height="238" fill="none" stroke="#786c60" stroke-opacity="0.42" stroke-width="1.5"/>
-            <g opacity="0.58">
-              <rect x="14" y="42" width="76" height="260" fill="#2c1d15" stroke="#1e130d" stroke-width="1.2"/>
-              <rect x="22" y="54" width="60" height="148" fill="#3b2b22" stroke="#533f33" stroke-width="1"/>
-              <line x1="22" y1="104" x2="82" y2="104" stroke="#644c3e" stroke-width="1.2"/>
-              <line x1="22" y1="152" x2="82" y2="152" stroke="#644c3e" stroke-width="1.2"/>
-              <rect x="22" y="212" width="60" height="78" fill="#241710" stroke="#473327" stroke-width="1"/>
+            <g fill="none" stroke="#857566" stroke-opacity="0.34" stroke-width="1.3">
+              <polygon points="108,24 416,-16 416,302 108,342"/>
+              <polygon points="442,-19 586,-38 586,258 442,277"/>
             </g>
-            <polygon points="0,332 600,264 600,400 0,400" fill="url(#vFloor)"/>
-            <polygon points="0,318 600,250 600,264 0,332" fill="#3a3028"/>
-            <g stroke="#22170f" stroke-opacity="0.55" stroke-width="1">
-              <line x1="0" y1="352" x2="600" y2="284"/>
-              <line x1="0" y1="376" x2="600" y2="308"/>
-              <line x1="60" y1="400" x2="600" y2="338"/>
-              <line x1="210" y1="400" x2="600" y2="356"/>
-              <line x1="120" y1="319" x2="178" y2="390"/>
-              <line x1="280" y1="300" x2="345" y2="380"/>
-              <line x1="450" y1="281" x2="518" y2="365"/>
+            <g opacity="0.72">
+              <polygon points="0,0 76.7,0 76.7,378.1 0,388.2" fill="#2c1d14" stroke="#1b110b" stroke-width="1.2"/>
+              <polygon points="40,0 76.7,0 76.7,378.1 40,355.8" fill="#21150e" stroke="#150d08" stroke-width="1"/>
+              <polygon points="12,18 62,11 62,216 12,223" fill="#3f2f25" stroke="#5a4335" stroke-width="1"/>
+              <line x1="12" y1="88" x2="62" y2="81" stroke="#6d5241" stroke-width="1.2"/>
+              <line x1="12" y1="154" x2="62" y2="147" stroke="#6d5241" stroke-width="1.2"/>
+              <polygon points="12,238 62,231 62,340 12,347" fill="#251810" stroke="#4d372a" stroke-width="1"/>
             </g>
-            <ellipse cx="235" cy="340" rx="165" ry="28" fill="#18110c" opacity="0.45"/>
+            <polygon points="0,339.1 600,260.5 600,282.5 0,361.1" fill="#3a2f26" stroke="#2a211a" stroke-width="1"/>
+            <polygon points="0,361.1 600,282.5 600,400 0,400" fill="url(#vFloor)"/>
+            <g stroke="#21150d" stroke-opacity="0.58" stroke-width="1">
+              <line x1="0" y1="387.4" x2="600" y2="308.8"/>
+              <line x1="112" y1="400" x2="600" y2="336.0"/>
+              <line x1="330" y1="400" x2="600" y2="364.6"/>
+              <line x1="92.7" y1="348.9" x2="177" y2="400"/>
+              <line x1="312.1" y1="320.2" x2="444" y2="400"/>
+              <line x1="531.4" y1="291.5" x2="600" y2="333"/>
+            </g>
+            <line x1="0" y1="361.1" x2="600" y2="282.5" stroke="#1b120b" stroke-width="1.6" stroke-opacity="0.8"/>
+            <polygon points="79.5,350.7 373.5,312.2 427.1,338.2 120.0,378.5" fill="#140d08" opacity="0.52"/>
           </svg>`;
       }
       if (theme === 'hitech') {
+        // Projected directly from rotated 3d/fireplace_hitech_nero.blend IsoCam
         return `
           <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
-              <linearGradient id="htWall" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#e5e1d8"/>
-                <stop offset="68%" stop-color="#ebe7df"/>
-                <stop offset="100%" stop-color="#dcd6cb"/>
+              <linearGradient id="htLeft" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ded9cf"/>
+                <stop offset="100%" stop-color="#ece8e0"/>
+              </linearGradient>
+              <linearGradient id="htRight" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e3ded5"/>
+                <stop offset="100%" stop-color="#d5cfc3"/>
               </linearGradient>
               <linearGradient id="htGlass" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#c9d8cd"/>
-                <stop offset="55%" stop-color="#9fb4a0"/>
-                <stop offset="100%" stop-color="#7c8f78"/>
+                <stop offset="0%" stop-color="#cddbd1"/>
+                <stop offset="52%" stop-color="#9fb49e"/>
+                <stop offset="100%" stop-color="#7c8f76"/>
               </linearGradient>
-              <linearGradient id="htFloor" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#c8b698"/>
+              <linearGradient id="htFloor" x1="0" y1="0" x2="0.6" y2="1">
+                <stop offset="0%" stop-color="#cbb99b"/>
                 <stop offset="100%" stop-color="#b19d7d"/>
               </linearGradient>
             </defs>
-            <rect width="600" height="400" fill="url(#htWall)"/>
-            <polygon points="0,0 600,0 600,56 0,42" fill="#f3f1ec"/>
-            <polygon points="0,42 182,58 182,82 0,68" fill="#d9d3c8" stroke="#c8c1b5" stroke-width="1"/>
+            <polygon points="0,0 600,0 600,154 242.7,13 0,66.9" fill="#f4f2ed"/>
+            <polygon points="0,66.9 242.7,13 242.7,322.4 0,376.3" fill="url(#htLeft)"/>
+            <polygon points="242.7,13 600,154 600,400 242.7,322.4" fill="url(#htRight)"/>
+            <line x1="242.7" y1="13" x2="242.7" y2="322.4" stroke="#cfc8bc" stroke-width="1.4"/>
             <g>
-              <rect x="294" y="64" width="276" height="248" fill="url(#htGlass)"/>
-              <ellipse cx="352" cy="184" rx="48" ry="86" fill="#6d8663" opacity="0.55"/>
-              <ellipse cx="430" cy="164" rx="56" ry="96" fill="#5b7552" opacity="0.5"/>
-              <ellipse cx="520" cy="196" rx="52" ry="82" fill="#708965" opacity="0.48"/>
-              <line x1="348" y1="64" x2="344" y2="312" stroke="#4f5b48" stroke-width="5" opacity="0.5"/>
-              <line x1="484" y1="64" x2="488" y2="312" stroke="#53493f" stroke-width="7" opacity="0.42"/>
-              <rect x="294" y="64" width="276" height="248" fill="none" stroke="#1f2428" stroke-width="9"/>
-              <line x1="432" y1="64" x2="432" y2="312" stroke="#1f2428" stroke-width="4" opacity="0.8"/>
-              <polygon points="294,64 368,64 294,180" fill="#ffffff" opacity="0.16"/>
+              <polygon points="270,57.7 439.4,124.6 439.4,395.2 270,328.3" fill="url(#htGlass)"/>
+              <ellipse cx="316" cy="200" rx="34" ry="74" fill="#68825e" opacity="0.54"/>
+              <ellipse cx="378" cy="212" rx="44" ry="86" fill="#58714e" opacity="0.48"/>
+              <ellipse cx="422" cy="252" rx="32" ry="62" fill="#6c8561" opacity="0.45"/>
+              <line x1="308" y1="74" x2="305" y2="342" stroke="#4c5946" stroke-width="4" opacity="0.45"/>
+              <line x1="408" y1="112" x2="412" y2="384" stroke="#534a40" stroke-width="6" opacity="0.42"/>
+              <polygon points="270,57.7 439.4,124.6 439.4,395.2 270,328.3" fill="none" stroke="#1c2125" stroke-width="7"/>
+              <line x1="354.7" y1="91.1" x2="354.7" y2="361.7" stroke="#1c2125" stroke-width="3.2" opacity="0.82"/>
+              <polygon points="270,57.7 328,80.6 270,192" fill="#ffffff" opacity="0.16"/>
             </g>
-            <polygon points="0,336 286,310 600,342 600,400 0,400" fill="url(#htFloor)"/>
-            <g stroke="#9b8869" stroke-opacity="0.35" stroke-width="1">
-              <line x1="0" y1="364" x2="600" y2="372"/>
-              <line x1="115" y1="326" x2="72" y2="400"/>
-              <line x1="255" y1="313" x2="225" y2="400"/>
-              <line x1="418" y1="324" x2="442" y2="400"/>
+            <polygon points="0,376.3 242.7,322.4 600,400 0,400" fill="url(#htFloor)"/>
+            <g stroke="#968364" stroke-opacity="0.34" stroke-width="1">
+              <line x1="0" y1="395.6" x2="292" y2="331.0"/>
+              <line x1="117.7" y1="350.1" x2="244" y2="400"/>
+              <line x1="174.2" y1="337.6" x2="332" y2="400"/>
             </g>
-            <ellipse cx="195" cy="348" rx="92" ry="18" fill="#463b2d" opacity="0.22"/>
-            <line x1="0" y1="336" x2="286" y2="310" stroke="#c5beb2" stroke-width="2"/>
+            <line x1="0" y1="376.3" x2="242.7" y2="322.4" stroke="#c3bcb0" stroke-width="1.8"/>
+            <polygon points="117.7,350.1 200.0,331.9 251.6,350.3 170.5,369.0" fill="#2e261c" opacity="0.30"/>
+            <!-- Ceiling beam along left wall entering exact 500x190 cutout of top tier -->
+            <polygon points="0,85.6 149.3,52.4 149.3,70.7 0,103.9" fill="#d9d3c8" stroke="#c6bfb3" stroke-width="1"/>
+            <polygon points="0,103.9 149.3,70.7 119.1,58.7 0,85.2" fill="#c9c2b6"/>
           </svg>`;
       }
       if (theme === 'bookmatch') {
@@ -655,17 +672,17 @@
             <line x1="546" y1="0" x2="546" y2="330" stroke="#c0b097" stroke-width="6"/>
             <line x1="576" y1="0" x2="576" y2="330" stroke="#b8a78e" stroke-width="7"/>
           </g>
-          <polygon points="0,318 600,318 600,400 0,400" fill="url(#sfFloor)"/>
-          <rect x="0" y="308" width="600" height="10" fill="#c8b9a1"/>
+          <polygon points="0,304 600,304 600,400 0,400" fill="url(#sfFloor)"/>
+          <rect x="0" y="294" width="600" height="10" fill="#c8b9a1"/>
           <g stroke="#563c27" stroke-opacity="0.42" stroke-width="1">
-            <line x1="0" y1="342" x2="600" y2="342"/>
-            <line x1="0" y1="368" x2="600" y2="368"/>
-            <line x1="90" y1="318" x2="36" y2="400"/>
-            <line x1="230" y1="318" x2="196" y2="400"/>
-            <line x1="380" y1="318" x2="396" y2="400"/>
-            <line x1="520" y1="318" x2="564" y2="400"/>
+            <line x1="0" y1="330" x2="600" y2="330"/>
+            <line x1="0" y1="362" x2="600" y2="362"/>
+            <line x1="90" y1="304" x2="36" y2="400"/>
+            <line x1="230" y1="304" x2="196" y2="400"/>
+            <line x1="380" y1="304" x2="396" y2="400"/>
+            <line x1="520" y1="304" x2="564" y2="400"/>
           </g>
-          <ellipse cx="300" cy="340" rx="185" ry="26" fill="#3a2819" opacity="0.34"/>
+          <ellipse cx="300" cy="344" rx="185" ry="22" fill="#3a2819" opacity="0.34"/>
         </svg>`;
     }
 
@@ -1086,20 +1103,17 @@
           setHighlight(hit ? hit.group : null);
         }
 
-        // Only expand/contract gap when gliding over open background or gently while hovering
-        if (!hit && zoomCtrl.getZoom() <= 1.02) {
-          targetSpread = 0.04 + pt.nx * 0.96;
-          isExplodedMode = targetSpread > 0.14;
-          stage.classList.toggle('is-exploded', isExplodedMode);
-          modeBtns.forEach((b) => {
-            const want = isExplodedMode ? 'exploded' : 'assembled';
-            const active = b.getAttribute('data-p3d-mode') === want;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
+        // Only expand/contract gap when gliding over open background in exploded mode
+        if (!hit && isExplodedMode && zoomCtrl.getZoom() <= 1.02) {
+          targetSpread = 0.08 + pt.nx * 0.92;
         }
-        targetPx = (pt.nx - 0.5) * 1.4;
-        targetPy = (pt.ny - 0.5) * 1.1;
+        if (isExplodedMode) {
+          targetPx = (pt.nx - 0.5) * 1.4;
+          targetPy = (pt.ny - 0.5) * 1.1;
+        } else {
+          targetPx = 0;
+          targetPy = 0;
+        }
       });
 
       function endDrag(e) {
@@ -1193,10 +1207,10 @@
             st.velY = 0;
           }
 
-          const hoverNudge = activeGroup === l.group && !isDragged ? 0.24 : 0.0;
+          const hoverNudge = isExplodedMode && activeGroup === l.group && !isDragged ? 0.24 : 0.0;
           const sp = currentSpread + hoverNudge;
-          const floatY = reducedMotion ? 0 : Math.sin(t * 1.35 + l.phase) * l.amp * (0.25 + 0.75 * Math.min(1, sp));
-          const parallax = (0.35 + l.amp) * 0.9;
+          const floatY = reducedMotion ? 0 : Math.sin(t * 1.35 + l.phase) * l.amp * Math.min(1, sp);
+          const parallax = (0.35 + l.amp) * 0.9 * Math.min(1, sp * 2.5);
           const tx = l.dx * sp + currentPx * parallax + st.dragX;
           const ty = l.dy * sp + floatY + currentPy * parallax + st.dragY;
           st.tx = tx;
@@ -1697,10 +1711,10 @@
           burnerOp = 0;
           burnerZ = 56;
           flameOp = 0;
-          camX = lerp(62, 78, t);
-          camZ = lerp(-26, -6, t);
-          camY = lerp(22, 68, t);
-          camS = lerp(1.32, 1.16, t);
+          camX = lerp(62, 82, t);
+          camZ = lerp(-26, 0, t);
+          camY = lerp(22, 74, t);
+          camS = lerp(1.32, 1.14, t);
           stepIdx = 3;
           stepTxt = '4/5 · Установка монолита на пол к стене гостиной';
         } else {
@@ -1714,10 +1728,10 @@
           burnerOp = clamp01(t * 2.2);
           burnerZ = lerp(52, 2, easeInOut(clamp01(t / 0.72)));
           flameOp = clamp01((t - 0.40) / 0.45);
-          camX = 78;
-          camZ = -6;
-          camY = 68;
-          camS = 1.16;
+          camX = 82;
+          camZ = 0;
+          camY = 74;
+          camS = 1.14;
           stepIdx = 4;
           stepTxt = '5/5 · Установка биогорелки и живой огонь в интерьере';
         }

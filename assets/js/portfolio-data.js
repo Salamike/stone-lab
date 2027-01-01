@@ -340,8 +340,8 @@ window.PORTFOLIO_ITEMS = [
     category: 'onyx',
     material: 'Бежевый мрамор (Крема Марфил) и жёлтый оникс (Миели)',
     details: 'Встроенная мягкая подсветка каменных вставок вокруг топки',
-    img: 'assets/img/onyx-portal-lit.jpg?v=20270102',
-    unlitImg: 'assets/img/onyx-portal-unlit.jpg?v=20270102',
+    img: 'assets/img/onyx-portal-lit.jpg?v=20270102b',
+    unlitImg: 'assets/img/onyx-portal-unlit.jpg?v=20270102b',
     aspect: 'landscape',
     featured: true
   },
@@ -779,13 +779,13 @@ window.PRICING_CASES = [
       interior: 'varshava',
       baseSpread: 0.42,
       layers: [
-        { id: '01_plita',      group: 'plita',      img: 'assets/img/portal3d/01_plita.png?v=20270102',      dx:  0.00, dy:   4.2, phase: 0.0, amp: 0.28, anchorX: 63.43, anchorY: 79.04, hitPoly: [[15.0, 81.5], [60.0, 73.0], [65.0, 77.5], [64.0, 83.0], [20.33, 91.5], [15.67, 87.0]] },
-        { id: '03_kolonna_r',  group: 'kolonny',    img: 'assets/img/portal3d/03_kolonna_r.png?v=20270102',  dx:  4.60, dy:  -0.9, phase: 1.1, amp: 0.40, anchorX: 61.96, anchorY: 52.63, hitPoly: [[49.67, 28.0], [58.33, 26.0], [63.0, 30.5], [63.67, 77.5], [56.33, 78.5], [53.33, 78.0], [49.67, 74.5]] },
-        { id: '04_nizh_perem', group: 'nizh_perem', img: 'assets/img/portal3d/04_nizh_perem.png?v=20270102', dx:  2.40, dy:   3.0, phase: 2.0, amp: 0.36, anchorX: 51.53, anchorY: 75.07, hitPoly: [[25.33, 72.5], [49.67, 67.5], [53.67, 71.5], [53.67, 78.0], [29.0, 83.0], [25.33, 79.5]] },
-        { id: '05_topka',      group: 'topka',      img: 'assets/img/portal3d/05_topka.png?v=20270102',      dx:  3.90, dy:   2.4, phase: 2.8, amp: 0.46, anchorX: 51.95, anchorY: 54.33, hitPoly: [[25.33, 40.0], [49.67, 35.0], [53.33, 38.0], [53.0, 70.5], [28.33, 75.0], [25.33, 72.0]] },
-        { id: '02_kolonna_l',  group: 'kolonny',    img: 'assets/img/portal3d/02_kolonna_l.png?v=20270102',  dx: -4.60, dy:   0.9, phase: 1.1, amp: 0.40, anchorX: 25.71, anchorY: 60.51, hitPoly: [[16.33, 34.5], [25.0, 32.5], [29.0, 36.0], [29.0, 83.0], [28.0, 84.5], [20.0, 85.0], [16.33, 81.0]] },
-        { id: '06_verh_perem', group: 'verh_perem', img: 'assets/img/portal3d/06_verh_perem.png?v=20270102', dx:  0.00, dy:  -6.4, phase: 3.7, amp: 0.48, anchorX: 61.96, anchorY: 24.78, hitPoly: [[16.33, 26.0], [58.33, 17.5], [63.0, 22.0], [63.33, 30.5], [53.67, 38.5], [29.0, 43.0], [20.0, 38.0], [16.0, 34.0]] },
-        { id: '07_polka',      group: 'polka',      img: 'assets/img/portal3d/07_polka.png?v=20270102',      dx:  0.00, dy: -11.8, phase: 4.5, amp: 0.56, anchorX: 63.40, anchorY: 19.77, hitPoly: [[15.67, 23.5], [59.33, 15.0], [64.33, 19.5], [63.33, 22.0], [20.67, 30.0], [15.67, 25.0]] }
+        { id: '01_plita',      group: 'plita',      img: 'assets/img/portal3d/01_plita.png?v=20270102b',      dx:  0.00, dy:   4.2, phase: 0.0, amp: 0.28, anchorX: 63.43, anchorY: 79.04, hitPoly: [[15.0, 81.5], [60.0, 73.0], [65.0, 77.5], [64.0, 83.0], [20.33, 91.5], [15.67, 87.0]] },
+        { id: '03_kolonna_r',  group: 'kolonny',    img: 'assets/img/portal3d/03_kolonna_r.png?v=20270102b',  dx:  4.60, dy:  -0.9, phase: 1.1, amp: 0.40, anchorX: 61.96, anchorY: 52.63, hitPoly: [[49.67, 28.0], [58.33, 26.0], [63.0, 30.5], [63.67, 77.5], [56.33, 78.5], [53.33, 78.0], [49.67, 74.5]] },
+        { id: '04_nizh_perem', group: 'nizh_perem', img: 'assets/img/portal3d/04_nizh_perem.png?v=20270102b', dx:  2.40, dy:   3.0, phase: 2.0, amp: 0.36, anchorX: 51.53, anchorY: 75.07, hitPoly: [[25.33, 72.5], [49.67, 67.5], [53.67, 71.5], [53.67, 78.0], [29.0, 83.0], [25.33, 79.5]] },
+        { id: '05_topka',      group: 'topka',      img: 'assets/img/portal3d/05_topka.png?v=20270102b',      dx:  3.90, dy:   2.4, phase: 2.8, amp: 0.46, anchorX: 51.95, anchorY: 54.33, hitPoly: [[25.33, 40.0], [49.67, 35.0], [53.33, 38.0], [53.0, 70.5], [28.33, 75.0], [25.33, 72.0]] },
+        { id: '02_kolonna_l',  group: 'kolonny',    img: 'assets/img/portal3d/02_kolonna_l.png?v=20270102b',  dx: -4.60, dy:   0.9, phase: 1.1, amp: 0.40, anchorX: 25.71, anchorY: 60.51, hitPoly: [[16.33, 34.5], [25.0, 32.5], [29.0, 36.0], [29.0, 83.0], [28.0, 84.5], [20.0, 85.0], [16.33, 81.0]] },
+        { id: '06_verh_perem', group: 'verh_perem', img: 'assets/img/portal3d/06_verh_perem.png?v=20270102b', dx:  0.00, dy:  -6.4, phase: 3.7, amp: 0.48, anchorX: 61.96, anchorY: 24.78, hitPoly: [[16.33, 26.0], [58.33, 17.5], [63.0, 22.0], [63.33, 30.5], [53.67, 38.5], [29.0, 43.0], [20.0, 38.0], [16.0, 34.0]] },
+        { id: '07_polka',      group: 'polka',      img: 'assets/img/portal3d/07_polka.png?v=20270102b',      dx:  0.00, dy: -11.8, phase: 4.5, amp: 0.56, anchorX: 63.40, anchorY: 19.77, hitPoly: [[15.67, 23.5], [59.33, 15.0], [64.33, 19.5], [63.33, 22.0], [20.67, 30.0], [15.67, 25.0]] }
       ],
       callouts: [
         { group: 'polka',      layerId: '07_polka',      label: 'Верхняя полка',             labelY: 14 },
@@ -963,13 +963,13 @@ window.PRICING_CASES = [
       cmsPrefix: 'ht3d_label_',
       baseSpread: 0.44,
       layers: [
-        { id: '00_osnovanie',  group: 'osnovanie',  img: 'assets/img/hitech3d/00_osnovanie.png?v=20270102',  dx:  1.50, dy:   2.0, phase: 0.3, amp: 0.22, anchorX: 39.42, anchorY: 82.06, hitPoly: [[24.0, 78.38], [25.08, 77.5], [31.42, 74.38], [39.42, 78.5], [34.25, 89.62], [32.58, 90.0], [26.42, 87.5], [25.0, 86.88]] },
-        { id: '01_podium',     group: 'podium',     img: 'assets/img/hitech3d/01_podium.png?v=20270102',     dx: -5.50, dy:   5.8, phase: 0.0, amp: 0.25, anchorX: 41.42, anchorY: 82.44, hitPoly: [[20.92, 79.25], [22.5, 77.38], [28.33, 73.12], [41.42, 78.5], [41.25, 86.0], [40.58, 86.88], [33.0, 91.5], [21.92, 86.88]] },
-        { id: '02_peremychka', group: 'peremychka', img: 'assets/img/hitech3d/02_peremychka.png?v=20270102', dx:  6.20, dy:  -0.6, phase: 0.9, amp: 0.36, anchorX: 41.42, anchorY: 69.31, hitPoly: [[27.25, 60.75], [27.42, 60.12], [28.67, 59.38], [41.33, 64.62], [41.42, 78.12], [40.75, 78.88], [38.92, 78.75], [27.33, 74.0]] },
-        { id: '03_topka',      group: 'topka',      img: 'assets/img/hitech3d/03_topka.png?v=20270102',      dx: -4.60, dy:   0.6, phase: 1.8, amp: 0.42, anchorX: 38.42, anchorY: 71.56, hitPoly: [[23.5, 77.12], [23.75, 64.62], [24.83, 63.62], [36.33, 64.0], [38.42, 66.12], [37.75, 79.38], [33.75, 82.12], [28.5, 80.25]] },
-        { id: '04_korob_niz',  group: 'korob_niz',  img: 'assets/img/hitech3d/04_korob_niz.png?v=20270102',  dx:  0.00, dy:  -2.8, phase: 2.7, amp: 0.38, anchorX: 41.42, anchorY: 54.75, hitPoly: [[20.92, 51.38], [22.75, 43.38], [41.0, 45.25], [41.42, 48.12], [39.83, 65.75], [33.83, 69.88], [29.58, 68.38], [21.5, 64.88]] },
-        { id: '05_korob_sred', group: 'korob_sred', img: 'assets/img/hitech3d/05_korob_sred.png?v=20270102', dx:  0.00, dy:  -6.4, phase: 3.5, amp: 0.45, anchorX: 41.42, anchorY: 34.44, hitPoly: [[20.92, 31.13], [21.33, 24.5], [26.5, 20.12], [41.33, 24.25], [40.75, 44.88], [38.92, 46.5], [33.5, 50.0], [21.42, 44.88]] },
-        { id: '06_korob_verh', group: 'korob_verh', img: 'assets/img/hitech3d/06_korob_verh.png?v=20270102', dx:  0.00, dy: -10.0, phase: 4.3, amp: 0.52, anchorX: 41.42, anchorY: 19.44, hitPoly: [[20.92, 11.62], [21.33, 10.88], [41.17, 15.38], [41.42, 19.62], [41.17, 24.12], [37.25, 27.12], [30.67, 28.25], [21.75, 24.62]] }
+        { id: '00_osnovanie',  group: 'osnovanie',  img: 'assets/img/hitech3d/00_osnovanie.png?v=20270102b',  dx:  0.00, dy:   1.2, phase: 0.3, amp: 0.22, anchorX: 37.16, anchorY: 83.14, hitPoly: [[21.75, 75.5], [37.42, 75.5], [37.42, 90.57], [21.75, 90.57]] },
+        { id: '01_podium',     group: 'podium',     img: 'assets/img/hitech3d/01_podium.png?v=20270102b',     dx:  7.00, dy:   4.8, phase: 0.0, amp: 0.25, anchorX: 40.41, anchorY: 83.29, hitPoly: [[19.82, 74.83], [40.41, 74.83], [40.41, 91.81], [19.82, 91.81]] },
+        { id: '02_peremychka', group: 'peremychka', img: 'assets/img/hitech3d/02_peremychka.png?v=20270102b', dx: -6.80, dy:   0.0, phase: 0.9, amp: 0.36, anchorX: 34.03, anchorY: 68.44, hitPoly: [[19.85, 60.74], [34.08, 60.74], [34.08, 79.89], [19.85, 79.89]] },
+        { id: '03_topka',      group: 'topka',      img: 'assets/img/hitech3d/03_topka.png?v=20270102b',      dx:  5.80, dy:  -0.6, phase: 1.8, amp: 0.42, anchorX: 37.43, anchorY: 71.97, hitPoly: [[22.51, 62.05], [37.82, 62.05], [37.82, 82.38], [22.51, 82.38]] },
+        { id: '04_korob_niz',  group: 'korob_niz',  img: 'assets/img/hitech3d/04_korob_niz.png?v=20270102b',  dx:  0.00, dy:  -2.2, phase: 2.7, amp: 0.38, anchorX: 40.41, anchorY: 54.88, hitPoly: [[19.81, 40.24], [40.44, 40.24], [40.44, 69.57], [19.81, 69.57]] },
+        { id: '05_korob_sred', group: 'korob_sred', img: 'assets/img/hitech3d/05_korob_sred.png?v=20270102b', dx:  0.00, dy:  -5.2, phase: 3.5, amp: 0.45, anchorX: 40.41, anchorY: 34.17, hitPoly: [[19.81, 19.14], [40.44, 19.14], [40.44, 49.07], [19.81, 49.07]] },
+        { id: '06_korob_verh', group: 'korob_verh', img: 'assets/img/hitech3d/06_korob_verh.png?v=20270102b', dx:  0.00, dy:  -8.0, phase: 4.3, amp: 0.52, anchorX: 40.41, anchorY: 16.83, hitPoly: [[19.81, 5.78], [40.44, 5.78], [40.44, 27.98], [19.81, 27.98]] }
       ],
       callouts: [
         { group: 'korob_verh', layerId: '06_korob_verh', label: 'Верхний П-образный ярус',             labelY: 11 },

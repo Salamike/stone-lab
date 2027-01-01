@@ -18,12 +18,14 @@ window.CMS_CONFIG = {
 (function () {
   'use strict';
 
-  const DRAFT_KEY = 'stone_lab_cms_draft_v2';
+  const DRAFT_KEY = 'stone_lab_cms_draft_v3';
+  const LEGACY_DRAFT_KEY = 'stone_lab_cms_draft_v2';
   const TOKEN_KEY = 'stone_lab_gh_token';
 
   let editActive = false;
   let hasUnsaved = false;
   let pendingPublishAfterToken = false;
+  let remoteSig = '';
   let contentState = { texts: {}, cases: {}, portfolio: {}, crops: {} };
   let toggleBtn = null;
   let editorBar = null;
@@ -143,6 +145,9 @@ window.CMS_CONFIG = {
           if (key === 'contact_phone' && el.tagName === 'A' && val.trim()) {
             const digits = val.replace(/[^\d+]/g, '');
             if (digits) el.setAttribute('href', `tel:${digits}`);
+          }
+          if (key === 'contact_email' && el.tagName === 'A' && val.trim()) {
+            el.setAttribute('href', `mailto:${val.trim()}`);
           }
         });
         if (key === 'brand_name' && val.trim()) document.title = val.trim();
@@ -686,9 +691,18 @@ window.CMS_CONFIG = {
     statusEl.className = 'cms-bar-text' + (kind ? ` is-${kind}` : '');
   }
 
+  function computeSig(rawText) {
+    let h = 2166136261;
+    for (let i = 0; i < rawText.length; i++) {
+      h ^= rawText.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `${rawText.length}:${(h >>> 0).toString(16)}`;
+  }
+
   function saveDraft() {
     hasUnsaved = true;
-    safeSet(DRAFT_KEY, JSON.stringify(contentState));
+    safeSet(DRAFT_KEY, JSON.stringify({ baseSig: remoteSig, state: contentState }));
     setStatus('Есть несохраненные правки. Нажмите «Сохранить на сайт», чтобы опубликовать.', 'dirty');
   }
 
@@ -1055,7 +1069,9 @@ window.CMS_CONFIG = {
     try {
       const res = await fetch(`${window.CMS_CONFIG.filePath}?v=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) return;
-      const remote = await res.json();
+      const rawText = await res.text();
+      remoteSig = computeSig(rawText);
+      const remote = JSON.parse(rawText);
       mergeState(contentState, remote);
       applyStateToPage(contentState, false);
     } catch (err) {
@@ -1087,15 +1103,26 @@ window.CMS_CONFIG = {
     contentState = snapshotDefaults();
     await loadRemoteContent();
 
-    // Restore unsaved local draft if user refreshed while editing
+    // Purge legacy v2 draft so stale snapshots never overwrite updated site content
+    safeRemove(LEGACY_DRAFT_KEY);
+
+    // Restore unsaved local draft only if it matches the current remote content.json signature
     const draftRaw = safeGet(DRAFT_KEY);
     if (draftRaw) {
       try {
-        const draft = JSON.parse(draftRaw);
-        mergeState(contentState, draft);
-        applyStateToPage(contentState, false);
-        hasUnsaved = true;
-      } catch (err) {}
+        const parsed = JSON.parse(draftRaw);
+        const draftState = parsed && parsed.state ? parsed.state : parsed;
+        const baseSig = parsed && parsed.baseSig ? parsed.baseSig : '';
+        if (remoteSig && baseSig !== remoteSig) {
+          safeRemove(DRAFT_KEY);
+        } else {
+          mergeState(contentState, draftState);
+          applyStateToPage(contentState, false);
+          hasUnsaved = true;
+        }
+      } catch (err) {
+        safeRemove(DRAFT_KEY);
+      }
     }
 
     ensureTogglePlaque();

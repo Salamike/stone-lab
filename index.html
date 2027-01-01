@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=20270102">
-  <link rel="stylesheet" href="assets/css/variant-3.css?v=20270102">
+  <link rel="stylesheet" href="assets/css/base.css?v=20270102b">
+  <link rel="stylesheet" href="assets/css/variant-3.css?v=20270102b">
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -222,9 +222,41 @@
                 <div class="contact-val" data-cms="contact_messengers" data-cms-label="Мессенджеры">Max, WhatsApp, Telegram по номеру телефона</div>
               </div>
               <div class="contact-row">
+                <div class="contact-key" data-cms="contact_key_email" data-cms-label="Метка: Почта">Почта</div>
+                <div class="contact-val"><a href="mailto:igor.salamatin@gmail.com" data-cms="contact_email" data-cms-label="Почта">igor.salamatin@gmail.com</a></div>
+              </div>
+              <div class="contact-row">
                 <div class="contact-key" data-cms="contact_key_hours" data-cms-label="Метка: Часы работы">Часы работы</div>
                 <div class="contact-val" data-cms="contact_hours" data-cms-label="Часы работы">Ежедневно с 09:00 до 20:00</div>
               </div>
+            </div>
+            <div class="contact-channels" role="group" aria-label="Связаться в мессенджерах или по почте">
+              <a class="channel-btn" href="https://web.max.ru/" target="_blank" rel="noopener noreferrer" data-contact-link="max" aria-label="Написать в Max">
+                <img class="channel-icon" src="assets/img/icons/max-logo.svg" alt="" width="24" height="24">
+                <span>Max</span>
+              </a>
+              <a class="channel-btn" href="https://wa.me/79161676703" target="_blank" rel="noopener noreferrer" data-contact-link="whatsapp" aria-label="Написать в WhatsApp">
+                <svg class="channel-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <path fill="#25D366" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.124-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a class="channel-btn" href="https://t.me/+79161676703" target="_blank" rel="noopener noreferrer" data-contact-link="telegram" aria-label="Написать в Telegram">
+                <svg class="channel-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                  <path fill="#2AABEE" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.14-.261.26-.536.26l.192-3.05 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.867 4.326-2.96-.924c-.64-.203-.654-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
+                </svg>
+                <span>Telegram</span>
+              </a>
+              <a class="channel-btn" href="mailto:igor.salamatin@gmail.com" data-contact-link="email" aria-label="Написать на почту">
+                <svg class="channel-icon" viewBox="0 0 256 192" width="24" height="18" aria-hidden="true">
+                  <path fill="#4285F4" d="M58.182 192.05V93.14L27.507 65.08 0 49.5v125.09c0 9.66 7.825 17.46 17.455 17.46h40.727z"/>
+                  <path fill="#34A853" d="M197.818 192.05h40.727c9.636 0 17.455-7.77 17.455-17.4V49.5l-27.156 17.84-30.026 25.8v99.71z"/>
+                  <path fill="#EA4335" d="M58.182 93.14L54.008 54.49 58.182 17.5 128 69.87l69.818-52.37 4.67 34.99-4.67 40.65L128 145.5 58.182 93.14z"/>
+                  <path fill="#FBBC04" d="M197.818 17.5L197.818 93.14 256 49.5V26.23c0-21.58-24.64-33.89-41.89-20.94l-16.29 12.21z"/>
+                  <path fill="#C5221F" d="M0 49.5l26.759 20.07 31.423 23.57V17.5L41.891 5.29C24.611-7.66 0 4.65 0 26.23V49.5z"/>
+                </svg>
+                <span>Почта</span>
+              </a>
             </div>
             <div>
               <button type="button" class="btn-secondary-text" data-open-callback data-cms="btn_callback_link" data-cms-label="Кнопка: обратный звонок">Заказать обратный звонок</button>
@@ -296,8 +328,8 @@
     </div>
   </div>
 
-  <script src="assets/js/portfolio-data.js?v=20270102"></script>
-  <script src="assets/js/app.js?v=20270102"></script>
-  <script src="assets/js/cms.js?v=20270102"></script>
+  <script src="assets/js/portfolio-data.js?v=20270102b"></script>
+  <script src="assets/js/app.js?v=20270102b"></script>
+  <script src="assets/js/cms.js?v=20270102b"></script>
 </body>
 </html>
