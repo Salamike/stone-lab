@@ -415,6 +415,7 @@
     const titleEl = document.querySelector('[data-case-title]');
     const summaryEl = document.querySelector('[data-case-summary]');
     const totalEl = document.querySelector('[data-case-total]');
+    const disclaimerEl = document.querySelector('[data-case-disclaimer]');
     if (!tabsEl || !stageEl || !breakdownEl || !pricingCases.length) return;
 
     let activeCaseIdx = 0;
@@ -424,8 +425,7 @@
     const stages = [
       { id: 'finished', label: 'Готовый объект' },
       { id: 'cad', label: 'Чертеж' },
-      { id: 'model3d', label: '3D-схема' },
-      { id: 'workshop', label: 'Цех и доставка' }
+      { id: 'model3d', label: '3D-схема' }
     ];
 
     tabsEl.innerHTML = pricingCases
@@ -462,17 +462,18 @@
         )
         .join('');
 
+      const cmsPrefix = cfg.cmsPrefix || 'p3d_label_';
       const labelsMarkup = cfg.callouts
         .map(
           (c) =>
-            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" data-cms="p3d_label_${escapeHtml(c.group)}" data-cms-label="Подпись 3D: ${escapeHtml(c.label)}" style="top:${c.labelY}%">${escapeHtml(c.label)}</button>`
+            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" data-cms="${escapeHtml(cmsPrefix + c.group)}" data-cms-label="Подпись 3D: ${escapeHtml(c.label)}" style="top:${c.labelY}%">${escapeHtml(c.label)}</button>`
         )
         .join('');
 
       const mobileLegendMarkup = cfg.callouts
         .map(
           (c) =>
-            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" data-cms="p3d_label_${escapeHtml(c.group)}" data-cms-label="Подпись 3D: ${escapeHtml(c.label)}">${escapeHtml(c.label)}</button>`
+            `<button type="button" class="portal3d-label" data-label-group="${escapeHtml(c.group)}" data-cms="${escapeHtml(cmsPrefix + c.group)}" data-cms-label="Подпись 3D: ${escapeHtml(c.label)}">${escapeHtml(c.label)}</button>`
         )
         .join('');
 
@@ -1083,22 +1084,21 @@
                 <div class="sf3d-cutout"></div>
                 <div class="sf3d-miter-lines" data-sf-miters></div>
 
-                <div class="sf3d-offcut sf3d-offcut--tl" data-sf-o="tl" style="background-image:url('${texUrl}')"></div>
-                <div class="sf3d-offcut sf3d-offcut--tr" data-sf-o="tr" style="background-image:url('${texUrl}')"></div>
-                <div class="sf3d-offcut sf3d-offcut--bl" data-sf-o="bl" style="background-image:url('${texUrl}')"></div>
-                <div class="sf3d-offcut sf3d-offcut--br" data-sf-o="br" style="background-image:url('${texUrl}')"></div>
+                <div class="sf3d-offcut sf3d-offcut--left" data-sf-o="l" style="background-image:url('${texUrl}')"></div>
+                <div class="sf3d-offcut sf3d-offcut--right" data-sf-o="r" style="background-image:url('${texUrl}')"></div>
 
                 <div class="sf3d-panel sf3d-back" data-sf-back style="background-image:url('${texUrl}')">
                   <div class="sf3d-panel-back"></div>
                 </div>
                 <div class="sf3d-panel sf3d-front" data-sf-front style="background-image:url('${texUrl}')">
                   <div class="sf3d-panel-back"></div>
-                </div>
-                <div class="sf3d-panel sf3d-left" data-sf-left style="background-image:url('${texUrl}')">
-                  <div class="sf3d-panel-back"></div>
-                </div>
-                <div class="sf3d-panel sf3d-right" data-sf-right style="background-image:url('${texUrl}')">
-                  <div class="sf3d-panel-back"></div>
+                  <div class="sf3d-panel-hinges" data-sf-front-hinges></div>
+                  <div class="sf3d-panel sf3d-left" data-sf-left style="background-image:url('${texUrl}')">
+                    <div class="sf3d-panel-back"></div>
+                  </div>
+                  <div class="sf3d-panel sf3d-right" data-sf-right style="background-image:url('${texUrl}')">
+                    <div class="sf3d-panel-back"></div>
+                  </div>
                 </div>
 
                 <div class="sf3d-burner" data-sf-burner>
@@ -1131,13 +1131,12 @@
       const left = rootEl.querySelector('[data-sf-left]');
       const right = rootEl.querySelector('[data-sf-right]');
       const miters = rootEl.querySelector('[data-sf-miters]');
+      const frontHinges = rootEl.querySelector('[data-sf-front-hinges]');
       const burner = rootEl.querySelector('[data-sf-burner]');
       const flames = rootEl.querySelector('[data-sf-flames]');
       const offcuts = {
-        tl: rootEl.querySelector('[data-sf-o="tl"]'),
-        tr: rootEl.querySelector('[data-sf-o="tr"]'),
-        bl: rootEl.querySelector('[data-sf-o="bl"]'),
-        br: rootEl.querySelector('[data-sf-o="br"]')
+        l: rootEl.querySelector('[data-sf-o="l"]'),
+        r: rootEl.querySelector('[data-sf-o="r"]')
       };
       const caption = rootEl.querySelector('[data-sf-caption]');
       const playBtn = rootEl.querySelector('[data-sf-play]');
@@ -1198,16 +1197,16 @@
           camY = lerp(-2, 6, t);
           camS = lerp(0.88, 0.92, t);
           stepIdx = 1;
-          stepTxt = '2/4 · Раскрой плоской развёртки с запилом 45°';
+          stepTxt = '2/4 · Торцы остаются на нижней полосе фасада (запил 45°)';
         } else if (p < 0.78) {
           const raw = (p - 0.40) / 0.38;
           const tBack = easeInOut(clamp01(raw / 0.72));
-          const tSide = easeInOut(clamp01((raw - 0.14) / 0.72));
-          const tFront = easeInOut(clamp01((raw - 0.24) / 0.72));
+          const tFront = easeInOut(clamp01((raw - 0.14) / 0.72));
+          const tSide = easeInOut(clamp01((raw - 0.28) / 0.72));
           const tCam = easeInOut(raw);
           foldBack = lerp(0, -90, tBack);
-          foldSides = lerp(0, 90, tSide);
           foldFront = lerp(0, -90, tFront);
+          foldSides = lerp(0, 90, tSide);
           offOp = 0;
           offDrift = 24;
           miterOp = lerp(1, 0.15, tCam);
@@ -1219,7 +1218,7 @@
           camY = lerp(6, 20, tCam);
           camS = lerp(0.92, 1.02, tCam);
           stepIdx = 2;
-          stepTxt = '3/4 · Складывание граней: полосы переходят без разрыва';
+          stepTxt = '3/4 · Складывание граней: полосы сходятся без разрыва';
         } else {
           const t = easeInOut((p - 0.78) / 0.22);
           foldBack = -90;
@@ -1244,15 +1243,12 @@
         left.style.transform = `rotateY(${(-foldSides).toFixed(2)}deg)`;
         right.style.transform = `rotateY(${foldSides.toFixed(2)}deg)`;
         miters.style.opacity = miterOp.toFixed(3);
+        if (frontHinges) frontHinges.style.opacity = miterOp.toFixed(3);
 
-        offcuts.tl.style.opacity = offOp.toFixed(3);
-        offcuts.tr.style.opacity = offOp.toFixed(3);
-        offcuts.bl.style.opacity = offOp.toFixed(3);
-        offcuts.br.style.opacity = offOp.toFixed(3);
-        offcuts.tl.style.transform = `translate3d(${(-offDrift).toFixed(1)}px, ${(-offDrift).toFixed(1)}px, 0)`;
-        offcuts.tr.style.transform = `translate3d(${offDrift.toFixed(1)}px, ${(-offDrift).toFixed(1)}px, 0)`;
-        offcuts.bl.style.transform = `translate3d(${(-offDrift).toFixed(1)}px, ${offDrift.toFixed(1)}px, 0)`;
-        offcuts.br.style.transform = `translate3d(${offDrift.toFixed(1)}px, ${offDrift.toFixed(1)}px, 0)`;
+        offcuts.l.style.opacity = offOp.toFixed(3);
+        offcuts.r.style.opacity = offOp.toFixed(3);
+        offcuts.l.style.transform = `translate3d(${(-offDrift).toFixed(1)}px, 0, 0)`;
+        offcuts.r.style.transform = `translate3d(${offDrift.toFixed(1)}px, 0, 0)`;
 
         burner.style.opacity = burnerOp.toFixed(3);
         burner.style.transform = `translate3d(-50%, -50%, ${burnerZ.toFixed(1)}px)`;
@@ -1365,6 +1361,11 @@
         totalEl.setAttribute('data-case-id', data.id);
         totalEl.setAttribute('data-case-field', 'total');
       }
+      if (disclaimerEl) {
+        disclaimerEl.textContent = data.disclaimer || '';
+        disclaimerEl.setAttribute('data-case-id', data.id);
+        disclaimerEl.setAttribute('data-case-field', 'disclaimer');
+      }
 
       breakdownEl.innerHTML = data.parts
         .map(
@@ -1383,23 +1384,33 @@
       if (activeStage === 'finished') {
         const defaultOrient = data.finishedOrient || 'landscape';
         const ratio = defaultOrient === 'portrait' ? '0.75' : '1.5';
-        stageMarkup = `
-          <figure class="stage-figure">
-            <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.title)}">
-              <div class="stage-media is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
-            </button>
-            <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="finishedCaption">${escapeHtml(data.finishedCaption)}</figcaption>
-          </figure>`;
-      } else if (activeStage === 'workshop') {
-        const defaultOrient = data.workshopOrient || 'landscape';
-        const ratio = defaultOrient === 'portrait' ? '0.75' : '1.5';
-        stageMarkup = `
-          <figure class="stage-figure">
-            <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.workshopCaption)}">
-              <div class="stage-media is-orient-${defaultOrient}" data-crop-id="case-workshop:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75"><img src="${escapeHtml(data.workshopImg)}" alt="${escapeHtml(data.workshopCaption)}"></div>
-            </button>
-            <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="workshopCaption">${escapeHtml(data.workshopCaption)}</figcaption>
-          </figure>`;
+        if (data.onyxToggle && data.unlitImg && data.litImg) {
+          stageMarkup = `
+            <figure class="stage-figure">
+              <div class="stage-onyx-wrap" data-case-onyx-toggle>
+                <div class="stage-media onyx-stage is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75" role="button" tabindex="0" aria-label="Открыть фото: ${escapeHtml(data.title)}">
+                  <img class="onyx-img-unlit" src="${escapeHtml(data.unlitImg)}" alt="${escapeHtml(data.title)} без подсветки">
+                  <img class="onyx-img-lit is-visible" src="${escapeHtml(data.litImg)}" alt="${escapeHtml(data.title)} с включенной подсветкой">
+                </div>
+                <div class="stage-onyx-bar">
+                  <div class="segmented" role="group" aria-label="Режим подсветки панно">
+                    <button type="button" data-onyx-mode="off" aria-pressed="false" data-cms="btn_onyx_off" data-cms-label="Кнопка оникса: дневной вид">Дневной вид</button>
+                    <button type="button" class="is-active" data-onyx-mode="on" aria-pressed="true" data-cms="btn_onyx_on" data-cms-label="Кнопка оникса: с подсветкой">С подсветкой</button>
+                  </div>
+                  <p class="onyx-state-text" data-onyx-state-text aria-live="polite">Подсветка включена: видна внутренняя структура оникса</p>
+                </div>
+              </div>
+              <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="finishedCaption">${escapeHtml(data.finishedCaption)}</figcaption>
+            </figure>`;
+        } else {
+          stageMarkup = `
+            <figure class="stage-figure">
+              <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.title)}">
+                <div class="stage-media is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
+              </button>
+              <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="finishedCaption">${escapeHtml(data.finishedCaption)}</figcaption>
+            </figure>`;
+        }
       } else if (activeStage === 'cad') {
         stageMarkup = `
           <figure class="stage-figure">
@@ -1432,6 +1443,59 @@
         }
       }
 
+      const onyxWrap = stageEl.querySelector('[data-case-onyx-toggle]');
+      if (onyxWrap) {
+        const litImg = onyxWrap.querySelector('.onyx-img-lit');
+        const stateText = onyxWrap.querySelector('[data-onyx-state-text]');
+        const modeBtns = onyxWrap.querySelectorAll('[data-onyx-mode]');
+        const onyxStage = onyxWrap.querySelector('.onyx-stage');
+
+        const openOnyxLightbox = () => {
+          const isLit = litImg && litImg.classList.contains('is-visible');
+          openLightbox([
+            {
+              img: isLit ? data.litImg : data.unlitImg,
+              title: isLit ? `${data.title}: с подсветкой` : `${data.title}: дневной вид`,
+              material: data.finishedCaption,
+              details: ''
+            }
+          ], 0);
+        };
+
+        if (onyxStage) {
+          onyxStage.addEventListener('click', (e) => {
+            if (e.target.closest('.cms-crop-trigger')) {
+              e.preventDefault();
+              return;
+            }
+            openOnyxLightbox();
+          });
+          onyxStage.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openOnyxLightbox();
+            }
+          });
+        }
+
+        modeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const isOn = btn.getAttribute('data-onyx-mode') === 'on';
+            modeBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-pressed', String(active));
+            });
+            if (litImg) litImg.classList.toggle('is-visible', isOn);
+            if (stateText) {
+              stateText.textContent = isOn
+                ? 'Подсветка включена: видна внутренняя структура оникса'
+                : 'Подсветка выключена: спокойная графика натурального камня';
+            }
+          });
+        });
+      }
+
       const zoomBtn = stageEl.querySelector('[data-stage-zoom]');
       if (zoomBtn) {
         zoomBtn.addEventListener('click', (e) => {
@@ -1439,12 +1503,11 @@
             e.preventDefault();
             return;
           }
-          const isFinished = activeStage === 'finished';
           openLightbox([
             {
-              img: isFinished ? data.finishedImg : data.workshopImg,
+              img: data.finishedImg,
               title: data.title,
-              material: isFinished ? data.finishedCaption : data.workshopCaption,
+              material: data.finishedCaption,
               details: ''
             }
           ], 0);

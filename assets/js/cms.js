@@ -58,6 +58,10 @@ window.CMS_CONFIG = {
         title: c.title,
         summary: c.summary,
         total: c.total,
+        disclaimer: c.disclaimer || '',
+        finishedCaption: c.finishedCaption || '',
+        cadCaption: c.cadCaption || '',
+        model3dCaption: c.model3dCaption || '',
         parts: (c.parts || []).map((p) => ({ key: p.key, desc: p.desc, price: p.price }))
       };
     });
@@ -86,6 +90,10 @@ window.CMS_CONFIG = {
         if (src.title !== undefined) base.cases[cid].title = src.title;
         if (src.summary !== undefined) base.cases[cid].summary = src.summary;
         if (src.total !== undefined) base.cases[cid].total = src.total;
+        if (src.disclaimer !== undefined) base.cases[cid].disclaimer = src.disclaimer;
+        if (src.finishedCaption !== undefined) base.cases[cid].finishedCaption = src.finishedCaption;
+        if (src.cadCaption !== undefined) base.cases[cid].cadCaption = src.cadCaption;
+        if (src.model3dCaption !== undefined) base.cases[cid].model3dCaption = src.model3dCaption;
         if (Array.isArray(src.parts)) {
           base.cases[cid].parts = src.parts.map((p) => ({
             key: p.key || '',
@@ -145,10 +153,19 @@ window.CMS_CONFIG = {
       window.PRICING_CASES.forEach((c) => {
         const s = state.cases[c.id];
         if (!s) return;
-        if (s.tabLabel !== undefined) c.tabLabel = s.tabLabel;
+        if (s.tabLabel !== undefined) {
+          c.tabLabel = s.tabLabel;
+          document.querySelectorAll(`[data-case-id="${c.id}"][data-case-field="tabLabel"]`).forEach((tabEl) => {
+            if (document.activeElement !== tabEl) tabEl.textContent = s.tabLabel;
+          });
+        }
         if (s.title !== undefined) c.title = s.title;
         if (s.summary !== undefined) c.summary = s.summary;
         if (s.total !== undefined) c.total = s.total;
+        if (s.disclaimer !== undefined) c.disclaimer = s.disclaimer;
+        if (s.finishedCaption !== undefined) c.finishedCaption = s.finishedCaption;
+        if (s.cadCaption !== undefined) c.cadCaption = s.cadCaption;
+        if (s.model3dCaption !== undefined) c.model3dCaption = s.model3dCaption;
         if (Array.isArray(s.parts)) {
           c.parts.forEach((p, idx) => {
             if (!s.parts[idx]) return;
@@ -762,6 +779,7 @@ window.CMS_CONFIG = {
       lines.push([escapeCsvCell(`${cid}.title`), escapeCsvCell('Кейс: заголовок'), escapeCsvCell(c.title)].join(','));
       lines.push([escapeCsvCell(`${cid}.summary`), escapeCsvCell('Кейс: описание'), escapeCsvCell(c.summary)].join(','));
       lines.push([escapeCsvCell(`${cid}.total`), escapeCsvCell('Кейс: ориентир цены'), escapeCsvCell(c.total)].join(','));
+      lines.push([escapeCsvCell(`${cid}.disclaimer`), escapeCsvCell('Кейс: примечание к цене'), escapeCsvCell(c.disclaimer)].join(','));
       (c.parts || []).forEach((p, idx) => {
         lines.push([escapeCsvCell(`${cid}.part${idx + 1}`), escapeCsvCell(`Кейс: ${p.key}`), escapeCsvCell(`${p.desc} (${p.price})`)].join(','));
       });

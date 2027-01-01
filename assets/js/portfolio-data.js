@@ -26,10 +26,10 @@ window.PORTFOLIO_ITEMS = [
   },
   {
     id: 'nero-monolith',
-    title: 'Угловой камин (высота 3м)',
+    title: 'Пристенный камин (высота 3м)',
     category: 'modern',
     material: 'Мрамор (Неро Марквина)',
-    details: 'Стеклянная угловая топка, полированный короб в потолок',
+    details: 'Дровяная топка с панорамным стеклом, задняя каменная перемычка и полированный короб в потолок',
     img: 'assets/img/hero-nero-monolith.jpg',
     aspect: 'portrait',
     featured: true
@@ -637,137 +637,201 @@ window.PRICING_CASES = [
     `,
     model3dSvg: ``,
     parts: [
-      { key: 'Модель и чертеж', desc: '1200х1100х300 мм', price: 'от 15 000 ₽' },
+      { key: 'Модель и чертеж', desc: '1200х1100х300мм', price: 'от 10 000 ₽' },
       { key: 'Камень', desc: 'Мрамор Крема Нова (Турция)', price: 'от 50 000 ₽' },
       { key: 'Топка', desc: 'Стальной очаг и биогорелка (РФ, Китай)', price: 'от 40 000 ₽' },
       { key: 'Работа цеха', desc: 'Изготовление и сборка "в сухую"', price: 'от 55 000 ₽' },
       { key: 'Доставка и монтаж', desc: 'Доставка деталей портала, монтаж-склейка', price: 'от 35 000 ₽' }
     ],
-    total: 'от 195 000 ₽'
+    total: 'от 195 000 ₽',
+    disclaimer: 'Пример на фото был изготовлен из мрамора Крема Нова в размерах 1100х1000х250 мм летом 2026 года, и обошёлся клиенту в 175 000 ₽'
   },
   {
     id: 'case-nero',
-    tabLabel: 'Угловой камин до потолка',
-    title: 'Угловой камин Nero Marquina с коробом до потолка',
-    summary: 'Индивидуальный короб под высоту гостиной 3,1 м с угловой дровяной топкой, вентиляционной решеткой и черным подиумом. Точные цифры ниже приведены как пример структуры расчета.',
+    tabLabel: 'Камин в стиле Хай-тек',
+    title: 'Дровяной камин',
+    summary: 'Камин с панорамным стеклом, облицованный мрамором Неро Марквина',
     finishedImg: 'assets/img/hero-nero-monolith.jpg',
     finishedOrient: 'portrait',
-    finishedCaption: 'Готовый объект на стадии финальной отделки гостиной',
-    workshopImg: 'assets/img/delivery-slab-trailer.jpg',
-    workshopOrient: 'landscape',
-    workshopCaption: 'Собственная доставка цельных слэбов на пирамиде до цеха и объекта',
-    cadCaption: 'Чертеж фасада и бокового узла с привязкой к вентрешетке и углу топки',
-    model3dCaption: 'Аксонометрическая 3D-схема раскроя облицовки вокруг угловой кассеты',
+    finishedCaption: 'Дровяной камин в Хай-тек стиле из мрамора Неро Марквина',
+    cadCaption: 'Архитектурный чертёж пристенного камина Nero Marquina: боковой вид, фасад, разрез А-А и узлы вентрешёток',
+    model3dCaption: 'Хватайте и оттягивайте любую деталь мышкой, либо двигайте курсор по фону, чтобы менять зазор',
+    interactive3d: {
+      cmsPrefix: 'ht3d_label_',
+      baseSpread: 0.44,
+      layers: [
+        { id: '01_podium',     group: 'podium',     img: 'assets/img/hitech3d/01_podium.png',     dx:  0.00, dy:   5.0, phase: 0.0, amp: 0.25, anchorX: 41.20, anchorY: 84.38, hitPoly: [[21.08, 88.0], [22.25, 79.62], [28.5, 75.88], [41.08, 79.75], [42.0, 87.75], [41.33, 88.75], [33.33, 92.62], [24.0, 89.62]] },
+        { id: '02_peremychka', group: 'peremychka', img: 'assets/img/hitech3d/02_peremychka.png', dx:  5.80, dy:  -0.6, phase: 0.9, amp: 0.36, anchorX: 41.20, anchorY: 71.19, hitPoly: [[27.25, 63.25], [27.75, 62.12], [30.08, 61.88], [41.25, 65.5], [42.0, 66.12], [41.5, 80.38], [29.33, 77.38], [27.5, 76.62]] },
+        { id: '03_topka',      group: 'topka',      img: 'assets/img/hitech3d/03_topka.png',      dx: -4.20, dy:   2.2, phase: 1.8, amp: 0.42, anchorX: 37.87, anchorY: 73.19, hitPoly: [[23.5, 66.12], [24.92, 65.12], [29.58, 63.25], [38.5, 66.12], [39.0, 66.62], [35.5, 82.5], [32.42, 83.0], [23.92, 80.25]] },
+        { id: '04_korob_niz',  group: 'korob_niz',  img: 'assets/img/hitech3d/04_korob_niz.png',  dx:  0.00, dy:  -3.2, phase: 2.7, amp: 0.38, anchorX: 41.20, anchorY: 55.44, hitPoly: [[21.25, 45.12], [24.42, 43.12], [29.08, 40.75], [33.58, 42.12], [41.58, 44.75], [41.83, 65.75], [34.92, 69.88], [31.58, 69.38]] },
+        { id: '05_korob_sred', group: 'korob_sred', img: 'assets/img/hitech3d/05_korob_sred.png', dx:  0.00, dy:  -7.0, phase: 3.5, amp: 0.45, anchorX: 41.20, anchorY: 34.25, hitPoly: [[21.25, 23.62], [28.67, 19.12], [35.08, 21.12], [41.5, 23.25], [40.5, 45.75], [35.25, 48.88], [33.58, 49.12], [23.0, 45.75]] },
+        { id: '06_korob_verh', group: 'korob_verh', img: 'assets/img/hitech3d/06_korob_verh.png', dx:  0.00, dy: -11.4, phase: 4.3, amp: 0.52, anchorX: 41.20, anchorY: 18.19, hitPoly: [[21.08, 10.75], [22.58, 9.12], [35.75, 12.38], [41.92, 14.5], [41.5, 23.62], [36.5, 26.62], [32.67, 27.38], [22.0, 23.88]] }
+      ],
+      callouts: [
+        { group: 'korob_verh', layerId: '06_korob_verh', label: 'Верхний ярус с вентрешёткой',          labelY: 13 },
+        { group: 'korob_sred', layerId: '05_korob_sred', label: 'Средний ярус короба',                 labelY: 28 },
+        { group: 'korob_niz',  layerId: '04_korob_niz',  label: 'Нижний ярус короба (запил 45°)',       labelY: 44 },
+        { group: 'peremychka', layerId: '02_peremychka', label: 'Задняя каменная перемычка',            labelY: 60 },
+        { group: 'topka',      layerId: '03_topka',      label: 'Дровяная топка с панорамным стеклом',  labelY: 75 },
+        { group: 'podium',     layerId: '01_podium',     label: 'Нижний подиум с приточными решётками', labelY: 89 }
+      ]
+    },
     cadSvg: `
-      <svg class="tech-svg" viewBox="0 0 640 420" role="img" aria-label="Чертеж углового камина Nero Marquina">
+      <svg class="tech-svg" viewBox="0 0 760 510" role="img" aria-label="Чертёж пристенного камина Nero Marquina по Камин Nero Marquina Иван.pdf">
         <defs>
-          <pattern id="gridNero" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="1"/>
+          <pattern id="gridNeroCad" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.07" stroke-width="1"/>
+          </pattern>
+          <pattern id="hatchNero" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
           </pattern>
         </defs>
-        <rect width="640" height="420" fill="url(#gridNero)"/>
-        <!-- Floor and ceiling lines -->
-        <line x1="40" y1="362" x2="600" y2="362" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7"/>
-        <line x1="40" y1="54" x2="600" y2="54" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" stroke-opacity="0.45"/>
-        <!-- Front elevation -->
-        <rect x="118" y="54" width="144" height="202" fill="none" stroke="currentColor" stroke-width="2"/>
-        <line x1="118" y1="126" x2="262" y2="126" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
-        <line x1="118" y1="202" x2="262" y2="202" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
-        <!-- Air vent -->
-        <rect x="142" y="92" width="96" height="10" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2"/>
-        <!-- Firebox corner -->
-        <rect x="118" y="256" width="144" height="72" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="118" y="262" width="112" height="62" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <!-- Base plinth -->
-        <rect x="108" y="328" width="164" height="34" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.8"/>
-        <!-- Side elevation -->
-        <rect x="372" y="54" width="106" height="202" fill="none" stroke="currentColor" stroke-width="2"/>
-        <line x1="372" y1="126" x2="478" y2="126" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
-        <line x1="372" y1="202" x2="478" y2="202" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
-        <rect x="372" y="256" width="106" height="72" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="364" y="328" width="122" height="34" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.8"/>
-        <!-- Dimension lines -->
-        <line x1="74" y1="54" x2="74" y2="362" stroke="var(--accent)" stroke-width="1.3"/>
-        <line x1="68" y1="54" x2="80" y2="54" stroke="var(--accent)" stroke-width="1.3"/>
-        <line x1="68" y1="362" x2="80" y2="362" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="64" y="212" text-anchor="end" fill="var(--accent)" font-size="12" font-family="inherit">3100</text>
-        <line x1="118" y1="386" x2="262" y2="386" stroke="var(--accent)" stroke-width="1.3"/>
-        <line x1="118" y1="380" x2="118" y2="392" stroke="var(--accent)" stroke-width="1.3"/>
-        <line x1="262" y1="380" x2="262" y2="392" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="190" y="405" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="inherit">980 мм</text>
-        <line x1="372" y1="386" x2="478" y2="386" stroke="var(--accent)" stroke-width="1.3"/>
-        <line x1="372" y1="380" x2="372" y2="392" stroke="var(--accent)" stroke-width="1.3"/>
-        <line x1="478" y1="380" x2="478" y2="392" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="425" y="405" text-anchor="middle" fill="var(--accent)" font-size="12" font-family="inherit">720 мм</text>
-        <!-- Labels -->
-        <text x="190" y="38" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600" font-family="inherit">Фасад</text>
-        <text x="425" y="38" text-anchor="middle" fill="currentColor" font-size="12" font-weight="600" font-family="inherit">Боковой вид</text>
-        <text x="500" y="99" fill="currentColor" fill-opacity="0.75" font-size="11" font-family="inherit">Вентрешетка</text>
-        <text x="500" y="294" fill="currentColor" fill-opacity="0.75" font-size="11" font-family="inherit">Угловое стекло</text>
-        <text x="500" y="348" fill="currentColor" fill-opacity="0.75" font-size="11" font-family="inherit">Подиум, запил 45°</text>
+        <rect width="760" height="510" fill="url(#gridNeroCad)"/>
+
+        <!-- Scale: 0.112 px/mm -> 3212mm = 360px (y=36..396), 965mm = 108px, 752mm = 84px -->
+        <!-- Titles -->
+        <text x="148" y="24" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600" font-family="inherit">Вид сбоку</text>
+        <text x="358" y="24" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600" font-family="inherit">Фасад</text>
+        <text x="598" y="24" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600" font-family="inherit">Разрез А-А (уровень топки)</text>
+
+        <!-- LEFT SIDE VIEW (wall on right edge x=190, front on left x=106 -> width 84px = 752mm) -->
+        <!-- Top tier 555mm = 62px (y=36..98) with ceiling notch 500x190 = 56x21px at top-rear -->
+        <polygon points="106,36 134,36 134,57 190,57 190,98 106,98" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Middle tier 876mm = 98px (y=98..196) -->
+        <rect x="106" y="98" width="84" height="98" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Lower tier 851mm = 95px (y=196..291) -->
+        <rect x="106" y="196" width="84" height="95" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Firebox dashed upper casing inside hood -->
+        <polyline points="122,291 122,232 174,232 174,291" fill="none" stroke="#b42318" stroke-width="0.95" stroke-dasharray="5 3"/>
+        <!-- Middle zone 585mm = 66px (y=291..357): rear stone bridge 125mm=14px (x=176..190) + 500mm glass=56px (x=118..174) -->
+        <rect x="176" y="291" width="14" height="66" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="118" y="292" width="56" height="64" fill="var(--accent)" fill-opacity="0.06" stroke="#b42318" stroke-width="1.4"/>
+        <!-- Podium 345mm = 39px (y=357..396) + cold-air intake slot 202x62 (155mm from floor) -->
+        <rect x="106" y="357" width="84" height="39" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="137" y="371" width="23" height="7" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1"/>
+        <!-- Floor line -->
+        <line x1="76" y1="396" x2="438" y2="396" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.65"/>
+
+        <!-- Side vertical dimensions -->
+        <line x1="88" y1="36" x2="88" y2="396" stroke="currentColor" stroke-width="0.9"/>
+        <line x1="83" y1="36" x2="106" y2="36" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="83" y1="98" x2="106" y2="98" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="83" y1="196" x2="106" y2="196" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="83" y1="291" x2="106" y2="291" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="83" y1="357" x2="106" y2="357" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="83" y1="396" x2="106" y2="396" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <text x="79" y="70" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">555</text>
+        <text x="79" y="150" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">876</text>
+        <text x="79" y="247" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">851</text>
+        <text x="79" y="328" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">585</text>
+        <text x="79" y="380" text-anchor="end" fill="currentColor" font-size="9.5" font-family="inherit">345</text>
+        <!-- Notch callout -->
+        <text x="162" y="51" text-anchor="middle" fill="var(--accent)" font-size="8.5" font-family="inherit">500×190</text>
+        <!-- Rear bridge side dim -->
+        <text x="183" y="286" text-anchor="middle" fill="currentColor" font-size="8.5" font-family="inherit">125</text>
+        <!-- Side width dim -->
+        <line x1="106" y1="414" x2="190" y2="414" stroke="currentColor" stroke-width="0.95"/>
+        <line x1="106" y1="396" x2="106" y2="420" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="190" y1="396" x2="190" y2="420" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <text x="148" y="428" text-anchor="middle" fill="currentColor" font-size="10.5" font-family="inherit">752 мм</text>
+
+        <!-- FRONT ELEVATION (x=304..412 -> width 108px = 965mm) -->
+        <!-- Hood tiers -->
+        <rect x="304" y="36" width="108" height="62" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="304" y="98" width="108" height="98" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="304" y="196" width="108" height="95" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Front convection vent 652x60 -> 73x7px centered (156.5 | 652 | 156.5) -->
+        <rect x="321.5" y="79" width="73" height="7" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.1"/>
+        <!-- Firebox dashed upper casing -->
+        <polyline points="317,291 317,232 399,232 399,291" fill="none" stroke="#b42318" stroke-width="0.95" stroke-dasharray="5 3"/>
+        <!-- Rear stone bridge behind firebox (full width) -->
+        <rect x="304" y="291" width="108" height="66" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 3"/>
+        <!-- Panoramic firebox 732x570 -> 82x64px -->
+        <rect x="317" y="292" width="82" height="64" fill="var(--accent)" fill-opacity="0.06" stroke="#b42318" stroke-width="1.5"/>
+        <!-- Podium 965x345 -->
+        <rect x="304" y="357" width="108" height="39" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+        <!-- Section arrows A - A -->
+        <line x1="278" y1="324" x2="300" y2="324" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="272" y="328" text-anchor="end" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">А</text>
+        <line x1="416" y1="324" x2="438" y2="324" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="444" y="328" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">А</text>
+
+        <!-- Front dimensions -->
+        <line x1="321.5" y1="68" x2="394.5" y2="68" stroke="currentColor" stroke-width="0.85"/>
+        <text x="358" y="64" text-anchor="middle" fill="currentColor" font-size="9.5" font-family="inherit">652</text>
+        <line x1="317" y1="326" x2="399" y2="326" stroke="#b42318" stroke-width="0.85"/>
+        <text x="358" y="321" text-anchor="middle" fill="#b42318" font-size="9.5" font-family="inherit">732×570</text>
+        <line x1="304" y1="414" x2="412" y2="414" stroke="currentColor" stroke-width="0.95"/>
+        <line x1="304" y1="396" x2="304" y2="420" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <line x1="412" y1="396" x2="412" y2="420" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.5"/>
+        <text x="358" y="428" text-anchor="middle" fill="currentColor" font-size="10.5" font-family="inherit">965 мм</text>
+
+        <!-- Overall height 3212 between views -->
+        <line x1="238" y1="36" x2="238" y2="396" stroke="var(--accent)" stroke-width="1.1"/>
+        <line x1="233" y1="36" x2="304" y2="36" stroke="var(--accent)" stroke-width="0.5" stroke-opacity="0.45"/>
+        <line x1="233" y1="396" x2="304" y2="396" stroke="var(--accent)" stroke-width="0.5" stroke-opacity="0.45"/>
+        <text x="245" y="218" fill="var(--accent)" font-size="10.5" font-weight="600" font-family="inherit">3212</text>
+
+        <!-- RIGHT COLUMN: HORIZONTAL SECTION A-A + VENT GRILLE DETAILS -->
+        <!-- Outer wall line at y=68 -->
+        <line x1="504" y1="68" x2="692" y2="68" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7"/>
+        <text x="598" y="58" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.65" font-family="inherit">Стена (пристенный монтаж)</text>
+        <!-- Podium dashed footprint 965x752 -> 144x112px (x=526..670, y=68..180) -->
+        <rect x="526" y="68" width="144" height="112" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.65"/>
+        <!-- Rear stone bridge (965x125 -> 144x20px) hatched -->
+        <rect x="526" y="68" width="144" height="20" fill="url(#hatchNero)" stroke="currentColor" stroke-width="1.5"/>
+        <text x="598" y="103" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">Каменная перемычка 965×125</text>
+        <!-- Panoramic firebox (732x500 -> 109x74px) centered -->
+        <rect x="543.5" y="108" width="109" height="58" fill="var(--accent)" fill-opacity="0.06" stroke="#b42318" stroke-width="1.5"/>
+        <!-- Glass arrows (3 sides!) -->
+        <text x="598" y="140" text-anchor="middle" fill="#b42318" font-size="9.5" font-weight="600" font-family="inherit">Топка 732×500</text>
+        <text x="598" y="153" text-anchor="middle" fill="#b42318" font-size="8.5" font-family="inherit">(стекло с 3 сторон)</text>
+        <text x="598" y="198" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.7" font-family="inherit">Запил наружных углов подиума и короба 45°</text>
+
+        <!-- Vent Grille Details -->
+        <line x1="504" y1="226" x2="692" y2="226" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.25"/>
+        <text x="598" y="252" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600" font-family="inherit">Узлы вентиляционных решёток</text>
+
+        <!-- Upper front grille 680x90 (inner 650x60) -->
+        <text x="598" y="276" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.75" font-family="inherit">Верхняя (выход тёплого воздуха)</text>
+        <rect x="516" y="286" width="164" height="24" fill="none" stroke="#b42318" stroke-width="1.3"/>
+        <rect x="523" y="290.5" width="150" height="15" fill="currentColor" fill-opacity="0.06" stroke="#b42318" stroke-width="1"/>
+        <text x="598" y="301.5" text-anchor="middle" fill="#b42318" font-size="9" font-family="inherit">650 × 60 (наруж. 680×90)</text>
+
+        <!-- Lower side intake grilles 230x90 (inner 200x60) x2 -->
+        <text x="598" y="346" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.75" font-family="inherit">Нижние боковые (приток, 2 шт.)</text>
+        <rect x="556" y="356" width="84" height="24" fill="none" stroke="#b42318" stroke-width="1.3"/>
+        <rect x="562" y="360.5" width="72" height="15" fill="currentColor" fill-opacity="0.06" stroke="#b42318" stroke-width="1"/>
+        <text x="598" y="371.5" text-anchor="middle" fill="#b42318" font-size="8.8" font-family="inherit">200×60</text>
+        <text x="598" y="394" text-anchor="middle" fill="currentColor" font-size="8.8" fill-opacity="0.65" font-family="inherit">наруж. размер 230 × 90 мм</text>
+
+        <!-- Bottom note -->
+        <text x="358" y="468" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">Пристенный камин: задняя каменная перемычка 125 мм соединяет подиум и короб за топкой</text>
+        <text x="358" y="486" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.7" font-family="inherit">Облицовка из слэбов мрамора Nero Marquina (20 мм), скрытые швы под 45°</text>
       </svg>
     `,
-    model3dSvg: `
-      <svg class="tech-svg" viewBox="0 0 640 420" role="img" aria-label="3D-схема углового камина Nero Marquina">
-        <defs>
-          <pattern id="isoGridNero" width="28" height="28" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1" fill="currentColor" fill-opacity="0.16"/>
-          </pattern>
-        </defs>
-        <rect width="640" height="420" fill="url(#isoGridNero)"/>
-        <!-- Shadow on floor -->
-        <polygon points="210,348 310,394 452,334 352,292" fill="currentColor" fill-opacity="0.09"/>
-        <!-- Upper monolith box left face -->
-        <polygon points="240,62 324,102 324,256 240,214" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/>
-        <!-- Upper monolith box front-right face -->
-        <polygon points="324,102 416,64 416,216 324,256" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="1.8"/>
-        <!-- Top cap -->
-        <polygon points="240,62 332,26 416,64 324,102" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.6"/>
-        <!-- Seam lines for slab layout -->
-        <line x1="240" y1="138" x2="324" y2="178" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
-        <line x1="324" y1="178" x2="416" y2="140" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
-        <!-- Vent slot -->
-        <polygon points="338,118 402,92 402,101 338,127" fill="var(--accent)" fill-opacity="0.7" stroke="currentColor" stroke-width="1"/>
-        <!-- Corner glass firebox -->
-        <polygon points="248,218 320,254 320,312 248,274" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-width="1.6"/>
-        <polygon points="320,254 398,220 398,278 320,312" fill="var(--accent)" fill-opacity="0.08" stroke="var(--accent)" stroke-width="1.6"/>
-        <!-- Inner hearth hint -->
-        <polygon points="282,258 318,276 318,300 282,282" fill="currentColor" fill-opacity="0.22"/>
-        <!-- Base plinth -->
-        <polygon points="232,282 326,328 326,366 232,318" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/>
-        <polygon points="326,328 424,284 424,322 326,366" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.8"/>
-        <polygon points="232,282 326,328 424,284 330,242" fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.5"/>
-        <!-- Callout lines -->
-        <line x1="238" y1="100" x2="178" y2="86" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="172" y="90" text-anchor="end" fill="currentColor" font-size="11.5" font-family="inherit">Короб из 20 мм слэбов</text>
-        <line x1="406" y1="94" x2="462" y2="82" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="470" y="86" fill="currentColor" font-size="11.5" font-family="inherit">Конвекционная щель</text>
-        <line x1="400" y1="246" x2="462" y2="236" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="470" y="240" fill="currentColor" font-size="11.5" font-family="inherit">Стык под 45° без накладок</text>
-        <line x1="426" y1="316" x2="462" y2="322" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="470" y="326" fill="currentColor" font-size="11.5" font-family="inherit">Подиум с усиленным каркасом</text>
-      </svg>
-    `,
+    model3dSvg: ``,
     parts: [
-      { key: 'Модель и проект', desc: 'Замер, раскладка жил Nero Marquina, чертеж и 3D-модель под высоту потолка', price: 'от 25 000 ₽' },
-      { key: 'Камень (Б)', desc: 'Слэбы натурального мрамора Nero Marquina и теплоизоляционная основа', price: 'от 220 000 ₽' },
-      { key: 'Топка', desc: 'Угловая дровяная кассета с подъемным стеклом и вентрешетками (или биокамин)', price: 'от 160 000 ₽' },
-      { key: 'Работа цеха', desc: 'Раскрой на станке, запил всех наружных углов под 45°, полировка кромок', price: 'от 145 000 ₽' },
-      { key: 'Доставка и монтаж', desc: 'Перевозка слэбов на пирамиде, подъем, сборка короба и примыканий на объекте', price: 'от 85 000 ₽' }
+      { key: 'Модель и проект', desc: 'Выезд на замеры: 750х2850х500мм', price: 'от 15 000 ₽' },
+      { key: 'Камень', desc: 'Слэбы натурального мрамора Неро Марквина, 2 шт', price: 'от 180 000 ₽' },
+      { key: 'Топка', desc: 'Дровяная топка с подъемным механизмом и панорамным стеклом', price: 'от 200 000 ₽' },
+      { key: 'Работа цеха', desc: 'Раскрой деталей, запил всех наружных углов под 45°', price: 'от 120 000 ₽' },
+      { key: 'Доставка и монтаж', desc: 'Бережная доставка, монтаж и склейка деталей, снятие фаски и полировка углов', price: 'от 115 000 ₽' }
     ],
-    total: 'пример: ~635 000 ₽'
+    total: 'пример: ~620 000 ₽',
+    disclaimer: 'Пример на фото выполнен из двух слэбов мрамора Неро Марквина (запил под 45°) с дровяной топкой с панорамным стеклом. Итоговая смета рассчитывается индивидуально под высоту потолка и модель топки.'
   },
   {
     id: 'case-onyx',
     tabLabel: 'Панно из оникса с подсветкой',
-    title: 'Панно из оникса bookmatch с равномерной подсветкой',
-    summary: 'Зеркальная раскладка двух половин полупрозрачного оникса с одним вертикальным швом по центру, диммируемой LED-матрицей и обслуживаемым креплением. Рисунок сходится «бабочкой» за счет полировки соседних сторон одного распила блока.',
+    title: 'Панно bookmatch из оникса с матричной подсветкой',
+    summary: 'Зеркальная раскладка двух половин полупрозрачного оникса с одним вертикальным швом по центру, диммируемой LED-матрицей. Рисунок сходится «бабочкой» за счет зеркальной полировки двух соседних слэбов.',
     finishedImg: 'assets/img/hero-onyx-lit.jpg',
     finishedOrient: 'landscape',
-    finishedCaption: 'Панно с включенной теплой подсветкой в интерьере гостиной',
-    workshopImg: 'assets/img/workshop-onyx-portal.jpg',
-    workshopOrient: 'landscape',
-    workshopCaption: 'Проверка просвета и температуры свечения оникса еще на этапе цеха',
+    finishedCaption: 'Панно из двух половин оникса в интерьере гостиной',
+    onyxToggle: true,
+    unlitImg: 'assets/img/hero-onyx-unlit.jpg',
+    litImg: 'assets/img/hero-onyx-lit.jpg',
     cadCaption: 'Схема раскладки 2 половин bookmatch (вертикальный шов) и разрез светового короба',
     model3dCaption: 'Анимация bookmatch: два соседних среза блока камня полируются и разворачиваются «книжкой». Вращайте мышкой или двигайте ползунок',
     interactive3d: {
@@ -815,33 +879,31 @@ window.PRICING_CASES = [
     `,
     model3dSvg: ``,
     parts: [
-      { key: 'Модель и проект', desc: 'Отбор слэбов bookmatch, световой расчет и схема доступа к блокам питания', price: 'от 35 000 ₽' },
-      { key: 'Камень (Б)', desc: 'Два сопряженных слэба (2 половины) полупрозрачного натурального оникса из одного блока', price: 'от 360 000 ₽' },
-      { key: 'Топка или подсветка', desc: 'Для панно: LED-матрица, рассеиватель и диммер (при встройке очага: биотопливный блок)', price: 'от 60 000 ₽' },
-      { key: 'Работа цеха', desc: 'Армирование, калибровка стыков, сборка рамы и тест свечения', price: 'от 130 000 ₽' },
-      { key: 'Доставка и монтаж', desc: 'Бережная доставка, навеска слэбов и подключение электрики', price: 'от 95 000 ₽' }
+      { key: 'Модель и проект', desc: '3200х2600х20мм', price: 'от 10 000 ₽' },
+      { key: 'Камень', desc: 'Два сопряженных слэба (2 половины) полупрозрачного натурального оникса', price: 'от 320 000 ₽' },
+      { key: 'Подсветка', desc: 'LED-матрица, рассеиватель и диммер', price: 'от 80 000 ₽' },
+      { key: 'Работа цеха', desc: 'Армирование, калибровка стыков', price: 'от 85 000 ₽' },
+      { key: 'Доставка и монтаж', desc: 'Бережная доставка, монтаж LED-матрицы, крепление панно', price: 'от 125 000 ₽' }
     ],
-    total: 'пример: ~680 000 ₽'
+    total: 'пример: ~620 000 ₽',
+    disclaimer: 'Пример на фото собран из двух зеркальных половин полупрозрачного оникса с диммируемой LED-матрицей. Стоимость зависит от выбранной породы оникса, площади панно и системы подсветки.'
   },
   {
     id: 'case-slab-bio',
-    tabLabel: 'Биокамин из одного слэба',
-    title: 'Линейный биокамин из полосатого оникса (развёртка из одного слэба)',
-    summary: 'Пристенный биокамин с настенным панно и монолитным подиумом. Все пять граней выкроены из одного слэба с запилом под 45°, поэтому природные полосы камня без разрыва переходят со стены на столешницу, фасад и торцы.',
+    tabLabel: 'Биокамин с линией огня',
+    title: 'Линейный биокамин из оникса (развёртка из одного слэба)',
+    summary: 'Пристенный биокамин с настенным панно и монолитным подиумом. Все пять граней выкроены из одного слэба с запилом под 45°, поэтому природные полосы камня без разрыва переходят со стены на столешницу, фасад и торцы',
     finishedImg: 'assets/img/modern-onyx-bio.jpg',
     finishedOrient: 'portrait',
-    finishedCaption: 'Готовый биокамин из полосатого оникса Тайгер с непрерывным переходом рисунка по граням',
-    workshopImg: 'assets/img/master-bookmatch.jpg',
-    workshopOrient: 'landscape',
-    workshopCaption: 'Подгонка рисунка слэбов по углам и контрольный монтаж на объекте',
-    cadCaption: 'Плоская развёртка деталей на одном слэбе (запил 45°) и основные габариты камина',
+    finishedCaption: 'Готовый биокамин из оникса Тайгер с непрерывным переходом рисунка по граням',
+    cadCaption: 'Плоская развёртка на одном слэбе: боковые торцы лежат на одной полосе с фасадом (запил 45°)',
     model3dCaption: 'Анимация складывания камина из плоской развёртки одного слэба: вращайте мышкой или двигайте ползунок',
     interactive3d: {
       type: 'slabfold3d',
       slabTex: 'assets/img/slab-fold-tex.jpg'
     },
     cadSvg: `
-      <svg class="tech-svg" viewBox="0 0 680 430" role="img" aria-label="Развёртка биокамина из одного слэба с запилом 45 градусов">
+      <svg class="tech-svg" viewBox="0 0 680 430" role="img" aria-label="Развёртка биокамина из одного слэба: боковые торцы на одной полосе с нижним фасадом">
         <defs>
           <pattern id="gridSlab" width="22" height="22" patternUnits="userSpaceOnUse">
             <path d="M 22 0 L 0 0 0 22" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="1"/>
@@ -850,88 +912,85 @@ window.PRICING_CASES = [
         <rect width="680" height="430" fill="url(#gridSlab)"/>
 
         <!-- Left: Flat net on 1 slab (2600x1800 mm) -->
-        <text x="235" y="34" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600" font-family="inherit">Плоская развёртка на 1 слэбе (2600×1800 мм)</text>
+        <text x="235" y="34" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600" font-family="inherit">Плоская развёртка на 1 слэбе (1600×1900 мм)</text>
         <!-- Outer slab boundary -->
-        <rect x="40" y="54" width="390" height="286" fill="currentColor" fill-opacity="0.03" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4" stroke-opacity="0.5"/>
+        <rect x="40" y="54" width="390" height="286" fill="currentColor" fill-opacity="0.02" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 4" stroke-opacity="0.5"/>
 
-        <!-- Continuous vein guides crossing all seams -->
-        <path d="M40,94 Q140,86 240,96 T430,90" fill="none" stroke="#9a6b32" stroke-opacity="0.32" stroke-width="1.2"/>
-        <path d="M40,148 Q150,158 260,144 T430,152" fill="none" stroke="#9a6b32" stroke-opacity="0.32" stroke-width="1.2"/>
-        <path d="M40,218 Q135,212 235,222 T430,214" fill="none" stroke="#9a6b32" stroke-opacity="0.38" stroke-width="1.3"/>
-        <path d="M40,248 Q150,256 260,244 T430,250" fill="none" stroke="#9a6b32" stroke-opacity="0.38" stroke-width="1.3"/>
-        <path d="M40,296 Q140,288 240,298 T430,292" fill="none" stroke="#9a6b32" stroke-opacity="0.32" stroke-width="1.2"/>
+        <!-- Upper side offcuts (faded dashed) -->
+        <rect x="40" y="54" width="72" height="218" fill="currentColor" fill-opacity="0.02" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" stroke-opacity="0.35"/>
+        <text x="76" y="160" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.45" font-family="inherit">обрезь</text>
+        <rect x="358" y="54" width="72" height="218" fill="currentColor" fill-opacity="0.02" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" stroke-opacity="0.35"/>
+        <text x="394" y="160" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.45" font-family="inherit">обрезь</text>
 
-        <!-- Part 1: Back wall panel (1500x1250 -> x=112..358, y=64..210) -->
+        <!-- Continuous vein guides crossing bottom strip (left end -> front -> right end) & upper panels -->
+        <path d="M40,94 Q140,86 240,96 T430,90" fill="none" stroke="#9a6b32" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M40,148 Q150,158 260,144 T430,152" fill="none" stroke="#9a6b32" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M40,242 Q140,236 240,244 T430,238" fill="none" stroke="#9a6b32" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M40,289 Q135,283 235,291 T430,286" fill="none" stroke="#9a6b32" stroke-opacity="0.48" stroke-width="1.5"/>
+        <path d="M40,312 Q150,318 260,308 T430,314" fill="none" stroke="#9a6b32" stroke-opacity="0.48" stroke-width="1.5"/>
+
+        <!-- Part 1: Back wall panel (x=112..358, y=64..210) -->
         <rect x="112" y="64" width="246" height="146" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
         <text x="235" y="132" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="600" font-family="inherit">1. Настенное панно</text>
-        <text x="235" y="149" text-anchor="middle" fill="currentColor" font-size="10.5" fill-opacity="0.7" font-family="inherit">1500 × 1250 мм</text>
+        <text x="235" y="149" text-anchor="middle" fill="currentColor" font-size="10.5" fill-opacity="0.7" font-family="inherit">1600 × 1250 мм</text>
 
-        <!-- Part 2: Podium deck (1500x420 -> x=112..358, y=210..272) -->
+        <!-- Part 2: Podium deck (x=112..358, y=210..272) -->
         <rect x="112" y="210" width="246" height="62" fill="var(--accent)" fill-opacity="0.08" stroke="currentColor" stroke-width="1.7"/>
-        <!-- Burner cutout (900x180) -->
-        <rect x="166" y="227" width="138" height="28" fill="#0f172a" fill-opacity="0.14" stroke="#b42318" stroke-width="1.3" stroke-dasharray="4 3"/>
-        <text x="235" y="245" text-anchor="middle" fill="#b42318" font-size="9.5" font-weight="600" font-family="inherit">Вырез под биотопку 900×180</text>
-        <text x="235" y="221" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.75" font-family="inherit">2. Верх подиума (1500×420)</text>
+        <!-- Burner cutout (1100x180) -->
+        <rect x="160" y="227" width="150" height="28" fill="#0f172a" fill-opacity="0.14" stroke="#b42318" stroke-width="1.3" stroke-dasharray="4 3"/>
+        <text x="235" y="245" text-anchor="middle" fill="#b42318" font-size="9.5" font-weight="600" font-family="inherit">Вырез под биотопку 1100 мм</text>
+        <text x="235" y="221" text-anchor="middle" fill="currentColor" font-size="9.5" fill-opacity="0.75" font-family="inherit">2. Верх подиума (1600×400)</text>
 
-        <!-- Part 3: Front apron (1500x320 -> x=112..358, y=272..324) -->
-        <rect x="112" y="272" width="246" height="52" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
-        <text x="235" y="295" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600" font-family="inherit">3. Фасад подиума</text>
-        <text x="235" y="311" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.7" font-family="inherit">1500 × 320 мм</text>
+        <!-- BOTTOM CONTINUOUS STRIP: 4. Left End | 3. Front Apron | 5. Right End -->
+        <rect x="48" y="272" width="64" height="54" fill="var(--accent)" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
+        <text x="80" y="296" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">4. Торец</text>
+        <text x="80" y="311" text-anchor="middle" fill="currentColor" font-size="9" fill-opacity="0.7" font-family="inherit">400×320</text>
 
-        <!-- Part 4: Left end (420x320 -> x=58..112, y=210..272) -->
-        <rect x="58" y="210" width="54" height="62" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
-        <text x="85" y="237" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">4. Торец</text>
-        <text x="85" y="252" text-anchor="middle" fill="currentColor" font-size="9" fill-opacity="0.7" font-family="inherit">420×320</text>
+        <rect x="112" y="272" width="246" height="54" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
+        <text x="235" y="296" text-anchor="middle" fill="currentColor" font-size="11" font-weight="600" font-family="inherit">3. Фасад подиума</text>
+        <text x="235" y="312" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.7" font-family="inherit">1600 × 320 мм</text>
 
-        <!-- Part 5: Right end (420x320 -> x=358..412, y=210..272) -->
-        <rect x="358" y="210" width="54" height="62" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
-        <text x="385" y="237" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">5. Торец</text>
-        <text x="385" y="252" text-anchor="middle" fill="currentColor" font-size="9" fill-opacity="0.7" font-family="inherit">420×320</text>
+        <rect x="358" y="272" width="64" height="54" fill="var(--accent)" fill-opacity="0.06" stroke="currentColor" stroke-width="1.7"/>
+        <text x="390" y="296" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="600" font-family="inherit">5. Торец</text>
+        <text x="390" y="311" text-anchor="middle" fill="currentColor" font-size="9" fill-opacity="0.7" font-family="inherit">400×320</text>
 
-        <!-- Highlighted 45-degree fold lines -->
+        <!-- Highlighted 45-degree fold lines (Back<->Deck, Deck<->Front, Left<->Front, Right<->Front) -->
         <line x1="112" y1="210" x2="358" y2="210" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
         <line x1="112" y1="272" x2="358" y2="272" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
-        <line x1="112" y1="210" x2="112" y2="272" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
-        <line x1="358" y1="210" x2="358" y2="272" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="112" y1="272" x2="112" y2="326" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="358" y1="272" x2="358" y2="326" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/>
 
         <!-- Bottom note -->
         <text x="235" y="366" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600" font-family="inherit">Синий пунктир: линии сгиба и запила под 45°</text>
-        <text x="235" y="384" text-anchor="middle" fill="currentColor" font-size="10.5" fill-opacity="0.72" font-family="inherit">Все 5 граней стыкуются в точном продолжении полос камня</text>
+        <text x="235" y="384" text-anchor="middle" fill="currentColor" font-size="10.2" fill-opacity="0.72" font-family="inherit">Торцы вырезаны из одной нижней полосы с фасадом: полосы сходятся по кругу</text>
 
         <!-- Right: Side section view -->
         <text x="562" y="34" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="600" font-family="inherit">Вид сбоку (разрез)</text>
-        <!-- Floor line -->
         <line x1="476" y1="324" x2="646" y2="324" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.65"/>
-        <!-- Wall line -->
         <line x1="510" y1="54" x2="510" y2="324" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" stroke-opacity="0.45"/>
-        <!-- Back slab -->
         <rect x="510" y="64" width="12" height="202" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6"/>
-        <!-- Podium top slab -->
         <rect x="510" y="266" width="84" height="12" fill="var(--accent)" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>
-        <!-- Podium front slab -->
         <rect x="582" y="266" width="12" height="58" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.6"/>
-        <!-- Miter 45 corner markers -->
         <line x1="582" y1="266" x2="594" y2="278" stroke="var(--accent)" stroke-width="1.5"/>
-        <!-- Burner inset -->
         <rect x="536" y="263" width="32" height="11" fill="#b42318" fill-opacity="0.2" stroke="#b42318" stroke-width="1.2"/>
-        <!-- Side dimensions -->
         <line x1="490" y1="64" x2="490" y2="324" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="484" y="198" text-anchor="end" fill="var(--accent)" font-size="11" font-family="inherit">1570</text>
+        <text x="484" y="198" text-anchor="end" fill="var(--accent)" font-size="11" font-family="inherit">1900</text>
         <line x1="612" y1="266" x2="612" y2="324" stroke="var(--accent)" stroke-width="1.2"/>
         <text x="619" y="299" fill="var(--accent)" font-size="11" font-family="inherit">320</text>
         <line x1="510" y1="348" x2="594" y2="348" stroke="var(--accent)" stroke-width="1.2"/>
-        <text x="552" y="366" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="inherit">420 мм</text>
+        <text x="552" y="366" text-anchor="middle" fill="var(--accent)" font-size="11" font-family="inherit">400 мм</text>
         <text x="552" y="384" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.7" font-family="inherit">запил угла 45°</text>
       </svg>
     `,
     model3dSvg: ``,
     parts: [
-      { key: 'Модель и проект', desc: 'Замер, карта раскроя одного слэба под переход полос, чертеж и 3D-развёртка', price: 'от 25 000 ₽' },
-      { key: 'Камень (Б)', desc: 'Один крупноформатный слэб полосатого оникса Тайгер (20 мм) и несущая основа подиума', price: 'от 165 000 ₽' },
-      { key: 'Топка', desc: 'Встраиваемая линейная биогорелка из нержавеющей стали (900 мм) с защитным стеклом', price: 'от 65 000 ₽' },
-      { key: 'Работа цеха', desc: 'Прецизионный раскрой развёртки, запил стыков под 45°, склейка в монолит и полировка', price: 'от 115 000 ₽' },
-      { key: 'Доставка и монтаж', desc: 'Бережная доставка, навеска настенного панно, установка подиума и биогорелки', price: 'от 60 000 ₽' }
+      { key: 'Модель и проект', desc: '1600х1900х400мм', price: 'от 10 000 ₽' },
+      { key: 'Камень', desc: 'Один крупноформатный слэб оникса Тайгер (20 мм)', price: 'от 165 000 ₽' },
+      { key: 'Топка', desc: 'Встраиваемая линейная биогорелка из нержавеющей стали (1100 мм) с жаростойким стеклом', price: 'от 60 000 ₽' },
+      { key: 'Работа цеха', desc: 'Раскрой развёртки, запил стыков под 45°, склейка в монолит и полировка', price: 'от 95 000 ₽' },
+      { key: 'Доставка и монтаж', desc: 'Бережная доставка, крепление настенного панно, установка подиума и биогорелки', price: 'от 85 000 ₽' }
     ],
-    total: 'пример: ~430 000 ₽'
+    total: 'пример: ~420 000 ₽',
+    disclaimer: 'Пример на фото выполнен из одного цельного слэба полосатого оникса Тайгер с переходом рисунка через углы 45°. Точный расчёт зависит от размеров подиума, высоты панно и длины биогорелки.'
   }
 ];
