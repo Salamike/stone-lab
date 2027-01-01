@@ -83,7 +83,7 @@
     const slidesHtml = picked
       .map(
         (it, idx) => `
-        <div class="hero-slide${idx === 0 ? ' is-active' : ''}" data-slide-idx="${idx}" data-crop-id="hero:${escapeHtml(it.id)}" data-crop-ratio="2.3333" data-crop-lock-orientation="true">
+        <div class="hero-slide${idx === 0 ? ' is-active' : ''}" data-slide-idx="${idx}" data-crop-id="hero:${escapeHtml(it.id)}" data-crop-ratio="1.6" data-crop-lock-orientation="true">
           <img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.title)}, ${escapeHtml(it.material)}" decoding="async">
         </div>`
       )

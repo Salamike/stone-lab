@@ -40,7 +40,7 @@
 
 /* Centered monumental headline above wide full-bleed stage */
 .hero {
-  padding: 108px 0 28px;
+  padding: 86px 0 32px;
   background: var(--bg);
 }
 
@@ -49,8 +49,8 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
-  margin-bottom: 28px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .hero h1 {
@@ -72,11 +72,11 @@
 
 .hero-stage {
   position: relative;
-  width: min(100% - 2 * var(--pad-x, 24px), 1360px);
+  width: min(100% - 2 * var(--pad-x, 24px), 880px);
   margin-inline: auto;
-  aspect-ratio: 21 / 9;
-  min-height: 320px;
-  max-height: 440px;
+  aspect-ratio: 16 / 10;
+  min-height: 340px;
+  max-height: 540px;
   overflow: hidden;
   background: var(--surface);
 }
@@ -113,7 +113,7 @@
   object-fit: cover;
   object-position: center 50%;
   cursor: zoom-in;
-  transform: scale(1.03);
+  transform: scale(1.015);
   transition: transform 5200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -287,8 +287,9 @@
 
 @media (max-width: 900px) {
   .hero-stage {
-    aspect-ratio: 16 / 10;
-    min-height: 240px;
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+    max-height: 520px;
   }
 }
 
