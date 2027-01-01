@@ -273,11 +273,23 @@
           if (heights[c] < heights[minIdx]) minIdx = c;
         }
         const ratio = orient === 'portrait' ? '0.75' : (orient === 'square' ? '1' : '1.3333');
+        const hasDual = Boolean(item.unlitImg);
+        const imgsMarkup = hasDual
+          ? `<img class="work-img-unlit" src="${escapeHtml(item.unlitImg)}" alt="${escapeHtml(item.title)} без подсветки, ${escapeHtml(item.material)}" decoding="async">
+                <img class="work-img-lit is-visible" src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)} с подсветкой, ${escapeHtml(item.material)}" decoding="async">`
+          : `<img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">`;
+        const lightToggleMarkup = hasDual
+          ? `<button type="button" class="work-light-toggle is-lit" data-light-toggle aria-pressed="true" aria-label="Переключить освещение: ${escapeHtml(item.title)}" title="Переключить освещение">
+              <span class="work-light-dot" aria-hidden="true"></span>
+              <span data-light-label>Свет</span>
+            </button>`
+          : '';
         cols[minIdx].push(`
           <figure class="work-item work-item--${orient}" data-index="${index}">
+            ${lightToggleMarkup}
             <button type="button" class="work-trigger" data-open-lightbox="${index}" aria-label="Открыть фото: ${escapeHtml(item.title)}">
-              <div class="work-media is-orient-${orient}" data-crop-id="work:${escapeHtml(item.id)}" data-crop-orientations="landscape,square,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.3333" data-crop-ratio-square="1" data-crop-ratio-portrait="0.75">
-                <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">
+              <div class="work-media is-orient-${orient}${hasDual ? ' work-media--dual' : ''}" data-crop-id="work:${escapeHtml(item.id)}" data-crop-orientations="landscape,square,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.3333" data-crop-ratio-square="1" data-crop-ratio-portrait="0.75">
+                ${imgsMarkup}
               </div>
               <figcaption class="work-caption">
                 <span class="work-title" data-work-id="${escapeHtml(item.id)}" data-work-field="title" data-cms-label="Работа: ${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
@@ -300,9 +312,24 @@
           : `Показать весь архив (${items.length})`;
       }
 
+      grid.querySelectorAll('[data-light-toggle]').forEach((tBtn) => {
+        tBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const fig = tBtn.closest('.work-item');
+          const litEl = fig ? fig.querySelector('.work-img-lit') : null;
+          const labelEl = tBtn.querySelector('[data-light-label]');
+          const isLit = !tBtn.classList.contains('is-lit');
+          tBtn.classList.toggle('is-lit', isLit);
+          tBtn.setAttribute('aria-pressed', String(isLit));
+          if (litEl) litEl.classList.toggle('is-visible', isLit);
+          if (labelEl) labelEl.textContent = isLit ? 'Свет' : 'День';
+        });
+      });
+
       grid.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
-          if (e.target.closest('.cms-crop-trigger')) {
+          if (e.target.closest('.cms-crop-trigger') || e.target.closest('[data-light-toggle]')) {
             e.preventDefault();
             return;
           }
@@ -311,6 +338,17 @@
             return;
           }
           const idx = Number(btn.getAttribute('data-open-lightbox'));
+          const fig = btn.closest('.work-item');
+          const litEl = fig ? fig.querySelector('.work-img-lit') : null;
+          if (litEl && !litEl.classList.contains('is-visible')) {
+            const item = currentLightboxList[idx];
+            if (item && item.unlitImg) {
+              const copy = currentLightboxList.slice();
+              copy[idx] = Object.assign({}, item, { img: item.unlitImg });
+              openLightbox(copy, idx);
+              return;
+            }
+          }
           openLightbox(currentLightboxList, idx);
         });
       });
@@ -458,6 +496,319 @@
         .join('');
     }
 
+    function buildInteriorSvg(theme) {
+      if (theme === 'varshava') {
+        return `
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="vWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4e4740"/>
+                <stop offset="72%" stop-color="#60564d"/>
+                <stop offset="100%" stop-color="#49413a"/>
+              </linearGradient>
+              <linearGradient id="vFloor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3e2d21"/>
+                <stop offset="100%" stop-color="#2a1d14"/>
+              </linearGradient>
+              <radialGradient id="vGlow" cx="42%" cy="56%" r="48%">
+                <stop offset="0%" stop-color="#f5e6d2" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#f5e6d2" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#vWall)"/>
+            <rect width="600" height="400" fill="url(#vGlow)"/>
+            <rect x="0" y="0" width="600" height="16" fill="#3b3530"/>
+            <line x1="0" y1="16" x2="600" y2="16" stroke="#786c60" stroke-width="1.5"/>
+            <rect x="18" y="38" width="96" height="238" fill="none" stroke="#786c60" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect x="132" y="38" width="290" height="238" fill="none" stroke="#786c60" stroke-opacity="0.35" stroke-width="1.5"/>
+            <rect x="440" y="38" width="142" height="238" fill="none" stroke="#786c60" stroke-opacity="0.42" stroke-width="1.5"/>
+            <g opacity="0.58">
+              <rect x="14" y="42" width="76" height="260" fill="#2c1d15" stroke="#1e130d" stroke-width="1.2"/>
+              <rect x="22" y="54" width="60" height="148" fill="#3b2b22" stroke="#533f33" stroke-width="1"/>
+              <line x1="22" y1="104" x2="82" y2="104" stroke="#644c3e" stroke-width="1.2"/>
+              <line x1="22" y1="152" x2="82" y2="152" stroke="#644c3e" stroke-width="1.2"/>
+              <rect x="22" y="212" width="60" height="78" fill="#241710" stroke="#473327" stroke-width="1"/>
+            </g>
+            <polygon points="0,332 600,264 600,400 0,400" fill="url(#vFloor)"/>
+            <polygon points="0,318 600,250 600,264 0,332" fill="#3a3028"/>
+            <g stroke="#22170f" stroke-opacity="0.55" stroke-width="1">
+              <line x1="0" y1="352" x2="600" y2="284"/>
+              <line x1="0" y1="376" x2="600" y2="308"/>
+              <line x1="60" y1="400" x2="600" y2="338"/>
+              <line x1="210" y1="400" x2="600" y2="356"/>
+              <line x1="120" y1="319" x2="178" y2="390"/>
+              <line x1="280" y1="300" x2="345" y2="380"/>
+              <line x1="450" y1="281" x2="518" y2="365"/>
+            </g>
+            <ellipse cx="235" cy="340" rx="165" ry="28" fill="#18110c" opacity="0.45"/>
+          </svg>`;
+      }
+      if (theme === 'hitech') {
+        return `
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="htWall" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e5e1d8"/>
+                <stop offset="68%" stop-color="#ebe7df"/>
+                <stop offset="100%" stop-color="#dcd6cb"/>
+              </linearGradient>
+              <linearGradient id="htGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c9d8cd"/>
+                <stop offset="55%" stop-color="#9fb4a0"/>
+                <stop offset="100%" stop-color="#7c8f78"/>
+              </linearGradient>
+              <linearGradient id="htFloor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#c8b698"/>
+                <stop offset="100%" stop-color="#b19d7d"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#htWall)"/>
+            <polygon points="0,0 600,0 600,56 0,42" fill="#f3f1ec"/>
+            <polygon points="0,42 182,58 182,82 0,68" fill="#d9d3c8" stroke="#c8c1b5" stroke-width="1"/>
+            <g>
+              <rect x="294" y="64" width="276" height="248" fill="url(#htGlass)"/>
+              <ellipse cx="352" cy="184" rx="48" ry="86" fill="#6d8663" opacity="0.55"/>
+              <ellipse cx="430" cy="164" rx="56" ry="96" fill="#5b7552" opacity="0.5"/>
+              <ellipse cx="520" cy="196" rx="52" ry="82" fill="#708965" opacity="0.48"/>
+              <line x1="348" y1="64" x2="344" y2="312" stroke="#4f5b48" stroke-width="5" opacity="0.5"/>
+              <line x1="484" y1="64" x2="488" y2="312" stroke="#53493f" stroke-width="7" opacity="0.42"/>
+              <rect x="294" y="64" width="276" height="248" fill="none" stroke="#1f2428" stroke-width="9"/>
+              <line x1="432" y1="64" x2="432" y2="312" stroke="#1f2428" stroke-width="4" opacity="0.8"/>
+              <polygon points="294,64 368,64 294,180" fill="#ffffff" opacity="0.16"/>
+            </g>
+            <polygon points="0,336 286,310 600,342 600,400 0,400" fill="url(#htFloor)"/>
+            <g stroke="#9b8869" stroke-opacity="0.35" stroke-width="1">
+              <line x1="0" y1="364" x2="600" y2="372"/>
+              <line x1="115" y1="326" x2="72" y2="400"/>
+              <line x1="255" y1="313" x2="225" y2="400"/>
+              <line x1="418" y1="324" x2="442" y2="400"/>
+            </g>
+            <ellipse cx="195" cy="348" rx="92" ry="18" fill="#463b2d" opacity="0.22"/>
+            <line x1="0" y1="336" x2="286" y2="310" stroke="#c5beb2" stroke-width="2"/>
+          </svg>`;
+      }
+      if (theme === 'bookmatch') {
+        return `
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="bmWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e1b18"/>
+                <stop offset="55%" stop-color="#292420"/>
+                <stop offset="100%" stop-color="#171412"/>
+              </linearGradient>
+              <radialGradient id="bmSpot" cx="50%" cy="32%" r="54%">
+                <stop offset="0%" stop-color="#ffe7b5" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#ffe7b5" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#bmWall)"/>
+            <rect width="600" height="400" fill="url(#bmSpot)"/>
+            <g opacity="0.72">
+              <rect x="24" y="68" width="76" height="260" fill="#171412" stroke="#3a332c" stroke-width="1"/>
+              <line x1="24" y1="128" x2="100" y2="128" stroke="#4a4036" stroke-width="2"/>
+              <line x1="24" y1="194" x2="100" y2="194" stroke="#4a4036" stroke-width="2"/>
+              <line x1="24" y1="260" x2="100" y2="260" stroke="#4a4036" stroke-width="2"/>
+              <rect x="44" y="106" width="16" height="22" rx="2" fill="#54483c"/>
+              <rect x="64" y="170" width="22" height="24" rx="2" fill="#493f35"/>
+            </g>
+            <g opacity="0.82">
+              <rect x="514" y="0" width="86" height="400" fill="#14110f"/>
+              <line x1="528" y1="0" x2="528" y2="400" stroke="#2c2621" stroke-width="5"/>
+              <line x1="552" y1="0" x2="552" y2="400" stroke="#27211d" stroke-width="7"/>
+              <line x1="578" y1="0" x2="578" y2="400" stroke="#2d2722" stroke-width="6"/>
+            </g>
+            <rect x="0" y="0" width="600" height="18" fill="#120f0d"/>
+            <line x1="160" y1="18" x2="440" y2="18" stroke="#4b4238" stroke-width="3"/>
+            <circle cx="210" cy="20" r="3.5" fill="#fde68a" opacity="0.85"/>
+            <circle cx="300" cy="20" r="3.5" fill="#fde68a" opacity="0.85"/>
+            <circle cx="390" cy="20" r="3.5" fill="#fde68a" opacity="0.85"/>
+            <rect x="0" y="330" width="600" height="70" fill="#1a1512"/>
+            <g opacity="0.72">
+              <rect x="352" y="314" width="154" height="58" rx="10" fill="#3a332d"/>
+              <rect x="366" y="302" width="126" height="28" rx="8" fill="#483f38"/>
+            </g>
+          </svg>`;
+      }
+      // slabfold (modern-onyx-bio reference)
+      return `
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sfWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ebe3d5"/>
+              <stop offset="72%" stop-color="#dfd3bf"/>
+              <stop offset="100%" stop-color="#d2c3aa"/>
+            </linearGradient>
+            <linearGradient id="sfFloor" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8b694a"/>
+              <stop offset="100%" stop-color="#694b33"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="400" fill="url(#sfWall)"/>
+          <g opacity="0.72">
+            <rect x="0" y="0" width="76" height="330" fill="#c7b8a0"/>
+            <line x1="18" y1="0" x2="18" y2="330" stroke="#b3a288" stroke-width="6"/>
+            <line x1="42" y1="0" x2="42" y2="330" stroke="#ad9b80" stroke-width="8"/>
+            <line x1="66" y1="0" x2="66" y2="330" stroke="#b9a88f" stroke-width="5"/>
+          </g>
+          <g opacity="0.45">
+            <rect x="526" y="0" width="74" height="330" fill="#d4c6b0"/>
+            <line x1="546" y1="0" x2="546" y2="330" stroke="#c0b097" stroke-width="6"/>
+            <line x1="576" y1="0" x2="576" y2="330" stroke="#b8a78e" stroke-width="7"/>
+          </g>
+          <polygon points="0,318 600,318 600,400 0,400" fill="url(#sfFloor)"/>
+          <rect x="0" y="308" width="600" height="10" fill="#c8b9a1"/>
+          <g stroke="#563c27" stroke-opacity="0.42" stroke-width="1">
+            <line x1="0" y1="342" x2="600" y2="342"/>
+            <line x1="0" y1="368" x2="600" y2="368"/>
+            <line x1="90" y1="318" x2="36" y2="400"/>
+            <line x1="230" y1="318" x2="196" y2="400"/>
+            <line x1="380" y1="318" x2="396" y2="400"/>
+            <line x1="520" y1="318" x2="564" y2="400"/>
+          </g>
+          <ellipse cx="300" cy="340" rx="185" ry="26" fill="#3a2819" opacity="0.34"/>
+        </svg>`;
+    }
+
+    function attachStageZoom(stage, viewportEl, opts = {}) {
+      const MIN_Z = 1.0;
+      const MAX_Z = 2.6;
+      const bar = document.createElement('div');
+      bar.className = 'p3d-zoom-bar';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Масштаб 3D-схемы');
+      bar.innerHTML = `
+        <button type="button" class="p3d-zoom-btn" data-z-out aria-label="Уменьшить">−</button>
+        <button type="button" class="p3d-zoom-btn p3d-zoom-val" data-z-reset aria-label="Сбросить масштаб">100%</button>
+        <button type="button" class="p3d-zoom-btn" data-z-in aria-label="Увеличить">+</button>
+      `;
+      stage.appendChild(bar);
+
+      const valBtn = bar.querySelector('[data-z-reset]');
+      const pointers = new Map();
+      let zoom = 1.0;
+      let panX = 0;
+      let panY = 0;
+      let isPinching = false;
+      let startDist = 0;
+      let startZoom = 1;
+      let startMidX = 0;
+      let startMidY = 0;
+      let startPanX = 0;
+      let startPanY = 0;
+
+      function clampPan() {
+        const w = stage.clientWidth || 600;
+        const h = stage.clientHeight || 400;
+        const maxX = ((zoom - 1) * w) / 2;
+        const maxY = ((zoom - 1) * h) / 2;
+        panX = Math.max(-maxX, Math.min(maxX, panX));
+        panY = Math.max(-maxY, Math.min(maxY, panY));
+      }
+
+      function applyZoom() {
+        clampPan();
+        viewportEl.style.transform = zoom <= 1.001
+          ? ''
+          : `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`;
+        valBtn.textContent = `${Math.round(zoom * 100)}%`;
+        stage.classList.toggle('is-zoomed', zoom > 1.02 || isPinching);
+      }
+
+      function setZoom(next) {
+        const z = Math.max(MIN_Z, Math.min(MAX_Z, next));
+        if (z <= 1.01) {
+          zoom = 1;
+          panX = 0;
+          panY = 0;
+        } else {
+          const factor = z / zoom;
+          panX *= factor;
+          panY *= factor;
+          zoom = z;
+        }
+        applyZoom();
+      }
+
+      const onIn = (e) => { e.stopPropagation(); setZoom(zoom + 0.25); };
+      const onOut = (e) => { e.stopPropagation(); setZoom(zoom - 0.25); };
+      const onReset = (e) => { e.stopPropagation(); setZoom(1); };
+      bar.querySelector('[data-z-in]').addEventListener('click', onIn);
+      bar.querySelector('[data-z-out]').addEventListener('click', onOut);
+      valBtn.addEventListener('click', onReset);
+
+      const onWheel = (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.16 : -0.16;
+        setZoom(zoom + delta);
+      };
+      stage.addEventListener('wheel', onWheel, { passive: false });
+
+      const onPointerDown = (e) => {
+        if (e.target.closest('.p3d-zoom-bar') || e.target.closest('[data-anim-bar]')) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          startDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          startZoom = zoom;
+          startMidX = (pts[0].x + pts[1].x) * 0.5;
+          startMidY = (pts[0].y + pts[1].y) * 0.5;
+          startPanX = panX;
+          startPanY = panY;
+          isPinching = true;
+          stage.classList.add('is-zoomed');
+          if (opts.onPinchStart) opts.onPinchStart();
+        }
+      };
+
+      const onPointerMove = (e) => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size >= 2 && isPinching) {
+          e.preventDefault();
+          const pts = Array.from(pointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          const midX = (pts[0].x + pts[1].x) * 0.5;
+          const midY = (pts[0].y + pts[1].y) * 0.5;
+          zoom = Math.max(MIN_Z, Math.min(MAX_Z, startZoom * (dist / startDist)));
+          panX = startPanX + (midX - startMidX);
+          panY = startPanY + (midY - startMidY);
+          applyZoom();
+        }
+      };
+
+      const onPointerEnd = (e) => {
+        pointers.delete(e.pointerId);
+        if (pointers.size < 2 && isPinching) {
+          isPinching = false;
+          applyZoom();
+        }
+      };
+
+      stage.addEventListener('pointerdown', onPointerDown, true);
+      stage.addEventListener('pointermove', onPointerMove, true);
+      stage.addEventListener('pointerup', onPointerEnd, true);
+      stage.addEventListener('pointercancel', onPointerEnd, true);
+
+      return {
+        isPinching: () => isPinching,
+        getZoom: () => zoom,
+        panBy: (dx, dy) => {
+          panX += dx;
+          panY += dy;
+          applyZoom();
+        },
+        reset: () => setZoom(1),
+        destroy: () => {
+          stage.removeEventListener('wheel', onWheel);
+          stage.removeEventListener('pointerdown', onPointerDown, true);
+          stage.removeEventListener('pointermove', onPointerMove, true);
+          stage.removeEventListener('pointerup', onPointerEnd, true);
+          stage.removeEventListener('pointercancel', onPointerEnd, true);
+        }
+      };
+    }
+
     function mountInteractive3D(rootEl, cfg) {
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const layerEls = {};
@@ -491,13 +842,17 @@
         )
         .join('');
 
+      const interiorTheme = cfg.interior || '';
       rootEl.innerHTML = `
-        <div class="portal3d-stage" data-p3d-stage>
-          <div class="portal3d-canvas">${layersMarkup}</div>
-          <svg class="portal3d-svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            ${linesMarkup}
-          </svg>
-          <div class="portal3d-labels">${labelsMarkup}</div>
+        <div class="portal3d-stage is-exploded${interiorTheme ? ' portal3d-stage--' + escapeHtml(interiorTheme) : ''}" data-p3d-stage>
+          <div class="p3d-viewport" data-p3d-viewport>
+            ${interiorTheme ? `<div class="p3d-interior">${buildInteriorSvg(interiorTheme)}</div>` : ''}
+            <div class="portal3d-canvas">${layersMarkup}</div>
+            <svg class="portal3d-svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              ${linesMarkup}
+            </svg>
+            <div class="portal3d-labels">${labelsMarkup}</div>
+          </div>
           <div class="portal3d-toolbar" role="group" aria-label="Положение деталей">
             <button type="button" class="portal3d-mode-btn" data-p3d-mode="assembled" aria-pressed="false" data-cms="p3d_assembled" data-cms-label="Кнопка 3D: Собран">Собран</button>
             <button type="button" class="portal3d-mode-btn is-active" data-p3d-mode="exploded" aria-pressed="true" data-cms="p3d_exploded" data-cms-label="Кнопка 3D: В разборе">В разборе</button>
@@ -507,6 +862,18 @@
       `;
 
       const stage = rootEl.querySelector('[data-p3d-stage]');
+      const viewportEl = stage.querySelector('[data-p3d-viewport]');
+      const zoomCtrl = attachStageZoom(stage, viewportEl, {
+        onPinchStart: () => {
+          if (draggingLayerId) {
+            const id = draggingLayerId;
+            draggingLayerId = null;
+            stage.classList.remove('is-grabbing');
+            if (layerEls[id]) layerEls[id].classList.remove('is-dragging');
+          }
+          panningBg = false;
+        }
+      });
       cfg.layers.forEach((l) => {
         layerEls[l.id] = stage.querySelector(`[data-layer-id="${l.id}"]`);
       });
@@ -541,7 +908,7 @@
       }
 
       function getStageCoordsPct(clientX, clientY) {
-        const rect = stage.getBoundingClientRect();
+        const rect = viewportEl.getBoundingClientRect();
         const x = ((clientX - rect.left) / rect.width) * 100;
         const y = ((clientY - rect.top) / rect.height) * 100;
         return { x, y, nx: Math.max(0, Math.min(1, x / 100)), ny: Math.max(0, Math.min(1, y / 100)) };
@@ -579,6 +946,9 @@
       let dragOriginY = 0;
       let dragPullX = 0;
       let dragPullY = 0;
+      let panningBg = false;
+      let panLastX = 0;
+      let panLastY = 0;
       let rafId = null;
       let dead = false;
       const startTime = performance.now();
@@ -591,6 +961,7 @@
       function setMode(mode) {
         isExplodedMode = mode === 'exploded';
         targetSpread = isExplodedMode ? cfg.baseSpread : 0.0;
+        stage.classList.toggle('is-exploded', isExplodedMode);
         modeBtns.forEach((b) => {
           const active = b.getAttribute('data-p3d-mode') === mode;
           b.classList.toggle('is-active', active);
@@ -653,10 +1024,20 @@
       });
 
       stage.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('.portal3d-toolbar') || e.target.closest('.portal3d-label')) return;
+        if (e.target.closest('.portal3d-toolbar') || e.target.closest('.portal3d-label') || e.target.closest('.p3d-zoom-bar')) return;
+        if (zoomCtrl.isPinching()) return;
         const pt = getStageCoordsPct(e.clientX, e.clientY);
         const hit = hitTestLayer(pt.x, pt.y);
-        if (!hit) return;
+        if (!hit) {
+          if (zoomCtrl.getZoom() > 1.02) {
+            panningBg = true;
+            panLastX = e.clientX;
+            panLastY = e.clientY;
+            stage.classList.add('is-grabbing');
+            try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          return;
+        }
         e.preventDefault();
         draggingLayerId = hit.id;
         dragStartX = pt.x;
@@ -677,6 +1058,13 @@
       });
 
       stage.addEventListener('pointermove', (e) => {
+        if (zoomCtrl.isPinching()) return;
+        if (panningBg) {
+          zoomCtrl.panBy(e.clientX - panLastX, e.clientY - panLastY);
+          panLastX = e.clientX;
+          panLastY = e.clientY;
+          return;
+        }
         if (draggingLayerId) {
           const pt = getStageCoordsPct(e.clientX, e.clientY);
           const rawX = dragOriginX + (pt.x - dragStartX);
@@ -685,7 +1073,7 @@
           dragPullY = rubberBand(rawY, 26);
           return;
         }
-        if (e.target.closest('.portal3d-toolbar') || e.target.closest('.portal3d-label')) {
+        if (e.target.closest('.portal3d-toolbar') || e.target.closest('.portal3d-label') || e.target.closest('.p3d-zoom-bar')) {
           stage.classList.remove('is-hover-part');
           return;
         }
@@ -699,9 +1087,10 @@
         }
 
         // Only expand/contract gap when gliding over open background or gently while hovering
-        if (!hit) {
+        if (!hit && zoomCtrl.getZoom() <= 1.02) {
           targetSpread = 0.04 + pt.nx * 0.96;
           isExplodedMode = targetSpread > 0.14;
+          stage.classList.toggle('is-exploded', isExplodedMode);
           modeBtns.forEach((b) => {
             const want = isExplodedMode ? 'exploded' : 'assembled';
             const active = b.getAttribute('data-p3d-mode') === want;
@@ -714,6 +1103,14 @@
       });
 
       function endDrag(e) {
+        if (panningBg) {
+          panningBg = false;
+          stage.classList.remove('is-grabbing');
+          if (e && e.pointerId !== undefined) {
+            try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+          }
+          return;
+        }
         if (!draggingLayerId) return;
         const id = draggingLayerId;
         draggingLayerId = null;
@@ -833,6 +1230,7 @@
       rafId = requestAnimationFrame(tick);
       return () => {
         dead = true;
+        zoomCtrl.destroy();
         if (rafId !== null) cancelAnimationFrame(rafId);
       };
     }
@@ -841,11 +1239,14 @@
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const litUrl = escapeHtml(cfg.litTex);
       const unlitUrl = escapeHtml(cfg.unlitTex || cfg.litTex);
+      const interiorTheme = cfg.interior || '';
 
       rootEl.innerHTML = `
-        <div class="anim3d-stage bm3d-stage" data-bm3d-stage>
+        <div class="anim3d-stage bm3d-stage is-exploded${interiorTheme ? ' anim3d-stage--' + escapeHtml(interiorTheme) : ''}" data-bm3d-stage>
           <div class="anim3d-step-caption" data-bm-caption>1/4 · Два соседних среза блока камня</div>
-          <div class="bm3d-world">
+          <div class="p3d-viewport" data-bm-viewport>
+            ${interiorTheme ? `<div class="p3d-interior">${buildInteriorSvg(interiorTheme)}</div>` : ''}
+            <div class="bm3d-world">
             <div class="bm3d-cam" data-bm-cam>
               <div class="bm3d-led-back" data-bm-led></div>
               <div class="bm3d-ghost bm3d-ghost--l" data-bm-gl></div>
@@ -883,6 +1284,7 @@
               </div>
             </div>
           </div>
+          </div>
           <div class="anim3d-bar" data-anim-bar>
             <button type="button" class="anim3d-play-btn" data-bm-play aria-pressed="${reducedMotion ? 'true' : 'false'}">${reducedMotion ? 'Играть' : 'Пауза'}</button>
             <div class="anim3d-steps" role="group" aria-label="Этапы сборки панно">
@@ -897,6 +1299,10 @@
       `;
 
       const stage = rootEl.querySelector('[data-bm3d-stage]');
+      const viewportEl = rootEl.querySelector('[data-bm-viewport]');
+      const zoomCtrl = attachStageZoom(stage, viewportEl, {
+        onPinchStart: () => { dragging = false; stage.classList.remove('is-grabbing'); }
+      });
       const cam = rootEl.querySelector('[data-bm-cam]');
       const hl = rootEl.querySelector('[data-bm-hl]');
       const hr = rootEl.querySelector('[data-bm-hr]');
@@ -1000,7 +1406,9 @@
         sheenR.style.opacity = sheenOp.toFixed(3);
         sheenL.style.transform = `translateX(${sheenPos.toFixed(1)}%) skewX(-18deg)`;
         sheenR.style.transform = `translateX(${(-sheenPos).toFixed(1)}%) skewX(18deg)`;
-        cam.style.transform = `rotateX(${(camX + userRotX).toFixed(2)}deg) rotateY(${(camY + userRotY).toFixed(2)}deg)`;
+        const bmScale = window.innerWidth <= 640 ? 1.02 : 1.38;
+        stage.classList.toggle('is-exploded', p < 0.78);
+        cam.style.transform = `scale(${bmScale.toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateY(${(camY + userRotY).toFixed(2)}deg)`;
         caption.textContent = stepTxt;
         scrub.value = String(Math.round(p * 1000));
         stepBtns.forEach((b, i) => b.classList.toggle('is-active', i === stepIdx));
@@ -1037,7 +1445,8 @@
       stage.addEventListener('mouseleave', () => { hoverPause = false; });
 
       stage.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('[data-anim-bar]')) return;
+        if (e.target.closest('[data-anim-bar]') || e.target.closest('.p3d-zoom-bar')) return;
+        if (zoomCtrl.isPinching()) return;
         dragging = true;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
@@ -1048,7 +1457,7 @@
       });
 
       stage.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
+        if (zoomCtrl.isPinching() || !dragging) return;
         userRotY = Math.max(-36, Math.min(36, origRotY + (e.clientX - dragStartX) * 0.25));
         userRotX = Math.max(-18, Math.min(18, origRotX - (e.clientY - dragStartY) * 0.2));
         applyFrame(progress);
@@ -1081,6 +1490,7 @@
       rafId = requestAnimationFrame(tick);
       return () => {
         dead = true;
+        zoomCtrl.destroy();
         if (rafId !== null) cancelAnimationFrame(rafId);
       };
     }
@@ -1088,11 +1498,14 @@
     function mountSlabFold3D(rootEl, cfg) {
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const texUrl = escapeHtml(cfg.slabTex);
+      const interiorTheme = cfg.interior || '';
 
       rootEl.innerHTML = `
-        <div class="anim3d-stage sf3d-stage" data-sf3d-stage>
+        <div class="anim3d-stage sf3d-stage is-exploded${interiorTheme ? ' anim3d-stage--' + escapeHtml(interiorTheme) : ''}" data-sf3d-stage>
           <div class="anim3d-step-caption" data-sf-caption>1/4 · Цельный слэб полосатого оникса</div>
-          <div class="sf3d-world">
+          <div class="p3d-viewport" data-sf-viewport>
+            ${interiorTheme ? `<div class="p3d-interior">${buildInteriorSvg(interiorTheme)}</div>` : ''}
+            <div class="sf3d-world">
             <div class="sf3d-cam" data-sf-cam>
               <div class="sf3d-deck" data-sf-deck style="background-image:url('${texUrl}')">
                 <div class="sf3d-cutout"></div>
@@ -1125,6 +1538,7 @@
               </div>
             </div>
           </div>
+          </div>
           <div class="anim3d-bar" data-anim-bar>
             <button type="button" class="anim3d-play-btn" data-sf-play aria-pressed="${reducedMotion ? 'true' : 'false'}">${reducedMotion ? 'Играть' : 'Пауза'}</button>
             <div class="anim3d-steps" role="group" aria-label="Этапы складывания слэба">
@@ -1139,6 +1553,10 @@
       `;
 
       const stage = rootEl.querySelector('[data-sf3d-stage]');
+      const viewportEl = rootEl.querySelector('[data-sf-viewport]');
+      const zoomCtrl = attachStageZoom(stage, viewportEl, {
+        onPinchStart: () => { dragging = false; stage.classList.remove('is-grabbing'); }
+      });
       const cam = rootEl.querySelector('[data-sf-cam]');
       const back = rootEl.querySelector('[data-sf-back]');
       const front = rootEl.querySelector('[data-sf-front]');
@@ -1191,8 +1609,8 @@
           flameOp = 0;
           camX = lerp(8, 14, t);
           camZ = 0;
-          camY = lerp(-4, -2, t);
-          camS = 0.88;
+          camY = lerp(-12, -8, t);
+          camS = 1.18;
           stepIdx = 0;
           stepTxt = '1/4 · Цельный слэб полосатого оникса';
         } else if (p < 0.40) {
@@ -1208,8 +1626,8 @@
           flameOp = 0;
           camX = lerp(14, 34, t);
           camZ = lerp(0, -14, t);
-          camY = lerp(-2, 6, t);
-          camS = lerp(0.88, 0.92, t);
+          camY = lerp(-8, 6, t);
+          camS = lerp(1.18, 1.24, t);
           stepIdx = 1;
           stepTxt = '2/4 · Торцы остаются на нижней полосе фасада (запил 45°)';
         } else if (p < 0.78) {
@@ -1229,8 +1647,8 @@
           flameOp = 0;
           camX = lerp(34, 62, tCam);
           camZ = lerp(-14, -26, tCam);
-          camY = lerp(6, 20, tCam);
-          camS = lerp(0.92, 1.02, tCam);
+          camY = lerp(6, 26, tCam);
+          camS = lerp(1.24, 1.34, tCam);
           stepIdx = 2;
           stepTxt = '3/4 · Складывание граней: полосы сходятся без разрыва';
         } else {
@@ -1246,8 +1664,8 @@
           flameOp = clamp01((t - 0.40) / 0.45);
           camX = 62;
           camZ = lerp(-26, -24, t);
-          camY = 20;
-          camS = 1.02;
+          camY = 26;
+          camS = 1.34;
           stepIdx = 3;
           stepTxt = '4/4 · Установка биогорелки в готовый монолит';
         }
@@ -1268,7 +1686,9 @@
         burner.style.transform = `translate3d(-50%, -50%, ${burnerZ.toFixed(1)}px)`;
         flames.style.opacity = flameOp.toFixed(3);
 
-        cam.style.transform = `translate3d(0, ${camY.toFixed(1)}px, 0) scale(${camS.toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateZ(${(camZ + userRotZ).toFixed(2)}deg)`;
+        const mobFactor = window.innerWidth <= 640 ? 0.78 : 1.0;
+        stage.classList.toggle('is-exploded', p < 0.78);
+        cam.style.transform = `translate3d(0, ${(camY * mobFactor).toFixed(1)}px, 0) scale(${(camS * mobFactor).toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateZ(${(camZ + userRotZ).toFixed(2)}deg)`;
         caption.textContent = stepTxt;
         scrub.value = String(Math.round(p * 1000));
         stepBtns.forEach((b, i) => b.classList.toggle('is-active', i === stepIdx));
@@ -1305,7 +1725,8 @@
       stage.addEventListener('mouseleave', () => { hoverPause = false; });
 
       stage.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('[data-anim-bar]')) return;
+        if (e.target.closest('[data-anim-bar]') || e.target.closest('.p3d-zoom-bar')) return;
+        if (zoomCtrl.isPinching()) return;
         dragging = true;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
@@ -1316,7 +1737,7 @@
       });
 
       stage.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
+        if (zoomCtrl.isPinching() || !dragging) return;
         userRotZ = Math.max(-45, Math.min(45, origRotZ - (e.clientX - dragStartX) * 0.3));
         userRotX = Math.max(-22, Math.min(20, origRotX - (e.clientY - dragStartY) * 0.22));
         applyFrame(progress);
@@ -1348,6 +1769,7 @@
       rafId = requestAnimationFrame(tick);
       return () => {
         dead = true;
+        zoomCtrl.destroy();
         if (rafId !== null) cancelAnimationFrame(rafId);
       };
     }

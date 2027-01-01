@@ -7,7 +7,7 @@ window.PORTFOLIO_CATEGORIES = [
   { id: 'all', label: 'Все работы' },
   { id: 'modern', label: 'Современные камины' },
   { id: 'classic', label: 'Классические камины' },
-  { id: 'wood', label: 'Дровяные камины' },
+  { id: 'wood', label: 'Кантри камины' },
   { id: 'onyx', label: 'Изделия с подсветкой' },
   { id: 'interior', label: 'Столешницы и ванные' },
   { id: 'outdoor', label: 'Подоконники и прочие изделия' }
@@ -307,7 +307,7 @@ window.PORTFOLIO_ITEMS = [
   {
     id: 'modern-travertine-curved',
     title: 'Дровяной камин',
-    category: 'wood',
+    category: 'modern',
     material: 'Полосатый мрамор (Дайна Реале), бежевый (Крема Марфил)',
     details: 'Гнутая облицовка короба и выступающая топка',
     img: 'assets/img/modern-travertine-curved.jpg',
@@ -341,6 +341,7 @@ window.PORTFOLIO_ITEMS = [
     material: 'Бежевый мрамор (Крема Марфил) и жёлтый оникс (Миели)',
     details: 'Встроенная мягкая подсветка каменных вставок вокруг топки',
     img: 'assets/img/onyx-portal-lit.jpg',
+    unlitImg: 'assets/img/onyx-portal-unlit.jpg',
     aspect: 'landscape',
     featured: true
   },
@@ -473,6 +474,286 @@ window.PORTFOLIO_ITEMS = [
     img: 'assets/img/outdoor-fountain.jpg',
     aspect: 'landscape',
     featured: true
+  },
+  {
+    id: 'country-travertine-benches',
+    title: 'Дровяной камин в загородном стиле',
+    category: 'wood',
+    material: 'Травертин и тёмный мрамор',
+    details: 'Боковые банкетки, тёмная верхняя полка и открытый очаг',
+    img: 'assets/img/country-travertine-benches.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'modern-panda-bio',
+    title: 'Портал с контрастными прожилками и биокамином',
+    category: 'modern',
+    material: 'Белый мрамор с чёрными прожилками',
+    details: 'Ступенчатое обрамление с линейной биотопкой',
+    img: 'assets/img/modern-panda-bio.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'modern-corner-breccia',
+    title: 'Высокий угловой камин',
+    category: 'modern',
+    material: 'Светлый мрамор с коричневыми прожилками',
+    details: 'Облицовка короба в угол комнаты, дровяная топка',
+    img: 'assets/img/modern-corner-breccia.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'modern-timber-emperador',
+    title: 'Прямоугольный портал в деревянном доме',
+    category: 'modern',
+    material: 'Коричнево-серый мрамор',
+    details: 'Лаконичная геометрия портала в интерьере из бруса',
+    img: 'assets/img/modern-timber-emperador.jpg',
+    aspect: 'square',
+    featured: false
+  },
+  {
+    id: 'modern-low-white-bio',
+    title: 'Низкий горизонтальный биокамин',
+    category: 'modern',
+    material: 'Белый мрамор',
+    details: 'Монолитный пристенный подиум с линией огня',
+    img: 'assets/img/modern-low-white-bio.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'modern-brick-grey-bio',
+    title: 'Портал с биокамином в стиле лофт',
+    category: 'modern',
+    material: 'Серый мрамор',
+    details: 'Минималистичная рама на фоне кирпичной стены',
+    img: 'assets/img/modern-brick-grey-bio.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'modern-tall-panda',
+    title: 'Высокий монолитный камин до потолка',
+    category: 'modern',
+    material: 'Контрастный чёрно-белый мрамор',
+    details: 'Вертикальная раскладка слэбов и широкая ниша под очаг',
+    img: 'assets/img/modern-tall-panda.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'modern-sculpted-white',
+    title: 'Камин со сложной геометрией',
+    category: 'modern',
+    material: 'Белый мрамор с серыми прожилками',
+    details: 'Выразительный рисунок камня и широкая дровяная топка',
+    img: 'assets/img/modern-sculpted-white.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'modern-burgundy-rect',
+    title: 'Минималистичный прямоугольный портал',
+    category: 'modern',
+    material: 'Тёмный бордово-коричневый мрамор',
+    details: 'Чёткие грани и полированная поверхность с белыми прожилками',
+    img: 'assets/img/modern-burgundy-rect.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-dark-green',
+    title: 'Классический портал из зелёного мрамора',
+    category: 'classic',
+    material: 'Тёмно-зелёный мрамор',
+    details: 'Портал в классической гостиной с глубоким цветом камня',
+    img: 'assets/img/classic-dark-green.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-grey-veined',
+    title: 'Классический портал с дровяной топкой',
+    category: 'classic',
+    material: 'Серо-коричневый мрамор с выразительным рисунком',
+    details: 'Многоступенчатый карниз и цельная облицовка',
+    img: 'assets/img/classic-grey-veined.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'classic-arched-beige',
+    title: 'Классический портал с арочной топкой',
+    category: 'classic',
+    material: 'Тёплый бежевый мрамор',
+    details: 'Фигурный арочный вырез и профилированный карниз',
+    img: 'assets/img/classic-arched-beige.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'classic-white-dark-inner',
+    title: 'Двухцветный классический портал',
+    category: 'classic',
+    material: 'Белый мрамор и тёмный мрамор',
+    details: 'Светлая внешняя рама с контрастной тёмной внутренней вставкой',
+    img: 'assets/img/classic-white-dark-inner.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'classic-light-castiron',
+    title: 'Светлый портал с чугунной топкой',
+    category: 'classic',
+    material: 'Светло-серый мрамор',
+    details: 'Классическое обрамление и фигурная напольная плита',
+    img: 'assets/img/classic-light-castiron.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-bookshelf-bio',
+    title: 'Светлый ступенчатый портал с биокамином',
+    category: 'classic',
+    material: 'Светлый бежевый мрамор',
+    details: 'Широкая линия огня, вписанная между книжными стеллажами',
+    img: 'assets/img/classic-bookshelf-bio.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'classic-between-vitrine',
+    title: 'Компактный портал в нише между витринами',
+    category: 'classic',
+    material: 'Бежевый мрамор',
+    details: 'Точная посадка по размерам между светлыми шкафами',
+    img: 'assets/img/classic-between-vitrine.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-black-frame',
+    title: 'Светлый портал с чёрной рамкой очага',
+    category: 'classic',
+    material: 'Кремовый и чёрный мрамор',
+    details: 'Контрастное внутреннее обрамление топки',
+    img: 'assets/img/classic-black-frame.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'classic-fluted-bio',
+    title: 'Портал с каннелюрами и биотопкой',
+    category: 'classic',
+    material: 'Кремовый мрамор',
+    details: 'Рельефные колонны и встроенная линия живого огня',
+    img: 'assets/img/classic-fluted-bio.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-emperador-white-top',
+    title: 'Портал из коричневого мрамора с белой полкой',
+    category: 'classic',
+    material: 'Коричневый мрамор (Emperador) и белый мрамор',
+    details: 'Контрастный светлый карниз и выразительная фактура камня',
+    img: 'assets/img/classic-emperador-white-top.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'classic-wide-travertine',
+    title: 'Широкий классический портал',
+    category: 'classic',
+    material: 'Бежевый травертин',
+    details: 'Спокойная геометрия и широкое обрамление топки',
+    img: 'assets/img/classic-wide-travertine.jpg',
+    aspect: 'square',
+    featured: false
+  },
+  {
+    id: 'classic-candle-portal',
+    title: 'Декоративный портал (фальш-камин)',
+    category: 'classic',
+    material: 'Светлый бежевый мрамор',
+    details: 'Ступенчатый карниз и оформление ниши со свечами',
+    img: 'assets/img/classic-candle-portal.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-compact-dark',
+    title: 'Компактный портал из тёмного мрамора',
+    category: 'classic',
+    material: 'Тёмно-серый мрамор',
+    details: 'Небольшой пристенный портал с классической полкой',
+    img: 'assets/img/classic-compact-dark.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-stepped-white',
+    title: 'Ступенчатый портал в стиле неоклассика',
+    category: 'classic',
+    material: 'Белый мрамор с серыми прожилками',
+    details: 'Чёткие ступенчатые профили вокруг очага',
+    img: 'assets/img/classic-stepped-white.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-ornate-beige',
+    title: 'Резной классический портал с орнаментом',
+    category: 'classic',
+    material: 'Светлый бежевый мрамор',
+    details: 'Резные кронштейны, центральный картуш и тонкая деталировка',
+    img: 'assets/img/classic-ornate-beige.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-gold-green-tv',
+    title: 'Резной портал из пёстрого мрамора под ТВ',
+    category: 'classic',
+    material: 'Золотисто-зелёный мрамор',
+    details: 'Насыщенный рисунок камня и резьба в классической гостиной',
+    img: 'assets/img/classic-gold-green-tv.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-two-tier-hood',
+    title: 'Двухъярусный неоклассический камин',
+    category: 'classic',
+    material: 'Бежевый и белый мрамор с прожилками',
+    details: 'Классический портал с дровяной топкой и мраморной панелью короба',
+    img: 'assets/img/classic-two-tier-hood.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'other-vented-sill',
+    title: 'Подоконник с прорезями для конвекции',
+    category: 'outdoor',
+    material: 'Тёмный мрамор',
+    details: 'Фрезерованные вентиляционные слоты над радиатором отопления',
+    img: 'assets/img/other-vented-sill.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
+    id: 'outdoor-bbq-counter',
+    title: 'Столешница с мойкой для зоны барбекю',
+    category: 'outdoor',
+    material: 'Тёмный натуральный камень',
+    details: 'Уличная рабочая поверхность с врезной мойкой в беседке',
+    img: 'assets/img/outdoor-bbq-counter.jpg',
+    aspect: 'landscape',
+    featured: false
   }
 ];
 
@@ -495,6 +776,7 @@ window.PRICING_CASES = [
     cadCaption: 'Подробный чертеж ВАРШАВА 1200×1100×300 мм: фасад, боковой вид и разрез А-А',
     model3dCaption: 'Хватайте и оттягивайте любую деталь мышкой, либо двигайте курсор по фону, чтобы менять зазор',
     interactive3d: {
+      interior: 'varshava',
       baseSpread: 0.42,
       layers: [
         { id: '01_plita',      group: 'plita',      img: 'assets/img/portal3d/01_plita.png',      dx:  0.00, dy:   4.2, phase: 0.0, amp: 0.28, anchorX: 63.43, anchorY: 79.04, hitPoly: [[15.0, 81.5], [60.0, 73.0], [65.0, 77.5], [64.0, 83.0], [20.33, 91.5], [15.67, 87.0]] },
@@ -677,6 +959,7 @@ window.PRICING_CASES = [
     cadCaption: 'Архитектурный чертёж пристенного камина Nero Marquina: боковой вид, фасад, разрез А-А и узлы вентрешёток',
     model3dCaption: 'Хватайте и оттягивайте любую деталь мышкой, либо двигайте курсор по фону, чтобы менять зазор',
     interactive3d: {
+      interior: 'hitech',
       cmsPrefix: 'ht3d_label_',
       baseSpread: 0.44,
       layers: [
@@ -862,6 +1145,7 @@ window.PRICING_CASES = [
     model3dCaption: 'Анимация bookmatch: два соседних среза блока камня полируются и разворачиваются «книжкой». Вращайте мышкой или двигайте ползунок',
     interactive3d: {
       type: 'bookmatch3d',
+      interior: 'bookmatch',
       litTex: 'assets/img/onyx-bookmatch-tex.jpg',
       unlitTex: 'assets/img/onyx-bookmatch-unlit-tex.jpg'
     },
@@ -926,6 +1210,7 @@ window.PRICING_CASES = [
     model3dCaption: 'Анимация складывания камина из плоской развёртки одного слэба: вращайте мышкой или двигайте ползунок',
     interactive3d: {
       type: 'slabfold3d',
+      interior: 'slabfold',
       slabTex: 'assets/img/slab-fold-tex.jpg'
     },
     cadSvg: `
