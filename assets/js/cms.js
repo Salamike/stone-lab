@@ -121,7 +121,7 @@ window.CMS_CONFIG = {
             cw: Number(c.cw),
             ch: Number(c.ch)
           };
-          if (c.orientation === 'portrait' || c.orientation === 'landscape') {
+          if (c.orientation === 'portrait' || c.orientation === 'landscape' || c.orientation === 'square') {
             entry.orientation = c.orientation;
           }
           base.crops[cid] = entry;
@@ -217,7 +217,7 @@ window.CMS_CONFIG = {
 
   function resolveBoxOrient(box, crop) {
     if (!box.hasAttribute('data-crop-orientations')) return null;
-    if (crop && (crop.orientation === 'portrait' || crop.orientation === 'landscape')) {
+    if (crop && (crop.orientation === 'portrait' || crop.orientation === 'landscape' || crop.orientation === 'square')) {
       return crop.orientation;
     }
     return box.getAttribute('data-crop-default-orient') || 'landscape';
@@ -226,14 +226,18 @@ window.CMS_CONFIG = {
   function applyOrientClass(box, orient) {
     if (!orient) return;
     box.classList.toggle('is-orient-portrait', orient === 'portrait');
+    box.classList.toggle('is-orient-square', orient === 'square');
     box.classList.toggle('is-orient-landscape', orient === 'landscape');
     const ratioAttr = orient === 'portrait'
       ? box.getAttribute('data-crop-ratio-portrait')
-      : box.getAttribute('data-crop-ratio-landscape');
+      : (orient === 'square'
+        ? (box.getAttribute('data-crop-ratio-square') || '1')
+        : box.getAttribute('data-crop-ratio-landscape'));
     if (ratioAttr) box.setAttribute('data-crop-ratio', ratioAttr);
     const workItem = box.closest('.work-item');
     if (workItem) {
       workItem.classList.toggle('work-item--portrait', orient === 'portrait');
+      workItem.classList.toggle('work-item--square', orient === 'square');
       workItem.classList.toggle('work-item--landscape', orient === 'landscape');
     }
   }
@@ -354,6 +358,7 @@ window.CMS_CONFIG = {
       }
     }
     if (orient === 'portrait') return `${lbl} (книжная)`;
+    if (orient === 'square') return `${lbl} (квадратная)`;
     if (orient === 'landscape') return `${lbl} (альбомная)`;
     return lbl;
   }
@@ -411,6 +416,7 @@ window.CMS_CONFIG = {
         <div class="cms-crop-controls">
           <div class="cms-crop-orient" data-crop-orient role="group" aria-label="Ориентация рамки">
             <button type="button" data-orient-val="landscape" aria-pressed="true">Альбомная</button>
+            <button type="button" data-orient-val="square" aria-pressed="false">Квадратная</button>
             <button type="button" data-orient-val="portrait" aria-pressed="false">Книжная</button>
           </div>
           <label class="cms-crop-zoom">
@@ -477,7 +483,9 @@ window.CMS_CONFIG = {
         if (!cropSession || !cropSession.canSwitchOrient) return;
         const nextOrient = btn.getAttribute('data-orient-val');
         if (nextOrient === cropSession.orientation) return;
-        const nextRatio = nextOrient === 'portrait' ? cropSession.ratioPortrait : cropSession.ratioLandscape;
+        const nextRatio = nextOrient === 'portrait'
+          ? cropSession.ratioPortrait
+          : (nextOrient === 'square' ? cropSession.ratioSquare : cropSession.ratioLandscape);
         const midX = cropSession.cx + cropSession.cw / 2;
         const midY = cropSession.cy + cropSession.ch / 2;
         const natR = cropSession.natR;
@@ -599,14 +607,15 @@ window.CMS_CONFIG = {
     const cropId = box.getAttribute('data-crop-id');
     const canSwitchOrient = box.hasAttribute('data-crop-orientations') && box.getAttribute('data-crop-lock-orientation') !== 'true';
     const ratioLandscape = parseFloat(box.getAttribute('data-crop-ratio-landscape')) || parseFloat(box.getAttribute('data-crop-ratio')) || 1.3333;
+    const ratioSquare = parseFloat(box.getAttribute('data-crop-ratio-square')) || 1;
     const ratioPortrait = parseFloat(box.getAttribute('data-crop-ratio-portrait')) || 0.75;
     const defaultOrient = box.getAttribute('data-crop-default-orient') || 'landscape';
     const existing = contentState.crops && contentState.crops[cropId];
     const startOrient = canSwitchOrient
-      ? ((existing && (existing.orientation === 'portrait' || existing.orientation === 'landscape')) ? existing.orientation : defaultOrient)
+      ? ((existing && (existing.orientation === 'portrait' || existing.orientation === 'landscape' || existing.orientation === 'square')) ? existing.orientation : defaultOrient)
       : 'landscape';
     const ratio = canSwitchOrient
-      ? (startOrient === 'portrait' ? ratioPortrait : ratioLandscape)
+      ? (startOrient === 'portrait' ? ratioPortrait : (startOrient === 'square' ? ratioSquare : ratioLandscape))
       : (parseFloat(box.getAttribute('data-crop-ratio')) || 1.3333);
 
     const litOnyx = box.querySelector('.onyx-img-lit.is-visible');
@@ -647,6 +656,7 @@ window.CMS_CONFIG = {
         canSwitchOrient,
         orientation: startOrient,
         ratioLandscape,
+        ratioSquare,
         ratioPortrait,
         maxCw,
         maxCh,

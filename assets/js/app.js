@@ -236,9 +236,10 @@
       const savedCrop = typeof window.CMS_GET_CROP === 'function'
         ? window.CMS_GET_CROP('work:' + item.id)
         : null;
-      if (savedCrop && (savedCrop.orientation === 'portrait' || savedCrop.orientation === 'landscape')) {
+      if (savedCrop && (savedCrop.orientation === 'portrait' || savedCrop.orientation === 'landscape' || savedCrop.orientation === 'square')) {
         return savedCrop.orientation;
       }
+      if (item.aspect === 'square') return 'square';
       return item.aspect === 'portrait' ? 'portrait' : 'landscape';
     }
 
@@ -255,18 +256,18 @@
       const heights = new Array(colCount).fill(0);
 
       filtered.forEach((item, index) => {
-        const defaultOrient = item.aspect === 'portrait' ? 'portrait' : 'landscape';
+        const defaultOrient = item.aspect === 'square' ? 'square' : (item.aspect === 'portrait' ? 'portrait' : 'landscape');
         const orient = getEffectiveOrient(item);
-        const weight = orient === 'portrait' ? 1.68 : 1.08;
+        const weight = orient === 'portrait' ? 1.68 : (orient === 'square' ? 1.35 : 1.08);
         let minIdx = 0;
         for (let c = 1; c < colCount; c++) {
           if (heights[c] < heights[minIdx]) minIdx = c;
         }
-        const ratio = orient === 'portrait' ? '0.75' : '1.3333';
+        const ratio = orient === 'portrait' ? '0.75' : (orient === 'square' ? '1' : '1.3333');
         cols[minIdx].push(`
           <figure class="work-item work-item--${orient}" data-index="${index}">
             <button type="button" class="work-trigger" data-open-lightbox="${index}" aria-label="Открыть фото: ${escapeHtml(item.title)}">
-              <div class="work-media is-orient-${orient}" data-crop-id="work:${escapeHtml(item.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.3333" data-crop-ratio-portrait="0.75">
+              <div class="work-media is-orient-${orient}" data-crop-id="work:${escapeHtml(item.id)}" data-crop-orientations="landscape,square,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.3333" data-crop-ratio-square="1" data-crop-ratio-portrait="0.75">
                 <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">
               </div>
               <figcaption class="work-caption">
@@ -1383,12 +1384,12 @@
       let stageMarkup = '';
       if (activeStage === 'finished') {
         const defaultOrient = data.finishedOrient || 'landscape';
-        const ratio = defaultOrient === 'portrait' ? '0.75' : '1.5';
+        const ratio = defaultOrient === 'portrait' ? '0.75' : (defaultOrient === 'square' ? '1' : '1.5');
         if (data.onyxToggle && data.unlitImg && data.litImg) {
           stageMarkup = `
             <figure class="stage-figure">
               <div class="stage-onyx-wrap" data-case-onyx-toggle>
-                <div class="stage-media onyx-stage is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75" role="button" tabindex="0" aria-label="Открыть фото: ${escapeHtml(data.title)}">
+                <div class="stage-media onyx-stage is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,square,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-square="1" data-crop-ratio-portrait="0.75" role="button" tabindex="0" aria-label="Открыть фото: ${escapeHtml(data.title)}">
                   <img class="onyx-img-unlit" src="${escapeHtml(data.unlitImg)}" alt="${escapeHtml(data.title)} без подсветки">
                   <img class="onyx-img-lit is-visible" src="${escapeHtml(data.litImg)}" alt="${escapeHtml(data.title)} с включенной подсветкой">
                 </div>
@@ -1406,7 +1407,7 @@
           stageMarkup = `
             <figure class="stage-figure">
               <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.title)}">
-                <div class="stage-media is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
+                <div class="stage-media is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,square,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-square="1" data-crop-ratio-portrait="0.75"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
               </button>
               <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="finishedCaption">${escapeHtml(data.finishedCaption)}</figcaption>
             </figure>`;

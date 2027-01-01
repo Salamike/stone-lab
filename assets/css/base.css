@@ -568,6 +568,10 @@ li {
   aspect-ratio: 4 / 3;
 }
 
+.photo-frame.is-orient-square {
+  aspect-ratio: 1 / 1;
+}
+
 .photo-frame.is-orient-portrait {
   aspect-ratio: 3 / 4;
 }
@@ -669,6 +673,10 @@ li {
   aspect-ratio: 4 / 3;
 }
 
+.work-media.is-orient-square {
+  aspect-ratio: 1 / 1;
+}
+
 .work-media.is-orient-portrait {
   aspect-ratio: 3 / 4;
 }
@@ -765,6 +773,14 @@ li {
 .stage-onyx-bar .onyx-state-text {
   margin: 0;
   flex: 1 1 200px;
+}
+
+.onyx-stage.is-orient-square,
+.stage-media.onyx-stage.is-orient-square {
+  aspect-ratio: 1 / 1;
+  max-width: 520px;
+  width: 100%;
+  margin-inline: auto;
 }
 
 .onyx-stage.is-orient-portrait {
@@ -995,6 +1011,13 @@ li {
 
 .stage-media.is-orient-landscape {
   aspect-ratio: 3 / 2;
+}
+
+.stage-media.is-orient-square {
+  aspect-ratio: 1 / 1;
+  max-width: 520px;
+  width: 100%;
+  margin-inline: auto;
 }
 
 .stage-media.is-orient-portrait {
@@ -2049,6 +2072,12 @@ body.cms-editing .cms-crop-trigger {
 .cms-crop-orient button.is-active {
   background: var(--ink);
   color: var(--bg);
+}
+
+@media (max-width: 640px) {
+  .cms-crop-orient button {
+    padding: 7px 10px;
+  }
 }
 
 .cms-crop-zoom {
