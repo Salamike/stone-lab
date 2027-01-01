@@ -155,6 +155,26 @@ window.PORTFOLIO_ITEMS = [
     featured: true
   },
   {
+    id: 'kitchen-dark-peninsula',
+    title: 'Кухонная столешница с барным перегибом и фартуком',
+    category: 'interior',
+    material: 'Тёмный мрамор с золотистыми прожилками',
+    details: 'Угловая столешница, фартук и боковой перегиб барной стойки из одного камня',
+    img: 'assets/img/kitchen-dark-peninsula.jpg',
+    aspect: 'portrait',
+    featured: false
+  },
+  {
+    id: 'classic-two-tone-electro',
+    title: 'Двухцветный классический портал',
+    category: 'classic',
+    material: 'Комбинация коричневого и белого мрамора',
+    details: 'Консольные пилястры, светлый фриз и встраиваемый электроочаг',
+    img: 'assets/img/classic-two-tone-electro.jpg',
+    aspect: 'landscape',
+    featured: false
+  },
+  {
     id: 'classic-griffins',
     title: 'Двухъярусный камин с колоннами',
     category: 'classic',
@@ -197,7 +217,7 @@ window.PORTFOLIO_ITEMS = [
   {
     id: 'classic-green-inlay',
     title: 'Ступенчатый портал с мозаикой',
-    category: 'classic',
+    category: 'modern',
     material: 'Серый мрамор и зеленая каменная мозаика',
     details: 'Обрамление дровяной топки в спальне или гостиной',
     img: 'assets/img/classic-green-inlay.jpg',
