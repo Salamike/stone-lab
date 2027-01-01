@@ -34,46 +34,36 @@
         <p class="hero-lead" data-cms="hero_lead" data-cms-label="Подзаголовок первого экрана">Проектируем и изготавливаем индивидуальные камины, столешницы, подоконники, лестницы, световые панно из оникса и уличные элементы с полным монтажом.</p>
         <a href="#pricing" class="btn-primary" data-cms="hero_cta" data-cms-label="Кнопка на первом экране">Разобраться в цене</a>
       </div>
-      <div class="hero-stage" data-crop-id="hero-main" data-crop-ratio="2.3333">
-        <img src="assets/img/classic-corner-beige.jpg" alt="Угловой мраморный камин, точно вписанный в эркерную стену гостиной">
-      </div>
+      <div class="hero-stage hero-carousel" data-hero-carousel aria-roledescription="carousel" aria-label="Примеры работ мастерской"></div>
     </section>
 
     <section id="about" class="section section--alt">
       <div class="container">
         <div class="about-grid">
           <div class="about-copy">
-            <h2 data-cms="about_title" data-cms-label="О мастере: заголовок">Индивидуальный расчет вместо типового каталога</h2>
-            <p data-cms="about_p1" data-cms-label="О мастере: абзац 1">В частном интерьере редко подходят стандартные размеры: где-то мешает лестница, где-то нужно вписать топку под телевизор или вывести короб до самого потолка. Поэтому каждое изделие проектируется с нуля.</p>
-            <p data-cms="about_p2" data-cms-label="О мастере: абзац 2">Работаем напрямую без менеджеров: заказчик общается с мастером, который лично отвечает за замеры, раскрой камня, сборку в цехе и сдачу готового объекта.</p>
-            <div class="about-principles">
-              <div class="principle-row">
-                <div class="principle-label" data-cms="principle_1_label" data-cms-label="Преимущество 1: название">Прямой контакт</div>
-                <div class="principle-text" data-cms="principle_1_text" data-cms-label="Преимущество 1: описание">Обсуждаете чертеж, рисунок плит и технические узлы напрямую с исполнителем.</div>
-              </div>
-              <div class="principle-row">
-                <div class="principle-label" data-cms="principle_2_label" data-cms-label="Преимущество 2: название">Проверенные узлы</div>
-                <div class="principle-text" data-cms="principle_2_text" data-cms-label="Преимущество 2: описание">Конвекционные зазоры, запилы под 45°, скрытое крепление панно и тест подсветки до выезда.</div>
-              </div>
-              <div class="principle-row">
-                <div class="principle-label" data-cms="principle_3_label" data-cms-label="Преимущество 3: название">Широкий профиль</div>
-                <div class="principle-text" data-cms="principle_3_text" data-cms-label="Преимущество 3: описание">Каминные порталы всех стилей, оникс со светом, кухни, ванные комнаты, крыльца и фонтаны.</div>
-              </div>
-            </div>
+            <h2 data-cms="about_title" data-cms-label="О мастере: заголовок">О нашем производстве</h2>
+            <p data-cms="about_p1" data-cms-label="О мастере: абзац 1">Наша мастерская работает с 1995 года. В частном интерьере редко подходят стандартные размеры: где-то мешает лестница, где-то нужно вписать топку под телевизор или вывести короб до самого потолка и т.п. Поэтому каждое изделие проектируется с нуля.</p>
+            <p data-cms="about_p2" data-cms-label="О мастере: абзац 2">Работаем напрямую без менеджеров: заказчик общается с мастером, который лично отвечает за:</p>
+            <ol class="about-stages">
+              <li class="about-stage-item"><span class="about-stage-num">1)</span><span data-cms="about_stage_1" data-cms-label="Этап работы 1">замеры</span></li>
+              <li class="about-stage-item"><span class="about-stage-num">2)</span><span data-cms="about_stage_2" data-cms-label="Этап работы 2">раскрой камня</span></li>
+              <li class="about-stage-item"><span class="about-stage-num">3)</span><span data-cms="about_stage_3" data-cms-label="Этап работы 3">изготовление</span></li>
+              <li class="about-stage-item"><span class="about-stage-num">4)</span><span data-cms="about_stage_4" data-cms-label="Этап работы 4">сдачу готового объекта</span></li>
+            </ol>
           </div>
 
           <div class="about-media">
             <button type="button" class="photo-btn" data-zoom-img="assets/img/master-showroom.jpg" data-zoom-title="Выставочные порталы" data-zoom-meta="Сравнение разных пород мрамора и типов топок">
-              <div class="photo-frame photo-frame--landscape" data-crop-id="about-master" data-crop-ratio="1.5">
+              <div class="photo-frame is-orient-landscape" data-crop-id="about-master" data-crop-orientations="landscape,portrait" data-crop-default-orient="landscape" data-crop-ratio="1.5" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75">
                 <img src="assets/img/master-showroom.jpg" alt="Мастер возле трех готовых мраморных порталов в шоуруме">
               </div>
-              <div class="photo-caption" data-cms="about_caption_1" data-cms-label="Подпись к фото мастера">Мастер рядом с тремя реализованными порталами из разных пород мрамора.</div>
+              <div class="photo-caption" data-cms="about_caption_1" data-cms-label="Подпись к фото мастера">Представленные мной порталы для био- и электротопок из разных сортов мрамора</div>
             </button>
             <button type="button" class="photo-btn" data-zoom-img="assets/img/workshop-beige-carved.jpg" data-zoom-title="Детали в мастерской" data-zoom-meta="Ручная сборка светлого портала с резьбой">
-              <div class="photo-frame photo-frame--portrait" data-crop-id="about-workshop" data-crop-ratio="0.75">
+              <div class="photo-frame is-orient-landscape" data-crop-id="about-workshop" data-crop-orientations="landscape,portrait" data-crop-default-orient="landscape" data-crop-ratio="1.3333" data-crop-ratio-landscape="1.3333" data-crop-ratio-portrait="0.75">
                 <img src="assets/img/workshop-beige-carved.jpg" alt="Бежевый резной мраморный портал на струбцинах в цехе">
               </div>
-              <div class="photo-caption" data-cms="about_caption_2" data-cms-label="Подпись к фото из цеха">Сборка портала на струбцинах перед чистовой полировкой.</div>
+              <div class="photo-caption" data-cms="about_caption_2" data-cms-label="Подпись к фото из цеха">Пример готового изделия в мастерской перед выездом на монтаж</div>
             </button>
           </div>
         </div>
@@ -83,7 +73,7 @@
     <section id="works" class="section">
       <div class="container">
         <div class="section-header">
-          <h2 data-cms="works_title" data-cms-label="Портфолио: заголовок">Портфолио выполненных работ</h2>
+          <h2 data-cms="works_title" data-cms-label="Портфолио: заголовок">Галерея выполненных работ</h2>
           <p class="section-intro" data-cms="works_intro" data-cms-label="Портфолио: описание">Фильтруйте проекты по назначению или просматривайте общий архив. Каждое изображение можно открыть крупно.</p>
         </div>
 
@@ -95,13 +85,13 @@
         </div>
 
         <div class="onyx-feature" data-onyx-toggle>
-          <div class="onyx-stage">
+          <div class="onyx-stage is-orient-landscape" data-crop-id="onyx-compare" data-crop-orientations="landscape,portrait" data-crop-default-orient="landscape" data-crop-ratio="1.7778" data-crop-ratio-landscape="1.7778" data-crop-ratio-portrait="0.75">
             <img src="assets/img/hero-onyx-unlit.jpg" alt="Панно из натурального оникса без подсветки">
             <img class="onyx-img-lit is-visible" data-onyx-lit src="assets/img/hero-onyx-lit.jpg" alt="Панно из натурального оникса с включенной подсветкой">
           </div>
           <div class="onyx-controls">
             <h3 data-cms="onyx_title" data-cms-label="Блок оникса: заголовок">Интерактивный пример подсветки оникса</h3>
-            <p data-cms="onyx_text" data-cms-label="Блок оникса: описание">Сравните реальную стену из четырех сопряженных слэбов в дневном свете и при включенной светодиодной матрице.</p>
+            <p data-cms="onyx_text" data-cms-label="Блок оникса: описание">Сравните реальную стену из двух сопряженных слэбов в дневном свете и при включенной светодиодной матрице</p>
             <div class="segmented" role="group" aria-label="Переключение подсветки оникса">
               <button type="button" data-onyx-mode="off" aria-pressed="false" data-cms="btn_onyx_off" data-cms-label="Кнопка оникса: выкл">Дневной вид</button>
               <button type="button" class="is-active" data-onyx-mode="on" aria-pressed="true" data-cms="btn_onyx_on" data-cms-label="Кнопка оникса: вкл">С подсветкой</button>
@@ -169,19 +159,19 @@
 
         <div class="process-grid">
           <button type="button" class="photo-btn" data-zoom-img="assets/img/workshop-white-carved.jpg" data-zoom-title="Сборка в цехе" data-zoom-meta="Белый мрамор, резной фриз и каннелюры">
-            <div class="photo-frame photo-frame--landscape" data-crop-id="process-1" data-crop-ratio="1.5">
+            <div class="photo-frame is-orient-portrait" data-crop-id="process-1" data-crop-orientations="landscape,portrait" data-crop-default-orient="portrait" data-crop-ratio="0.75" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75">
               <img src="assets/img/workshop-white-carved.jpg" alt="Резной белый портал на контрольной сборке в цехе">
             </div>
             <div class="photo-caption" data-cms="process_caption_1" data-cms-label="Подпись процесса 1">Контрольная сборка деталей на сухую до отправки клиенту.</div>
           </button>
           <button type="button" class="photo-btn" data-zoom-img="assets/img/workshop-brown-carved.jpg" data-zoom-title="Фрезеровка и резьба" data-zoom-meta="Мрамор Emperador, подгонка наличников">
-            <div class="photo-frame photo-frame--landscape" data-crop-id="process-2" data-crop-ratio="1.5">
+            <div class="photo-frame is-orient-portrait" data-crop-id="process-2" data-crop-orientations="landscape,portrait" data-crop-default-orient="portrait" data-crop-ratio="0.75" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75">
               <img src="assets/img/workshop-brown-carved.jpg" alt="Коричневый мраморный портал на сборке">
             </div>
             <div class="photo-caption" data-cms="process_caption_2" data-cms-label="Подпись процесса 2">Проверка точности запилов и симметрии резной вставки.</div>
           </button>
           <button type="button" class="photo-btn" data-zoom-img="assets/img/delivery-slab-trailer.jpg" data-zoom-title="Логистика камня" data-zoom-meta="Специальный прицеп-пирамида для слэбов">
-            <div class="photo-frame photo-frame--landscape" data-crop-id="process-3" data-crop-ratio="1.5">
+            <div class="photo-frame is-orient-landscape" data-crop-id="process-3" data-crop-orientations="landscape,portrait" data-crop-default-orient="landscape" data-crop-ratio="1.5" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75">
               <img src="assets/img/delivery-slab-trailer.jpg" alt="Перевозка слэба оникса на прицепе-пирамиде">
             </div>
             <div class="photo-caption" data-cms="process_caption_3" data-cms-label="Подпись процесса 3">Перевозка крупноформатных слэбов на пирамиде до цеха и объекта.</div>

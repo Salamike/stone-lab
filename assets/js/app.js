@@ -50,10 +50,170 @@
   }
 
   /* ------------------------------------------------------------------------
-   * 2. Portfolio filter tabs & grid rendering
+   * 1b. Hero Carousel (5 random works, 1 from each of first 5 categories)
+   * ---------------------------------------------------------------------- */
+  function initHeroCarousel() {
+    const root = document.querySelector('[data-hero-carousel]');
+    if (!root || !items.length) return;
+
+    const targetCats = ['modern', 'classic', 'wood', 'onyx', 'interior'];
+    const catLabelMap = {};
+    categories.forEach((c) => { catLabelMap[c.id] = c.label; });
+
+    const picked = [];
+    targetCats.forEach((catId) => {
+      const catItems = items.filter((it) => it.category === catId);
+      if (!catItems.length) return;
+      const landPool = catItems.filter((it) => it.aspect !== 'portrait');
+      const pool = landPool.length ? landPool : catItems;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      if (chosen) picked.push(chosen);
+    });
+
+    // Fisher-Yates shuffle
+    for (let i = picked.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = picked[i];
+      picked[i] = picked[j];
+      picked[j] = tmp;
+    }
+
+    if (!picked.length) return;
+
+    const slidesHtml = picked
+      .map(
+        (it, idx) => `
+        <div class="hero-slide${idx === 0 ? ' is-active' : ''}" data-slide-idx="${idx}" data-crop-id="hero:${escapeHtml(it.id)}" data-crop-ratio="2.3333" data-crop-lock-orientation="true">
+          <img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.title)}, ${escapeHtml(it.material)}" decoding="async">
+        </div>`
+      )
+      .join('');
+
+    const dotsHtml = picked
+      .map(
+        (it, idx) =>
+          `<button type="button" class="hero-dot${idx === 0 ? ' is-active' : ''}" data-hero-dot="${idx}" aria-label="Показать слайд ${idx + 1}: ${escapeHtml(it.title)}" aria-pressed="${idx === 0}"></button>`
+      )
+      .join('');
+
+    root.innerHTML = `
+      ${slidesHtml}
+      <div class="hero-carousel-bar">
+        <div class="hero-carousel-caption">
+          <div class="hero-carousel-title" data-hero-title>${escapeHtml(picked[0].title)}</div>
+          <div class="hero-carousel-cat" data-hero-cat>${escapeHtml(catLabelMap[picked[0].category] || '')}</div>
+        </div>
+        <div class="hero-carousel-controls" role="group" aria-label="Управление каруселью">
+          <button type="button" class="hero-arrow" data-hero-prev aria-label="Предыдущее фото">&#8249;</button>
+          <div class="hero-dots">${dotsHtml}</div>
+          <button type="button" class="hero-arrow" data-hero-next aria-label="Следующее фото">&#8250;</button>
+        </div>
+      </div>
+    `;
+
+    const slideEls = Array.from(root.querySelectorAll('.hero-slide'));
+    const dotEls = Array.from(root.querySelectorAll('[data-hero-dot]'));
+    const titleEl = root.querySelector('[data-hero-title]');
+    const catEl = root.querySelector('[data-hero-cat]');
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let activeIdx = 0;
+    let isPaused = false;
+    let timerId = null;
+
+    function goTo(nextIdx) {
+      activeIdx = (nextIdx + picked.length) % picked.length;
+      slideEls.forEach((el, i) => el.classList.toggle('is-active', i === activeIdx));
+      dotEls.forEach((el, i) => {
+        const act = i === activeIdx;
+        el.classList.toggle('is-active', act);
+        el.setAttribute('aria-pressed', String(act));
+      });
+      const current = picked[activeIdx];
+      if (titleEl) titleEl.textContent = current.title;
+      if (catEl) catEl.textContent = catLabelMap[current.category] || '';
+      if (typeof window.CMS_SYNC_HERO_CROP === 'function') window.CMS_SYNC_HERO_CROP();
+    }
+
+    function stopAuto() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (reducedMotion || picked.length <= 1) return;
+      timerId = setInterval(() => {
+        if (isPaused || document.hidden || document.body.classList.contains('cms-editing')) return;
+        goTo(activeIdx + 1);
+      }, 5200);
+    }
+
+    root.querySelector('[data-hero-prev]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goTo(activeIdx - 1);
+      startAuto();
+    });
+
+    root.querySelector('[data-hero-next]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goTo(activeIdx + 1);
+      startAuto();
+    });
+
+    dotEls.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(Number(dot.getAttribute('data-hero-dot')));
+        startAuto();
+      });
+    });
+
+    slideEls.forEach((sl, idx) => {
+      sl.addEventListener('click', (e) => {
+        if (e.target.closest('.cms-crop-trigger') || e.target.closest('.hero-carousel-controls')) return;
+        if (document.body.classList.contains('cms-editing')) return;
+        openLightbox(picked, idx);
+      });
+    });
+
+    root.addEventListener('mouseenter', () => { isPaused = true; });
+    root.addEventListener('mouseleave', () => { isPaused = false; });
+    root.addEventListener('focusin', () => { isPaused = true; });
+    root.addEventListener('focusout', () => { isPaused = false; });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    window.syncHeroCarouselText = () => {
+      const current = picked[activeIdx];
+      if (!current) return;
+      if (titleEl) titleEl.textContent = current.title;
+      const cat = categories.find((c) => c.id === current.category);
+      if (catEl && cat) catEl.textContent = cat.label;
+    };
+
+    window.__HERO_SLIDES = picked.map((it) => ({ id: it.id, category: it.category, title: it.title }));
+
+    startAuto();
+    document.dispatchEvent(new CustomEvent('cms:dom-updated'));
+  }
+
+  /* ------------------------------------------------------------------------
+   * 2. Portfolio filter tabs & balanced multi-orientation masonry grid
    * ---------------------------------------------------------------------- */
   let currentLightboxList = [];
   let currentLightboxIndex = 0;
+
+  function getPortfolioColCount() {
+    if (window.innerWidth <= 760) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
 
   function initPortfolio() {
     const tabsContainer = document.querySelector('[data-portfolio-tabs]');
@@ -63,6 +223,7 @@
 
     let activeCat = 'all';
     let showAllInDefault = false;
+    let lastColCount = getPortfolioColCount();
 
     tabsContainer.innerHTML = categories
       .map(
@@ -71,6 +232,16 @@
       )
       .join('');
 
+    function getEffectiveOrient(item) {
+      const savedCrop = typeof window.CMS_GET_CROP === 'function'
+        ? window.CMS_GET_CROP('work:' + item.id)
+        : null;
+      if (savedCrop && (savedCrop.orientation === 'portrait' || savedCrop.orientation === 'landscape')) {
+        return savedCrop.orientation;
+      }
+      return item.aspect === 'portrait' ? 'portrait' : 'landscape';
+    }
+
     function renderGrid() {
       const filtered = activeCat === 'all'
         ? (showAllInDefault ? items : items.filter((item) => item.featured))
@@ -78,12 +249,24 @@
 
       currentLightboxList = filtered;
 
-      grid.innerHTML = filtered
-        .map(
-          (item, index) => `
-          <figure class="work-item work-item--${escapeHtml(item.aspect)}" data-index="${index}">
+      const colCount = getPortfolioColCount();
+      lastColCount = colCount;
+      const cols = Array.from({ length: colCount }, () => []);
+      const heights = new Array(colCount).fill(0);
+
+      filtered.forEach((item, index) => {
+        const defaultOrient = item.aspect === 'portrait' ? 'portrait' : 'landscape';
+        const orient = getEffectiveOrient(item);
+        const weight = orient === 'portrait' ? 1.68 : 1.08;
+        let minIdx = 0;
+        for (let c = 1; c < colCount; c++) {
+          if (heights[c] < heights[minIdx]) minIdx = c;
+        }
+        const ratio = orient === 'portrait' ? '0.75' : '1.3333';
+        cols[minIdx].push(`
+          <figure class="work-item work-item--${orient}" data-index="${index}">
             <button type="button" class="work-trigger" data-open-lightbox="${index}" aria-label="Открыть фото: ${escapeHtml(item.title)}">
-              <div class="work-media" data-crop-id="work:${escapeHtml(item.id)}" data-crop-ratio="1.3333">
+              <div class="work-media is-orient-${orient}" data-crop-id="work:${escapeHtml(item.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.3333" data-crop-ratio-portrait="0.75">
                 <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.title)}, ${escapeHtml(item.material)}" decoding="async">
               </div>
               <figcaption class="work-caption">
@@ -91,8 +274,12 @@
                 <span class="work-meta" data-work-id="${escapeHtml(item.id)}" data-work-field="material" data-cms-label="Материал: ${escapeHtml(item.title)}">${escapeHtml(item.material)}</span>
               </figcaption>
             </button>
-          </figure>`
-        )
+          </figure>`);
+        heights[minIdx] += weight;
+      });
+
+      grid.innerHTML = cols
+        .map((cards) => `<div class="portfolio-col">${cards.join('')}</div>`)
         .join('');
 
       if (toggleBtn) {
@@ -125,6 +312,16 @@
     }
 
     window.rerenderPortfolio = renderGrid;
+
+    let colResizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (colResizeTimer) clearTimeout(colResizeTimer);
+      colResizeTimer = setTimeout(() => {
+        if (getPortfolioColCount() !== lastColCount) {
+          renderGrid();
+        }
+      }, 140);
+    }, { passive: true });
 
     tabsContainer.querySelectorAll('[role="tab"]').forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -175,7 +372,11 @@
 
     const stage = widget.querySelector('.onyx-stage');
     if (stage) {
-      stage.addEventListener('click', () => {
+      stage.addEventListener('click', (e) => {
+        if (e.target.closest('.cms-crop-trigger')) {
+          e.preventDefault();
+          return;
+        }
         const isLit = litImg && litImg.classList.contains('is-visible');
         const src = isLit ? 'assets/img/hero-onyx-lit.jpg' : 'assets/img/hero-onyx-unlit.jpg';
         const stateLabel = isLit ? 'Панно из оникса с включенной подсветкой' : 'Панно из оникса без подсветки';
@@ -660,18 +861,22 @@
 
       let stageMarkup = '';
       if (activeStage === 'finished') {
+        const defaultOrient = data.finishedOrient || 'landscape';
+        const ratio = defaultOrient === 'portrait' ? '0.75' : '1.5';
         stageMarkup = `
           <figure class="stage-figure">
             <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.title)}">
-              <div class="stage-media"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
+              <div class="stage-media is-orient-${defaultOrient}" data-crop-id="case-finished:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75"><img src="${escapeHtml(data.finishedImg)}" alt="${escapeHtml(data.title)}"></div>
             </button>
             <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="finishedCaption">${escapeHtml(data.finishedCaption)}</figcaption>
           </figure>`;
       } else if (activeStage === 'workshop') {
+        const defaultOrient = data.workshopOrient || 'landscape';
+        const ratio = defaultOrient === 'portrait' ? '0.75' : '1.5';
         stageMarkup = `
           <figure class="stage-figure">
             <button type="button" class="stage-media-btn" data-stage-zoom aria-label="Открыть фото: ${escapeHtml(data.workshopCaption)}">
-              <div class="stage-media"><img src="${escapeHtml(data.workshopImg)}" alt="${escapeHtml(data.workshopCaption)}"></div>
+              <div class="stage-media is-orient-${defaultOrient}" data-crop-id="case-workshop:${escapeHtml(data.id)}" data-crop-orientations="landscape,portrait" data-crop-default-orient="${defaultOrient}" data-crop-ratio="${ratio}" data-crop-ratio-landscape="1.5" data-crop-ratio-portrait="0.75"><img src="${escapeHtml(data.workshopImg)}" alt="${escapeHtml(data.workshopCaption)}"></div>
             </button>
             <figcaption class="stage-caption" data-case-id="${escapeHtml(data.id)}" data-case-field="workshopCaption">${escapeHtml(data.workshopCaption)}</figcaption>
           </figure>`;
@@ -703,7 +908,11 @@
 
       const zoomBtn = stageEl.querySelector('[data-stage-zoom]');
       if (zoomBtn) {
-        zoomBtn.addEventListener('click', () => {
+        zoomBtn.addEventListener('click', (e) => {
+          if (e.target.closest('.cms-crop-trigger')) {
+            e.preventDefault();
+            return;
+          }
           const isFinished = activeStage === 'finished';
           openLightbox([
             {
@@ -1006,6 +1215,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initHeader();
+    initHeroCarousel();
     initPortfolio();
     initOnyxToggle();
     initPricingCases();

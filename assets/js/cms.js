@@ -107,12 +107,16 @@ window.CMS_CONFIG = {
       Object.keys(patch.crops).forEach((cid) => {
         const c = patch.crops[cid];
         if (c && typeof c === 'object' && typeof c.cx === 'number' && typeof c.cy === 'number' && typeof c.cw === 'number' && typeof c.ch === 'number') {
-          base.crops[cid] = {
+          const entry = {
             cx: Number(c.cx),
             cy: Number(c.cy),
             cw: Number(c.cw),
             ch: Number(c.ch)
           };
+          if (c.orientation === 'portrait' || c.orientation === 'landscape') {
+            entry.orientation = c.orientation;
+          }
+          base.crops[cid] = entry;
         }
       });
     }
@@ -172,38 +176,90 @@ window.CMS_CONFIG = {
       }
     }
 
+    if (typeof window.syncHeroCarouselText === 'function') {
+      window.syncHeroCarouselText();
+    }
     applyAllCrops();
   }
 
   /* ------------------------------------------------------------------------
    * Preview crop / framing helpers
    * ---------------------------------------------------------------------- */
+  window.CMS_GET_CROP = function (id) {
+    return (contentState && contentState.crops && contentState.crops[id]) || null;
+  };
+
+  window.CMS_SYNC_HERO_CROP = function () {
+    applyAllCrops();
+    syncCropTriggers();
+  };
+
   function clampNum(v, min, max) {
     return Math.max(min, Math.min(max, v));
+  }
+
+  function resolveBoxOrient(box, crop) {
+    if (!box.hasAttribute('data-crop-orientations')) return null;
+    if (crop && (crop.orientation === 'portrait' || crop.orientation === 'landscape')) {
+      return crop.orientation;
+    }
+    return box.getAttribute('data-crop-default-orient') || 'landscape';
+  }
+
+  function applyOrientClass(box, orient) {
+    if (!orient) return;
+    box.classList.toggle('is-orient-portrait', orient === 'portrait');
+    box.classList.toggle('is-orient-landscape', orient === 'landscape');
+    const ratioAttr = orient === 'portrait'
+      ? box.getAttribute('data-crop-ratio-portrait')
+      : box.getAttribute('data-crop-ratio-landscape');
+    if (ratioAttr) box.setAttribute('data-crop-ratio', ratioAttr);
+    const workItem = box.closest('.work-item');
+    if (workItem) {
+      workItem.classList.toggle('work-item--portrait', orient === 'portrait');
+      workItem.classList.toggle('work-item--landscape', orient === 'landscape');
+    }
   }
 
   function clearCropOnBox(box) {
     if (!box) return;
     box.classList.remove('is-cropped');
-    const img = box.querySelector('img');
-    if (!img) return;
-    img.style.width = '';
-    img.style.height = '';
-    img.style.left = '';
-    img.style.top = '';
-    img.style.transformOrigin = '';
+    const orient = resolveBoxOrient(box, null);
+    if (orient) applyOrientClass(box, orient);
+    box.querySelectorAll('img').forEach((img) => {
+      img.style.width = '';
+      img.style.height = '';
+      img.style.left = '';
+      img.style.top = '';
+      img.style.transformOrigin = '';
+      img.style.objectPosition = '';
+    });
   }
 
   function applyCropToBox(box, crop) {
     if (!box) return;
-    const img = box.querySelector('img');
-    if (!img) return;
+    const imgs = Array.from(box.querySelectorAll('img'));
+    if (!imgs.length) return;
+
+    const orient = resolveBoxOrient(box, crop);
+    if (orient) applyOrientClass(box, orient);
+
     if (!crop || !crop.cw || !crop.ch) {
       clearCropOnBox(box);
+      // Hero slides inherit focal point from their corresponding portfolio crop if no hero:* crop exists
+      const cid = box.getAttribute('data-crop-id') || '';
+      if (cid.startsWith('hero:')) {
+        const workCrop = contentState && contentState.crops && contentState.crops['work:' + cid.slice(5)];
+        if (workCrop && workCrop.cw && workCrop.ch) {
+          const fx = clampNum((workCrop.cx + workCrop.cw / 2) * 100, 0, 100).toFixed(1);
+          const fy = clampNum((workCrop.cy + workCrop.ch / 2) * 100, 0, 100).toFixed(1);
+          imgs.forEach((im) => { im.style.objectPosition = `${fx}% ${fy}%`; });
+        }
+      }
       return;
     }
 
-    const doApply = () => {
+    const applySingle = (img) => {
       let cx = clampNum(crop.cx, 0, 1);
       let cy = clampNum(crop.cy, 0, 1);
       let cw = clampNum(crop.cw, 0.05, 1);
@@ -212,23 +268,24 @@ window.CMS_CONFIG = {
       const natW = img.naturalWidth;
       const natH = img.naturalHeight;
       const rect = box.getBoundingClientRect();
-      if (natW > 0 && natH > 0 && rect.width > 0 && rect.height > 0) {
+      const attrRatio = parseFloat(box.getAttribute('data-crop-ratio')) || 1.3333;
+      const actualBoxR = (rect.width > 0 && rect.height > 0) ? (rect.width / rect.height) : attrRatio;
+
+      if (natW > 0 && natH > 0) {
         const natR = natW / natH;
-        const actualBoxR = rect.width / rect.height;
         const cropVisualR = (cw * natR) / ch;
-        // Re-project around the saved focal center if responsive CSS changed the container aspect ratio (e.g. hero-stage on mobile)
+        // Re-project around focal center if responsive CSS or orientation changed container ratio
         if (Math.abs(cropVisualR - actualBoxR) / actualBoxR > 0.03) {
           const midX = cx + cw / 2;
           const midY = cy + ch / 2;
           const savedBaseCw = natR >= actualBoxR ? actualBoxR / natR : 1;
           const savedBaseCh = natR >= actualBoxR ? 1 : natR / actualBoxR;
-          const attrRatio = parseFloat(box.getAttribute('data-crop-ratio')) || actualBoxR;
           const origMaxCw = natR >= attrRatio ? attrRatio / natR : 1;
           const zoom = clampNum(origMaxCw / cw, 1, 3);
           cw = savedBaseCw / zoom;
           ch = savedBaseCh / zoom;
-          cx = clampNum(midX - cw / 2, 0, 1 - cw);
-          cy = clampNum(midY - ch / 2, 0, 1 - ch);
+          cx = clampNum(midX - cw / 2, 0, Math.max(0, 1 - cw));
+          cy = clampNum(midY - ch / 2, 0, Math.max(0, 1 - ch));
         }
       }
 
@@ -236,6 +293,7 @@ window.CMS_CONFIG = {
       cy = clampNum(cy, 0, Math.max(0, 1 - ch));
 
       box.classList.add('is-cropped');
+      img.style.objectPosition = '';
       img.style.width = `${(100 / cw).toFixed(4)}%`;
       img.style.height = `${(100 / ch).toFixed(4)}%`;
       img.style.left = `${((-cx / cw) * 100).toFixed(4)}%`;
@@ -243,11 +301,13 @@ window.CMS_CONFIG = {
       img.style.transformOrigin = `${((cx + cw / 2) * 100).toFixed(2)}% ${((cy + ch / 2) * 100).toFixed(2)}%`;
     };
 
-    if (img.complete && img.naturalWidth > 0) {
-      doApply();
-    } else {
-      img.addEventListener('load', doApply, { once: true });
-    }
+    imgs.forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        applySingle(img);
+      } else {
+        img.addEventListener('load', () => applySingle(img), { once: true });
+      }
+    });
   }
 
   function applyAllCrops() {
@@ -258,7 +318,7 @@ window.CMS_CONFIG = {
     });
   }
 
-  function ratioLabel(ratio) {
+  function ratioLabel(ratio, orient) {
     const known = [
       [2.3333, '21:9'],
       [1.7778, '16:9'],
@@ -268,10 +328,16 @@ window.CMS_CONFIG = {
       [0.75, '3:4'],
       [0.8, '4:5']
     ];
-    for (const [val, lbl] of known) {
-      if (Math.abs(ratio - val) < 0.03) return lbl;
+    let lbl = ratio.toFixed(2);
+    for (const [val, name] of known) {
+      if (Math.abs(ratio - val) < 0.03) {
+        lbl = name;
+        break;
+      }
     }
-    return ratio.toFixed(2);
+    if (orient === 'portrait') return `${lbl} (книжная)`;
+    if (orient === 'landscape') return `${lbl} (альбомная)`;
+    return lbl;
   }
 
   function syncCropTriggers() {
@@ -293,11 +359,7 @@ window.CMS_CONFIG = {
       const activate = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        const img = box.querySelector('img');
-        if (!img) return;
-        const id = box.getAttribute('data-crop-id');
-        const ratio = parseFloat(box.getAttribute('data-crop-ratio')) || 1.3333;
-        openCropModal(id, img.currentSrc || img.getAttribute('src'), ratio);
+        openCropModal(box);
       };
 
       trig.addEventListener('click', activate);
@@ -329,6 +391,10 @@ window.CMS_CONFIG = {
           </div>
         </div>
         <div class="cms-crop-controls">
+          <div class="cms-crop-orient" data-crop-orient role="group" aria-label="Ориентация рамки">
+            <button type="button" data-orient-val="landscape" aria-pressed="true">Альбомная</button>
+            <button type="button" data-orient-val="portrait" aria-pressed="false">Книжная</button>
+          </div>
           <label class="cms-crop-zoom">
             <span>Масштаб</span>
             <input type="range" min="1" max="3" step="0.02" value="1" data-crop-zoom>
@@ -349,6 +415,20 @@ window.CMS_CONFIG = {
     const boxEl = div.querySelector('[data-crop-box]');
     const zoomEl = div.querySelector('[data-crop-zoom]');
     const zoomValEl = div.querySelector('[data-crop-zoom-val]');
+    const descEl = div.querySelector('[data-crop-desc]');
+    const orientWrap = div.querySelector('[data-crop-orient]');
+    const orientBtns = Array.from(orientWrap.querySelectorAll('[data-orient-val]'));
+
+    function updateDescAndOrientBtns() {
+      if (!cropSession) return;
+      descEl.textContent = `Формат превью ${ratioLabel(cropSession.ratio, cropSession.canSwitchOrient ? cropSession.orientation : null)}. Перетащите рамку и настройте масштаб. При открытии фото показывается целиком.`;
+      orientWrap.hidden = !cropSession.canSwitchOrient;
+      orientBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-orient-val') === cropSession.orientation;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
 
     function renderBox() {
       if (!cropSession) return;
@@ -359,6 +439,7 @@ window.CMS_CONFIG = {
       boxEl.style.height = `${(ch * 100).toFixed(3)}%`;
       zoomValEl.textContent = `${zoom.toFixed(1)}×`;
       zoomEl.value = String(zoom);
+      updateDescAndOrientBtns();
     }
 
     function close() {
@@ -371,6 +452,31 @@ window.CMS_CONFIG = {
 
     document.addEventListener('keydown', (e) => {
       if (!div.hidden && e.key === 'Escape') close();
+    });
+
+    orientBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!cropSession || !cropSession.canSwitchOrient) return;
+        const nextOrient = btn.getAttribute('data-orient-val');
+        if (nextOrient === cropSession.orientation) return;
+        const nextRatio = nextOrient === 'portrait' ? cropSession.ratioPortrait : cropSession.ratioLandscape;
+        const midX = cropSession.cx + cropSession.cw / 2;
+        const midY = cropSession.cy + cropSession.ch / 2;
+        const natR = cropSession.natR;
+        const nextMaxCw = natR >= nextRatio ? nextRatio / natR : 1;
+        const nextMaxCh = natR >= nextRatio ? 1 : natR / nextRatio;
+        const nextCw = nextMaxCw / cropSession.zoom;
+        const nextCh = nextMaxCh / cropSession.zoom;
+        cropSession.orientation = nextOrient;
+        cropSession.ratio = nextRatio;
+        cropSession.maxCw = nextMaxCw;
+        cropSession.maxCh = nextMaxCh;
+        cropSession.cw = nextCw;
+        cropSession.ch = nextCh;
+        cropSession.cx = clampNum(midX - nextCw / 2, 0, Math.max(0, 1 - nextCw));
+        cropSession.cy = clampNum(midY - nextCh / 2, 0, Math.max(0, 1 - nextCh));
+        renderBox();
+      });
     });
 
     zoomEl.addEventListener('input', () => {
@@ -428,24 +534,38 @@ window.CMS_CONFIG = {
 
     div.querySelector('[data-crop-apply]').addEventListener('click', () => {
       if (!cropSession) return;
+      const wasInPortfolio = Boolean(cropSession.box && cropSession.box.closest('[data-portfolio-grid]'));
       contentState.crops = contentState.crops || {};
-      contentState.crops[cropSession.id] = {
+      const entry = {
         cx: Number(cropSession.cx.toFixed(4)),
         cy: Number(cropSession.cy.toFixed(4)),
         cw: Number(cropSession.cw.toFixed(4)),
         ch: Number(cropSession.ch.toFixed(4))
       };
-      applyAllCrops();
+      if (cropSession.canSwitchOrient) {
+        entry.orientation = cropSession.orientation;
+      }
+      contentState.crops[cropSession.id] = entry;
+      if (wasInPortfolio && typeof window.rerenderPortfolio === 'function') {
+        window.rerenderPortfolio();
+      } else {
+        applyAllCrops();
+      }
       saveDraft();
       close();
     });
 
     div.querySelector('[data-crop-reset]').addEventListener('click', () => {
       if (!cropSession) return;
+      const wasInPortfolio = Boolean(cropSession.box && cropSession.box.closest('[data-portfolio-grid]'));
       if (contentState.crops && cropSession.id in contentState.crops) {
         delete contentState.crops[cropSession.id];
       }
-      applyAllCrops();
+      if (wasInPortfolio && typeof window.rerenderPortfolio === 'function') {
+        window.rerenderPortfolio();
+      } else {
+        applyAllCrops();
+      }
       saveDraft();
       close();
     });
@@ -456,12 +576,28 @@ window.CMS_CONFIG = {
     return div;
   }
 
-  function openCropModal(cropId, imgSrc, aspectRatio) {
+  function openCropModal(box) {
+    if (!box) return;
+    const cropId = box.getAttribute('data-crop-id');
+    const canSwitchOrient = box.hasAttribute('data-crop-orientations') && box.getAttribute('data-crop-lock-orientation') !== 'true';
+    const ratioLandscape = parseFloat(box.getAttribute('data-crop-ratio-landscape')) || parseFloat(box.getAttribute('data-crop-ratio')) || 1.3333;
+    const ratioPortrait = parseFloat(box.getAttribute('data-crop-ratio-portrait')) || 0.75;
+    const defaultOrient = box.getAttribute('data-crop-default-orient') || 'landscape';
+    const existing = contentState.crops && contentState.crops[cropId];
+    const startOrient = canSwitchOrient
+      ? ((existing && (existing.orientation === 'portrait' || existing.orientation === 'landscape')) ? existing.orientation : defaultOrient)
+      : 'landscape';
+    const ratio = canSwitchOrient
+      ? (startOrient === 'portrait' ? ratioPortrait : ratioLandscape)
+      : (parseFloat(box.getAttribute('data-crop-ratio')) || 1.3333);
+
+    const litOnyx = box.querySelector('.onyx-img-lit.is-visible');
+    const targetImg = litOnyx || box.querySelector('img');
+    if (!targetImg) return;
+    const imgSrc = targetImg.currentSrc || targetImg.getAttribute('src');
+
     const modal = ensureCropModal();
     const imgEl = modal._imgEl;
-    const descEl = modal.querySelector('[data-crop-desc]');
-    const ratio = aspectRatio || 1.3333;
-    descEl.textContent = `Формат превью ${ratioLabel(ratio)}. Перетащите рамку и настройте масштаб. При открытии фото показывается целиком.`;
 
     const initSession = () => {
       const natW = imgEl.naturalWidth || 4;
@@ -470,7 +606,6 @@ window.CMS_CONFIG = {
       const maxCw = natR >= ratio ? ratio / natR : 1;
       const maxCh = natR >= ratio ? 1 : natR / ratio;
 
-      const existing = contentState.crops && contentState.crops[cropId];
       let cx, cy, cw, ch, zoom;
       if (existing && existing.cw && existing.ch) {
         zoom = clampNum(maxCw / existing.cw, 1, 3);
@@ -486,7 +621,23 @@ window.CMS_CONFIG = {
         cy = (1 - ch) / 2;
       }
 
-      cropSession = { id: cropId, ratio, maxCw, maxCh, zoom, cx, cy, cw, ch };
+      cropSession = {
+        id: cropId,
+        box,
+        natR,
+        ratio,
+        canSwitchOrient,
+        orientation: startOrient,
+        ratioLandscape,
+        ratioPortrait,
+        maxCw,
+        maxCh,
+        zoom,
+        cx,
+        cy,
+        cw,
+        ch
+      };
       modal._renderBox();
     };
 
