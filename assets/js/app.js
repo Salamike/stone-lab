@@ -243,6 +243,15 @@
       return item.aspect === 'portrait' ? 'portrait' : 'landscape';
     }
 
+    function setActiveTab(catId) {
+      activeCat = catId;
+      tabsContainer.querySelectorAll('[role="tab"]').forEach((t) => {
+        const active = t.getAttribute('data-cat') === catId;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+    }
+
     function renderGrid() {
       const filtered = activeCat === 'all'
         ? (showAllInDefault ? items : items.filter((item) => item.featured))
@@ -284,14 +293,11 @@
         .join('');
 
       if (toggleBtn) {
-        if (activeCat === 'all') {
-          toggleBtn.hidden = false;
-          toggleBtn.textContent = showAllInDefault
-            ? 'Показать избранные'
-            : `Показать весь архив (${items.length})`;
-        } else {
-          toggleBtn.hidden = true;
-        }
+        toggleBtn.hidden = false;
+        const isFullArchive = activeCat === 'all' && showAllInDefault;
+        toggleBtn.textContent = isFullArchive
+          ? 'Показать избранные'
+          : `Показать весь архив (${items.length})`;
       }
 
       grid.querySelectorAll('[data-open-lightbox]').forEach((btn) => {
@@ -326,18 +332,25 @@
 
     tabsContainer.querySelectorAll('[role="tab"]').forEach((tab) => {
       tab.addEventListener('click', () => {
-        activeCat = tab.getAttribute('data-cat');
-        tabsContainer.querySelectorAll('[role="tab"]').forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
+        setActiveTab(tab.getAttribute('data-cat'));
         renderGrid();
       });
     });
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => {
+        if (document.body.classList.contains('cms-editing')) return;
+        if (activeCat !== 'all') {
+          setActiveTab('all');
+          showAllInDefault = true;
+          renderGrid();
+          const worksEl = document.getElementById('works');
+          if (worksEl) {
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            worksEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+          return;
+        }
         showAllInDefault = !showAllInDefault;
         renderGrid();
       });
