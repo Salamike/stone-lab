@@ -1328,14 +1328,26 @@ li {
 /* -------------------------------------------------------------------------
  * Workshop Strip (real process photos)
  * ------------------------------------------------------------------------- */
+.process-strip {
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
 .process-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   align-items: start;
-  margin-top: 64px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
+}
+
+.process-caption {
+  max-width: none;
+  margin: 16px 0 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.45;
+  text-align: center;
 }
 
 /* -------------------------------------------------------------------------
