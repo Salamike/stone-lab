@@ -3004,11 +3004,11 @@ body.cms-editing .cms-crop-trigger {
     order: 3;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .anim3d-step-btn {
-    padding: 6px 4px;
+    padding: 6px 2px;
     font-size: 0.6875rem;
     text-align: center;
   }

@@ -1243,7 +1243,7 @@
 
       rootEl.innerHTML = `
         <div class="anim3d-stage bm3d-stage is-exploded${interiorTheme ? ' anim3d-stage--' + escapeHtml(interiorTheme) : ''}" data-bm3d-stage>
-          <div class="anim3d-step-caption" data-bm-caption>1/4 · Два соседних среза блока камня</div>
+          <div class="anim3d-step-caption" data-bm-caption>1/5 · Два соседних среза блока камня</div>
           <div class="p3d-viewport" data-bm-viewport>
             ${interiorTheme ? `<div class="p3d-interior">${buildInteriorSvg(interiorTheme)}</div>` : ''}
             <div class="bm3d-world">
@@ -1288,10 +1288,11 @@
           <div class="anim3d-bar" data-anim-bar>
             <button type="button" class="anim3d-play-btn" data-bm-play aria-pressed="${reducedMotion ? 'true' : 'false'}">${reducedMotion ? 'Играть' : 'Пауза'}</button>
             <div class="anim3d-steps" role="group" aria-label="Этапы сборки панно">
-              <button type="button" class="anim3d-step-btn" data-bm-jump="0.08">Блок</button>
-              <button type="button" class="anim3d-step-btn" data-bm-jump="0.34">Полировка</button>
-              <button type="button" class="anim3d-step-btn" data-bm-jump="0.76">Разворот</button>
-              <button type="button" class="anim3d-step-btn" data-bm-jump="0.98">Свет</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.06">Блок</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.27">Полировка</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.54">Разворот</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.78">На стену</button>
+              <button type="button" class="anim3d-step-btn" data-bm-jump="0.96">Свет</button>
             </div>
             <input type="range" class="anim3d-scrubber" min="0" max="1000" value="${reducedMotion ? 760 : 0}" aria-label="Фаза анимации" data-bm-scrub>
           </div>
@@ -1338,10 +1339,10 @@
       let lastNow = performance.now();
 
       function applyFrame(p) {
-        let openAngle, sep, ghostOp, sawOp, sheenOp, sheenPos, litOp, camX, camY, stepIdx, stepTxt;
+        let openAngle, sep, ghostOp, sawOp, sheenOp, sheenPos, litOp, camX, camY, camZOffset, camYOffset, scaleDesk, scaleMob, stepIdx, stepTxt;
 
-        if (p < 0.22) {
-          const t = easeInOut(p / 0.22);
+        if (p < 0.18) {
+          const t = easeInOut(p / 0.18);
           openAngle = 86;
           sep = lerp(4, 14, t);
           ghostOp = lerp(0.58, 0.36, t);
@@ -1351,10 +1352,14 @@
           litOp = 0;
           camX = lerp(-15, -14, t);
           camY = lerp(-34, -26, t);
+          camZOffset = 0;
+          camYOffset = 0;
+          scaleDesk = 1.36;
+          scaleMob = 1.00;
           stepIdx = 0;
-          stepTxt = '1/4 · Два соседних среза одного блока камня';
-        } else if (p < 0.46) {
-          const t = easeInOut((p - 0.22) / 0.24);
+          stepTxt = '1/5 · Два соседних среза одного блока камня';
+        } else if (p < 0.36) {
+          const t = easeInOut((p - 0.18) / 0.18);
           openAngle = lerp(86, 62, t);
           sep = lerp(14, 28, t);
           ghostOp = lerp(0.36, 0, t);
@@ -1364,10 +1369,14 @@
           litOp = 0;
           camX = lerp(-14, -12, t);
           camY = lerp(-26, -16, t);
+          camZOffset = 0;
+          camYOffset = 0;
+          scaleDesk = 1.36;
+          scaleMob = 1.00;
           stepIdx = 1;
-          stepTxt = '2/4 · Полировка двух внутренних сторон одного распила';
-        } else if (p < 0.80) {
-          const t = easeInOut((p - 0.46) / 0.34);
+          stepTxt = '2/5 · Полировка двух внутренних сторон одного распила';
+        } else if (p < 0.60) {
+          const t = easeInOut((p - 0.36) / 0.24);
           openAngle = lerp(62, 0, t);
           sep = lerp(28, 0, t);
           ghostOp = 0;
@@ -1377,10 +1386,31 @@
           litOp = 0;
           camX = lerp(-12, -6, t);
           camY = lerp(-16, -4, t);
+          camZOffset = 0;
+          camYOffset = 0;
+          scaleDesk = 1.36;
+          scaleMob = 1.00;
           stepIdx = 2;
-          stepTxt = '3/4 · Разворот «книжкой»: один вертикальный шов';
+          stepTxt = '3/5 · Разворот «книжкой»: один вертикальный шов';
+        } else if (p < 0.82) {
+          const t = easeInOut((p - 0.60) / 0.22);
+          openAngle = 0;
+          sep = 0;
+          ghostOp = 0;
+          sawOp = 0;
+          sheenOp = 0;
+          sheenPos = 130;
+          litOp = 0;
+          camX = lerp(-6, 0, t);
+          camY = lerp(-4, 0, t);
+          camZOffset = lerp(0, -48, t);
+          camYOffset = lerp(0, -14, t);
+          scaleDesk = lerp(1.36, 1.12, t);
+          scaleMob = lerp(1.00, 0.86, t);
+          stepIdx = 3;
+          stepTxt = '4/5 · Навешивание панно на стену гостиной';
         } else {
-          const t = easeInOut((p - 0.80) / 0.20);
+          const t = easeInOut((p - 0.82) / 0.18);
           openAngle = 0;
           sep = 0;
           ghostOp = 0;
@@ -1388,10 +1418,14 @@
           sheenOp = 0;
           sheenPos = 130;
           litOp = t;
-          camX = lerp(-6, -3, t);
-          camY = lerp(-4, 0, t);
-          stepIdx = 3;
-          stepTxt = '4/4 · Включение LED-подсветки: зеркальная «бабочка»';
+          camX = 0;
+          camY = 0;
+          camZOffset = -48;
+          camYOffset = -14;
+          scaleDesk = 1.12;
+          scaleMob = 0.86;
+          stepIdx = 4;
+          stepTxt = '5/5 · Включение LED-подсветки в интерьере';
         }
 
         hl.style.transform = `translate3d(${(-sep).toFixed(2)}px, 0, 8px) rotateY(${openAngle.toFixed(2)}deg)`;
@@ -1406,9 +1440,9 @@
         sheenR.style.opacity = sheenOp.toFixed(3);
         sheenL.style.transform = `translateX(${sheenPos.toFixed(1)}%) skewX(-18deg)`;
         sheenR.style.transform = `translateX(${(-sheenPos).toFixed(1)}%) skewX(18deg)`;
-        const bmScale = window.innerWidth <= 640 ? 1.02 : 1.38;
-        stage.classList.toggle('is-exploded', p < 0.78);
-        cam.style.transform = `scale(${bmScale.toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateY(${(camY + userRotY).toFixed(2)}deg)`;
+        const bmScale = window.innerWidth <= 640 ? scaleMob : scaleDesk;
+        stage.classList.toggle('is-exploded', p < 0.62);
+        cam.style.transform = `translate3d(0, ${camYOffset.toFixed(1)}px, ${camZOffset.toFixed(1)}px) scale(${bmScale.toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateY(${(camY + userRotY).toFixed(2)}deg)`;
         caption.textContent = stepTxt;
         scrub.value = String(Math.round(p * 1000));
         stepBtns.forEach((b, i) => b.classList.toggle('is-active', i === stepIdx));
@@ -1479,8 +1513,8 @@
         const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
         lastNow = now;
         if (playing && !hoverPause && !dragging && !document.hidden) {
-          // Subtle dwell near end so finished lit bookmatch lingers nicely
-          const speed = progress > 0.90 ? 0.05 : 0.095;
+          // Subtle dwell near end so finished lit bookmatch lingers nicely in the interior
+          const speed = progress > 0.88 ? 0.030 : 0.066;
           progress = (progress + dt * speed) % 1.0;
           applyFrame(progress);
         }
@@ -1502,7 +1536,7 @@
 
       rootEl.innerHTML = `
         <div class="anim3d-stage sf3d-stage is-exploded${interiorTheme ? ' anim3d-stage--' + escapeHtml(interiorTheme) : ''}" data-sf3d-stage>
-          <div class="anim3d-step-caption" data-sf-caption>1/4 · Цельный слэб полосатого оникса</div>
+          <div class="anim3d-step-caption" data-sf-caption>1/5 · Цельный слэб полосатого оникса</div>
           <div class="p3d-viewport" data-sf-viewport>
             ${interiorTheme ? `<div class="p3d-interior">${buildInteriorSvg(interiorTheme)}</div>` : ''}
             <div class="sf3d-world">
@@ -1543,9 +1577,10 @@
             <button type="button" class="anim3d-play-btn" data-sf-play aria-pressed="${reducedMotion ? 'true' : 'false'}">${reducedMotion ? 'Играть' : 'Пауза'}</button>
             <div class="anim3d-steps" role="group" aria-label="Этапы складывания слэба">
               <button type="button" class="anim3d-step-btn" data-sf-jump="0.06">Слэб</button>
-              <button type="button" class="anim3d-step-btn" data-sf-jump="0.30">Раскрой 45°</button>
-              <button type="button" class="anim3d-step-btn" data-sf-jump="0.62">Сборка</button>
-              <button type="button" class="anim3d-step-btn" data-sf-jump="0.96">Биогорелка</button>
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.24">Раскрой</button>
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.52">Сборка</button>
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.76">На пол</button>
+              <button type="button" class="anim3d-step-btn" data-sf-jump="0.96">Огонь</button>
             </div>
             <input type="range" class="anim3d-scrubber" min="0" max="1000" value="${reducedMotion ? 960 : 0}" aria-label="Фаза анимации" data-sf-scrub>
           </div>
@@ -1596,8 +1631,8 @@
       function applyFrame(p) {
         let foldBack, foldFront, foldSides, offOp, offDrift, miterOp, burnerOp, burnerZ, flameOp, camX, camZ, camY, camS, stepIdx, stepTxt;
 
-        if (p < 0.20) {
-          const t = easeInOut(p / 0.20);
+        if (p < 0.16) {
+          const t = easeInOut(p / 0.16);
           foldBack = 0;
           foldFront = 0;
           foldSides = 0;
@@ -1612,9 +1647,9 @@
           camY = lerp(-12, -8, t);
           camS = 1.18;
           stepIdx = 0;
-          stepTxt = '1/4 · Цельный слэб полосатого оникса';
-        } else if (p < 0.40) {
-          const t = easeInOut((p - 0.20) / 0.20);
+          stepTxt = '1/5 · Цельный слэб полосатого оникса';
+        } else if (p < 0.32) {
+          const t = easeInOut((p - 0.16) / 0.16);
           foldBack = 0;
           foldFront = 0;
           foldSides = 0;
@@ -1629,9 +1664,9 @@
           camY = lerp(-8, 6, t);
           camS = lerp(1.18, 1.24, t);
           stepIdx = 1;
-          stepTxt = '2/4 · Торцы остаются на нижней полосе фасада (запил 45°)';
-        } else if (p < 0.78) {
-          const raw = (p - 0.40) / 0.38;
+          stepTxt = '2/5 · Торцы остаются на нижней полосе фасада (запил 45°)';
+        } else if (p < 0.58) {
+          const raw = (p - 0.32) / 0.26;
           const tBack = easeInOut(clamp01(raw / 0.72));
           const tFront = easeInOut(clamp01((raw - 0.14) / 0.72));
           const tSide = easeInOut(clamp01((raw - 0.28) / 0.72));
@@ -1647,12 +1682,29 @@
           flameOp = 0;
           camX = lerp(34, 62, tCam);
           camZ = lerp(-14, -26, tCam);
-          camY = lerp(6, 26, tCam);
-          camS = lerp(1.24, 1.34, tCam);
+          camY = lerp(6, 22, tCam);
+          camS = lerp(1.24, 1.32, tCam);
           stepIdx = 2;
-          stepTxt = '3/4 · Складывание граней: полосы сходятся без разрыва';
+          stepTxt = '3/5 · Складывание граней: полосы сходятся без разрыва';
+        } else if (p < 0.80) {
+          const t = easeInOut((p - 0.58) / 0.22);
+          foldBack = -90;
+          foldSides = 90;
+          foldFront = -90;
+          offOp = 0;
+          offDrift = 24;
+          miterOp = lerp(0.15, 0, t);
+          burnerOp = 0;
+          burnerZ = 56;
+          flameOp = 0;
+          camX = lerp(62, 78, t);
+          camZ = lerp(-26, -6, t);
+          camY = lerp(22, 68, t);
+          camS = lerp(1.32, 1.16, t);
+          stepIdx = 3;
+          stepTxt = '4/5 · Установка монолита на пол к стене гостиной';
         } else {
-          const t = easeInOut((p - 0.78) / 0.22);
+          const t = easeInOut((p - 0.80) / 0.20);
           foldBack = -90;
           foldSides = 90;
           foldFront = -90;
@@ -1662,12 +1714,12 @@
           burnerOp = clamp01(t * 2.2);
           burnerZ = lerp(52, 2, easeInOut(clamp01(t / 0.72)));
           flameOp = clamp01((t - 0.40) / 0.45);
-          camX = 62;
-          camZ = lerp(-26, -24, t);
-          camY = 26;
-          camS = 1.34;
-          stepIdx = 3;
-          stepTxt = '4/4 · Установка биогорелки в готовый монолит';
+          camX = 78;
+          camZ = -6;
+          camY = 68;
+          camS = 1.16;
+          stepIdx = 4;
+          stepTxt = '5/5 · Установка биогорелки и живой огонь в интерьере';
         }
 
         back.style.transform = `rotateX(${foldBack.toFixed(2)}deg)`;
@@ -1687,7 +1739,7 @@
         flames.style.opacity = flameOp.toFixed(3);
 
         const mobFactor = window.innerWidth <= 640 ? 0.78 : 1.0;
-        stage.classList.toggle('is-exploded', p < 0.78);
+        stage.classList.toggle('is-exploded', p < 0.62);
         cam.style.transform = `translate3d(0, ${(camY * mobFactor).toFixed(1)}px, 0) scale(${(camS * mobFactor).toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateZ(${(camZ + userRotZ).toFixed(2)}deg)`;
         caption.textContent = stepTxt;
         scrub.value = String(Math.round(p * 1000));
@@ -1759,7 +1811,7 @@
         const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
         lastNow = now;
         if (playing && !hoverPause && !dragging && !document.hidden) {
-          const speed = progress > 0.90 ? 0.045 : 0.088;
+          const speed = progress > 0.88 ? 0.030 : 0.062;
           progress = (progress + dt * speed) % 1.0;
           applyFrame(progress);
         }
