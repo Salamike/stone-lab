@@ -646,43 +646,55 @@
             </g>
           </svg>`;
       }
-      // slabfold (modern-onyx-bio reference)
+      // slabfold (3/4 perspective matching modern-onyx-bio.jpg)
       return `
         <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
-            <linearGradient id="sfWall" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ebe3d5"/>
-              <stop offset="72%" stop-color="#dfd3bf"/>
-              <stop offset="100%" stop-color="#d2c3aa"/>
+            <linearGradient id="sfWall" x1="0" y1="0" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="#ebe5da"/>
+              <stop offset="68%" stop-color="#e3dccf"/>
+              <stop offset="100%" stop-color="#d6cec0"/>
             </linearGradient>
-            <linearGradient id="sfFloor" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#8b694a"/>
-              <stop offset="100%" stop-color="#694b33"/>
+            <linearGradient id="sfFloor" x1="0" y1="0" x2="0.6" y2="1">
+              <stop offset="0%" stop-color="#724428"/>
+              <stop offset="55%" stop-color="#61371f"/>
+              <stop offset="100%" stop-color="#482815"/>
             </linearGradient>
+            <radialGradient id="sfGlow" cx="46%" cy="56%" r="40%">
+              <stop offset="0%" stop-color="#fff0d4" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#fff0d4" stop-opacity="0"/>
+            </radialGradient>
           </defs>
-          <rect width="600" height="400" fill="url(#sfWall)"/>
-          <g opacity="0.72">
-            <rect x="0" y="0" width="76" height="330" fill="#c7b8a0"/>
-            <line x1="18" y1="0" x2="18" y2="330" stroke="#b3a288" stroke-width="6"/>
-            <line x1="42" y1="0" x2="42" y2="330" stroke="#ad9b80" stroke-width="8"/>
-            <line x1="66" y1="0" x2="66" y2="330" stroke="#b9a88f" stroke-width="5"/>
+          <!-- Cream-beige angled wall -->
+          <polygon points="0,0 600,0 600,248 0,348" fill="url(#sfWall)"/>
+          <rect width="600" height="400" fill="url(#sfGlow)"/>
+          <!-- Soft vertical curtain drapery far right (echoing reference reflection) -->
+          <g opacity="0.40">
+            <rect x="540" y="0" width="60" height="258" fill="#cfc6b7"/>
+            <line x1="556" y1="0" x2="556" y2="256" stroke="#bdb3a3" stroke-width="6"/>
+            <line x1="582" y1="0" x2="582" y2="252" stroke="#b5aa99" stroke-width="7"/>
           </g>
-          <g opacity="0.45">
-            <rect x="526" y="0" width="74" height="330" fill="#d4c6b0"/>
-            <line x1="546" y1="0" x2="546" y2="330" stroke="#c0b097" stroke-width="6"/>
-            <line x1="576" y1="0" x2="576" y2="330" stroke="#b8a78e" stroke-width="7"/>
+          <!-- Baseboard angled identically to rotateX(68deg) rotateZ(-24deg) -> dy/dx = -0.167 -->
+          <polygon points="0,328 600,228 600,248 0,348" fill="#dfd8cb"/>
+          <line x1="0" y1="328" x2="600" y2="228" stroke="#473c32" stroke-width="1.6" stroke-opacity="0.72"/>
+          <!-- Dark walnut parquet floor -->
+          <polygon points="0,348 600,248 600,400 0,400" fill="url(#sfFloor)"/>
+          <line x1="0" y1="348" x2="600" y2="248" stroke="#2d190d" stroke-width="1.6" stroke-opacity="0.85"/>
+          <!-- Plank joints parallel to wall (dy/dx = -0.167) -->
+          <g stroke="#361e10" stroke-opacity="0.52" stroke-width="1">
+            <line x1="0" y1="374" x2="600" y2="274"/>
+            <line x1="0" y1="400" x2="600" y2="300"/>
+            <line x1="156" y1="400" x2="600" y2="326"/>
+            <line x1="330" y1="400" x2="600" y2="355"/>
+            <line x1="504" y1="400" x2="600" y2="384"/>
+            <!-- Subtle cross joints -->
+            <line x1="95" y1="358" x2="108" y2="383"/>
+            <line x1="268" y1="356" x2="282" y2="381"/>
+            <line x1="422" y1="304" x2="435" y2="329"/>
+            <line x1="505" y1="318" x2="518" y2="343"/>
           </g>
-          <polygon points="0,304 600,304 600,400 0,400" fill="url(#sfFloor)"/>
-          <rect x="0" y="294" width="600" height="10" fill="#c8b9a1"/>
-          <g stroke="#563c27" stroke-opacity="0.42" stroke-width="1">
-            <line x1="0" y1="330" x2="600" y2="330"/>
-            <line x1="0" y1="362" x2="600" y2="362"/>
-            <line x1="90" y1="304" x2="36" y2="400"/>
-            <line x1="230" y1="304" x2="196" y2="400"/>
-            <line x1="380" y1="304" x2="396" y2="400"/>
-            <line x1="520" y1="304" x2="564" y2="400"/>
-          </g>
-          <ellipse cx="300" cy="344" rx="185" ry="22" fill="#3a2819" opacity="0.34"/>
+          <!-- Tight contact shadow matching the angled podium footprint -->
+          <polygon points="184,352 426,304 452,320 202,370" fill="#1e0f07" opacity="0.46"/>
         </svg>`;
     }
 
@@ -1711,10 +1723,10 @@
           burnerOp = 0;
           burnerZ = 56;
           flameOp = 0;
-          camX = lerp(62, 82, t);
-          camZ = lerp(-26, 0, t);
-          camY = lerp(22, 74, t);
-          camS = lerp(1.32, 1.14, t);
+          camX = lerp(62, 68, t);
+          camZ = lerp(-26, -24, t);
+          camY = lerp(22, 46, t);
+          camS = lerp(1.32, 1.18, t);
           stepIdx = 3;
           stepTxt = '4/5 · Установка монолита на пол к стене гостиной';
         } else {
@@ -1728,10 +1740,10 @@
           burnerOp = clamp01(t * 2.2);
           burnerZ = lerp(52, 2, easeInOut(clamp01(t / 0.72)));
           flameOp = clamp01((t - 0.40) / 0.45);
-          camX = 82;
-          camZ = 0;
-          camY = 74;
-          camS = 1.14;
+          camX = 68;
+          camZ = -24;
+          camY = 46;
+          camS = 1.18;
           stepIdx = 4;
           stepTxt = '5/5 · Установка биогорелки и живой огонь в интерьере';
         }
