@@ -1,0 +1,14 @@
+name = "stone-lab-leads"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-01-01"
+
+# Store tokens as encrypted secrets (NEVER commit them here!):
+#   npx wrangler secret put TG_BOT_TOKEN
+#   npx wrangler secret put TG_CHAT_ID
+#   npx wrangler secret put MAX_BOT_TOKEN
+#   npx wrangler secret put MAX_CHAT_ID       # or MAX_USER_ID (comma-separated allowed)
+#   npx wrangler secret put GAS_WEBHOOK_URL   # Web App URL from Google Apps Script
+#
+# Optional: switch MAX API host if your account uses platform-api2.max.ru:
+# [vars]
+# MAX_API_BASE = "https://platform-api.max.ru"

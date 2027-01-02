@@ -5,6 +5,11 @@
 (function () {
   'use strict';
 
+  window.LEAD_CONFIG = window.LEAD_CONFIG || {
+    workerUrl: '', // URL Cloudflare Worker (Telegram + MAX + Google Apps Script)
+    gasUrl: ''     // Прямой URL веб-приложения Google Apps Script (если пока без Worker)
+  };
+
   const categories = window.PORTFOLIO_CATEGORIES || [];
   const items = window.PORTFOLIO_ITEMS || [];
   const pricingCases = window.PRICING_CASES || [];
@@ -693,8 +698,6 @@
             <line x1="422" y1="304" x2="435" y2="329"/>
             <line x1="505" y1="318" x2="518" y2="343"/>
           </g>
-          <!-- Tight contact shadow matching the angled podium footprint -->
-          <polygon points="184,352 426,304 452,320 202,370" fill="#1e0f07" opacity="0.46"/>
         </svg>`;
     }
 
@@ -1766,6 +1769,7 @@
 
         const mobFactor = window.innerWidth <= 640 ? 0.78 : 1.0;
         stage.classList.toggle('is-exploded', p < 0.62);
+        stage.classList.toggle('is-grounded', p >= 0.72);
         cam.style.transform = `translate3d(0, ${(camY * mobFactor).toFixed(1)}px, 0) scale(${(camS * mobFactor).toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateZ(${(camZ + userRotZ).toFixed(2)}deg)`;
         caption.textContent = stepTxt;
         scrub.value = String(Math.round(p * 1000));
@@ -2151,7 +2155,83 @@
   }
 
   /* ------------------------------------------------------------------------
-   * 6. Callback Modal
+   * 6. Lead submission helper (Cloudflare Worker / Google Apps Script)
+   * ---------------------------------------------------------------------- */
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        const comma = result.indexOf(',');
+        resolve(comma >= 0 ? result.slice(comma + 1) : result);
+      };
+      reader.onerror = () => reject(reader.error || new Error('File read failed'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function submitLead({ type, name, contact, idea, files }) {
+    const cfg = window.LEAD_CONFIG || {};
+    const workerUrl = String(cfg.workerUrl || '').trim();
+    const gasUrl = String(cfg.gasUrl || '').trim();
+    const list = Array.isArray(files) ? files : [];
+
+    if (workerUrl) {
+      const fd = new FormData();
+      fd.append('type', type || 'inquiry');
+      fd.append('name', name || '');
+      fd.append('contact', contact || '');
+      fd.append('idea', idea || '');
+      fd.append('pageUrl', location.href);
+      fd.append('website', '');
+      list.forEach((entry) => {
+        const fileObj = entry && entry.file ? entry.file : entry;
+        if (fileObj) fd.append('photos', fileObj, fileObj.name || 'photo.jpg');
+      });
+      const res = await fetch(workerUrl, { method: 'POST', body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return { sent: true, mode: 'worker', data };
+    }
+
+    if (gasUrl) {
+      const encodedFiles = [];
+      for (const entry of list) {
+        const fileObj = entry && entry.file ? entry.file : entry;
+        if (!fileObj) continue;
+        encodedFiles.push({
+          name: fileObj.name || 'photo.jpg',
+          mimeType: fileObj.type || 'image/jpeg',
+          dataBase64: await readFileAsBase64(fileObj)
+        });
+      }
+      const res = await fetch(gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          type: type || 'inquiry',
+          name: name || '',
+          contact: contact || '',
+          idea: idea || '',
+          pageUrl: location.href,
+          website: '',
+          files: encodedFiles
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      return { sent: true, mode: 'gas', data };
+    }
+
+    return { demo: true };
+  }
+
+  /* ------------------------------------------------------------------------
+   * 6b. Callback Modal
    * ---------------------------------------------------------------------- */
   function initCallbackModal() {
     const modal = document.querySelector('[data-callback-modal]');
@@ -2192,10 +2272,14 @@
     });
 
     if (form) {
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const nameInput = form.querySelector('input[type="text"]');
         const phoneInput = form.querySelector('input[type="tel"]');
-        const phone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const name = nameInput ? nameInput.value.trim() : '';
+        const phoneRaw = phoneInput ? phoneInput.value.trim() : '';
+        const phone = phoneRaw.replace(/\D/g, '');
         if (phone.length < 10) {
           if (feedback) {
             feedback.hidden = false;
@@ -2204,12 +2288,33 @@
           }
           return;
         }
-        if (feedback) {
-          feedback.hidden = false;
-          feedback.className = 'form-feedback is-ok';
-          feedback.textContent = 'Заявка на звонок сохранена в демо-режиме. После запуска сюда будет подключена отправка в мессенджер или на почту.';
+        const origLabel = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Отправляем...';
         }
-        form.reset();
+        try {
+          const result = await submitLead({ type: 'callback', name, contact: phoneRaw, idea: '', files: [] });
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.className = 'form-feedback is-ok';
+            feedback.textContent = result.demo
+              ? 'Заявка на звонок сохранена в демо-режиме. Подключите URL в LEAD_CONFIG, чтобы заявки приходили в Telegram, MAX и на почту.'
+              : 'Запрос отправлен. Мы скоро перезвоним вам.';
+          }
+          form.reset();
+        } catch (err) {
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.className = 'form-feedback is-error';
+            feedback.textContent = 'Не удалось отправить запрос. Пожалуйста, позвоните или напишите нам в мессенджер.';
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
+        }
       });
     }
   }
@@ -2281,10 +2386,12 @@
       });
     }
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const nameInput = form.querySelector('input[name="name"]');
       const contact = form.querySelector('input[name="contact"]');
       const idea = form.querySelector('textarea[name="idea"]');
+      const submitBtn = form.querySelector('button[type="submit"]');
       if (!contact || contact.value.trim().length < 5) {
         if (feedback) {
           feedback.hidden = false;
@@ -2301,18 +2408,45 @@
         }
         return;
       }
+      const origLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем...';
+      }
       const photosText = selectedFiles.length
         ? ` Прикреплено фото-референсов: ${selectedFiles.length}.`
         : '';
-      if (feedback) {
-        feedback.hidden = false;
-        feedback.className = 'form-feedback is-ok';
-        feedback.textContent = `Черновик заявки принят (демо-режим).${photosText} При переносе на Google Sites эту форму можно подключить к Google Формам или Telegram.`;
+      try {
+        const result = await submitLead({
+          type: 'inquiry',
+          name: nameInput ? nameInput.value.trim() : '',
+          contact: contact.value.trim(),
+          idea: idea.value.trim(),
+          files: selectedFiles
+        });
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.className = 'form-feedback is-ok';
+          feedback.textContent = result.demo
+            ? `Черновик заявки принят (демо-режим).${photosText} Подключите URL в LEAD_CONFIG, чтобы заявки уходили в Telegram, MAX и на почту.`
+            : `Заявка отправлена.${photosText} Мы свяжемся с вами в ближайшее время.`;
+        }
+        form.reset();
+        selectedFiles.forEach((entry) => URL.revokeObjectURL(entry.url));
+        selectedFiles = [];
+        renderPreviews();
+      } catch (err) {
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.className = 'form-feedback is-error';
+          feedback.textContent = 'Не удалось отправить заявку. Пожалуйста, напишите нам в мессенджер или на почту.';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
       }
-      form.reset();
-      selectedFiles.forEach((entry) => URL.revokeObjectURL(entry.url));
-      selectedFiles = [];
-      renderPreviews();
     });
   }
 
