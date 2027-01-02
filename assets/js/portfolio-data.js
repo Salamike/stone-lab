@@ -1211,7 +1211,7 @@ window.PRICING_CASES = [
     interactive3d: {
       type: 'slabfold3d',
       interior: 'slabfold',
-      slabTex: 'assets/img/slab-fold-tex.jpg'
+      slabTex: 'assets/img/slab-fold-tex.jpg?v=20270102e'
     },
     cadSvg: `
       <svg class="tech-svg" viewBox="0 0 680 430" role="img" aria-label="Развёртка биокамина из одного слэба: боковые торцы на одной полосе с нижним фасадом">

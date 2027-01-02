@@ -230,6 +230,42 @@
     let showAllInDefault = false;
     let lastColCount = getPortfolioColCount();
 
+    function pickCollapsedSample(allItems, count) {
+      const catIds = ['modern', 'classic', 'wood', 'onyx', 'interior', 'outdoor'];
+      const used = new Set();
+      const picked = [];
+      const shuffleArr = (arr) => {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      };
+      // Ensure balanced representation across all 6 categories (up to 2 per category)
+      catIds.forEach((cid) => {
+        const pool = shuffleArr(allItems.filter((it) => it.category === cid));
+        pool.slice(0, 2).forEach((it) => {
+          if (picked.length < count && !used.has(it.id)) {
+            used.add(it.id);
+            picked.push(it);
+          }
+        });
+      });
+      // Fill any remaining slots with random unique items from the full archive
+      shuffleArr(allItems).forEach((it) => {
+        if (picked.length < count && !used.has(it.id)) {
+          used.add(it.id);
+          picked.push(it);
+        }
+      });
+      return shuffleArr(picked);
+    }
+
+    const collapsedSample = pickCollapsedSample(items, 12);
+
     tabsContainer.innerHTML = categories
       .map(
         (cat, idx) =>
@@ -259,7 +295,7 @@
 
     function renderGrid() {
       const filtered = activeCat === 'all'
-        ? (showAllInDefault ? items : items.filter((item) => item.featured))
+        ? (showAllInDefault ? items : collapsedSample)
         : items.filter((item) => item.category === activeCat);
 
       currentLightboxList = filtered;
@@ -321,7 +357,7 @@
         toggleBtn.hidden = false;
         const isFullArchive = activeCat === 'all' && showAllInDefault;
         toggleBtn.textContent = isFullArchive
-          ? 'Показать избранные'
+          ? 'Свернуть архив'
           : `Показать весь архив (${items.length})`;
       }
 
@@ -1363,6 +1399,8 @@
       let dragStartY = 0;
       let origRotY = 0;
       let origRotX = 0;
+      let velRotY = 0;
+      let velRotX = 0;
       let rafId = null;
       let dead = false;
       let lastNow = performance.now();
@@ -1511,6 +1549,8 @@
         if (e.target.closest('[data-anim-bar]') || e.target.closest('.p3d-zoom-bar')) return;
         if (zoomCtrl.isPinching()) return;
         dragging = true;
+        velRotY = 0;
+        velRotX = 0;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
         origRotY = userRotY;
@@ -1521,6 +1561,8 @@
 
       stage.addEventListener('pointermove', (e) => {
         if (zoomCtrl.isPinching() || !dragging) return;
+        velRotY = 0;
+        velRotX = 0;
         userRotY = Math.max(-36, Math.min(36, origRotY + (e.clientX - dragStartX) * 0.25));
         userRotX = Math.max(-18, Math.min(18, origRotX - (e.clientY - dragStartY) * 0.2));
         applyFrame(progress);
@@ -1539,14 +1581,33 @@
 
       function tick(now) {
         if (dead) return;
-        const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
+        const dt = Math.min(0.032, Math.max(0.004, (now - lastNow) * 0.001));
         lastNow = now;
+        let dirty = false;
+        if (!dragging) {
+          if (Math.abs(userRotY) > 0.04 || Math.abs(userRotX) > 0.04 || Math.abs(velRotY) > 0.08 || Math.abs(velRotX) > 0.08) {
+            const kRet = reducedMotion ? 240 : 140;
+            const cRet = reducedMotion ? 30 : 11.5;
+            velRotY += (-userRotY * kRet - velRotY * cRet) * dt;
+            velRotX += (-userRotX * kRet - velRotX * cRet) * dt;
+            userRotY += velRotY * dt;
+            userRotX += velRotX * dt;
+            dirty = true;
+          } else if (userRotY !== 0 || userRotX !== 0) {
+            userRotY = 0;
+            userRotX = 0;
+            velRotY = 0;
+            velRotX = 0;
+            dirty = true;
+          }
+        }
         if (playing && !hoverPause && !dragging && !document.hidden) {
           // Subtle dwell near end so finished lit bookmatch lingers nicely in the interior
           const speed = progress > 0.88 ? 0.030 : 0.066;
           progress = (progress + dt * speed) % 1.0;
-          applyFrame(progress);
+          dirty = true;
         }
+        if (dirty) applyFrame(progress);
         rafId = requestAnimationFrame(tick);
       }
 
@@ -1618,6 +1679,7 @@
 
       const stage = rootEl.querySelector('[data-sf3d-stage]');
       const viewportEl = rootEl.querySelector('[data-sf-viewport]');
+      const worldEl = rootEl.querySelector('.sf3d-world');
       const zoomCtrl = attachStageZoom(stage, viewportEl, {
         onPinchStart: () => { dragging = false; stage.classList.remove('is-grabbing'); }
       });
@@ -1649,6 +1711,8 @@
       let dragging = false;
       let userRotZ = 0;
       let userRotX = 0;
+      let velRotZ = 0;
+      let velRotX = 0;
       let dragStartX = 0;
       let dragStartY = 0;
       let origRotZ = 0;
@@ -1658,7 +1722,7 @@
       let lastNow = performance.now();
 
       function applyFrame(p) {
-        let foldBack, foldFront, foldSides, offOp, offDrift, miterOp, burnerOp, burnerZ, flameOp, camX, camZ, camY, camS, stepIdx, stepTxt;
+        let foldBack, foldFront, foldSides, offOp, offDrift, miterOp, burnerOp, burnerZ, flameOp, camX, camZ, camYFrac, camS, stepIdx, stepTxt;
 
         if (p < 0.16) {
           const t = easeInOut(p / 0.16);
@@ -1673,8 +1737,8 @@
           flameOp = 0;
           camX = lerp(8, 14, t);
           camZ = 0;
-          camY = lerp(-12, -8, t);
-          camS = 1.18;
+          camYFrac = lerp(0.02, 0.02, t);
+          camS = 0.86;
           stepIdx = 0;
           stepTxt = '1/5 · Цельный слэб полосатого оникса';
         } else if (p < 0.32) {
@@ -1690,8 +1754,8 @@
           flameOp = 0;
           camX = lerp(14, 34, t);
           camZ = lerp(0, -14, t);
-          camY = lerp(-8, 6, t);
-          camS = lerp(1.18, 1.24, t);
+          camYFrac = lerp(0.02, 0.03, t);
+          camS = lerp(0.86, 1.00, t);
           stepIdx = 1;
           stepTxt = '2/5 · Торцы остаются на нижней полосе фасада (запил 45°)';
         } else if (p < 0.58) {
@@ -1711,8 +1775,8 @@
           flameOp = 0;
           camX = lerp(34, 62, tCam);
           camZ = lerp(-14, -26, tCam);
-          camY = lerp(6, 22, tCam);
-          camS = lerp(1.24, 1.32, tCam);
+          camYFrac = lerp(0.02, 0.09, tCam);
+          camS = lerp(1.00, 1.06, tCam);
           stepIdx = 2;
           stepTxt = '3/5 · Складывание граней: полосы сходятся без разрыва';
         } else if (p < 0.80) {
@@ -1728,8 +1792,8 @@
           flameOp = 0;
           camX = lerp(62, 68, t);
           camZ = lerp(-26, -24, t);
-          camY = lerp(22, 46, t);
-          camS = lerp(1.32, 1.18, t);
+          camYFrac = lerp(0.09, 0.165, t);
+          camS = lerp(1.06, 1.04, t);
           stepIdx = 3;
           stepTxt = '4/5 · Установка монолита на пол к стене гостиной';
         } else {
@@ -1745,8 +1809,8 @@
           flameOp = clamp01((t - 0.40) / 0.45);
           camX = 68;
           camZ = -24;
-          camY = 46;
-          camS = 1.18;
+          camYFrac = 0.165;
+          camS = 1.04;
           stepIdx = 4;
           stepTxt = '5/5 · Установка биогорелки и живой огонь в интерьере';
         }
@@ -1767,10 +1831,12 @@
         burner.style.transform = `translate3d(-50%, -50%, ${burnerZ.toFixed(1)}px)`;
         flames.style.opacity = flameOp.toFixed(3);
 
-        const mobFactor = window.innerWidth <= 640 ? 0.78 : 1.0;
+        const worldW = (worldEl && worldEl.clientWidth) || 600;
+        const worldH = (worldEl && worldEl.clientHeight) || 340;
+        const fit = Math.min(worldW / 380, worldH / 260);
         stage.classList.toggle('is-exploded', p < 0.62);
         stage.classList.toggle('is-grounded', p >= 0.72);
-        cam.style.transform = `translate3d(0, ${(camY * mobFactor).toFixed(1)}px, 0) scale(${(camS * mobFactor).toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateZ(${(camZ + userRotZ).toFixed(2)}deg)`;
+        cam.style.transform = `translate3d(0, ${(camYFrac * worldH).toFixed(1)}px, 0) scale(${(camS * fit).toFixed(3)}) rotateX(${(camX + userRotX).toFixed(2)}deg) rotateZ(${(camZ + userRotZ).toFixed(2)}deg)`;
         caption.textContent = stepTxt;
         scrub.value = String(Math.round(p * 1000));
         stepBtns.forEach((b, i) => b.classList.toggle('is-active', i === stepIdx));
@@ -1810,6 +1876,8 @@
         if (e.target.closest('[data-anim-bar]') || e.target.closest('.p3d-zoom-bar')) return;
         if (zoomCtrl.isPinching()) return;
         dragging = true;
+        velRotZ = 0;
+        velRotX = 0;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
         origRotZ = userRotZ;
@@ -1820,6 +1888,8 @@
 
       stage.addEventListener('pointermove', (e) => {
         if (zoomCtrl.isPinching() || !dragging) return;
+        velRotZ = 0;
+        velRotX = 0;
         userRotZ = Math.max(-45, Math.min(45, origRotZ - (e.clientX - dragStartX) * 0.3));
         userRotX = Math.max(-22, Math.min(20, origRotX - (e.clientY - dragStartY) * 0.22));
         applyFrame(progress);
@@ -1834,23 +1904,46 @@
       stage.addEventListener('pointerup', endOrbit);
       stage.addEventListener('pointercancel', endOrbit);
 
+      const onResize = () => applyFrame(progress);
+      window.addEventListener('resize', onResize, { passive: true });
+
       applyFrame(progress);
 
       function tick(now) {
         if (dead) return;
-        const dt = Math.min(0.05, Math.max(0, (now - lastNow) * 0.001));
+        const dt = Math.min(0.032, Math.max(0.004, (now - lastNow) * 0.001));
         lastNow = now;
+        let dirty = false;
+        if (!dragging) {
+          if (Math.abs(userRotZ) > 0.04 || Math.abs(userRotX) > 0.04 || Math.abs(velRotZ) > 0.08 || Math.abs(velRotX) > 0.08) {
+            const kRet = reducedMotion ? 240 : 140;
+            const cRet = reducedMotion ? 30 : 11.5;
+            velRotZ += (-userRotZ * kRet - velRotZ * cRet) * dt;
+            velRotX += (-userRotX * kRet - velRotX * cRet) * dt;
+            userRotZ += velRotZ * dt;
+            userRotX += velRotX * dt;
+            dirty = true;
+          } else if (userRotZ !== 0 || userRotX !== 0) {
+            userRotZ = 0;
+            userRotX = 0;
+            velRotZ = 0;
+            velRotX = 0;
+            dirty = true;
+          }
+        }
         if (playing && !hoverPause && !dragging && !document.hidden) {
           const speed = progress > 0.88 ? 0.030 : 0.062;
           progress = (progress + dt * speed) % 1.0;
-          applyFrame(progress);
+          dirty = true;
         }
+        if (dirty) applyFrame(progress);
         rafId = requestAnimationFrame(tick);
       }
 
       rafId = requestAnimationFrame(tick);
       return () => {
         dead = true;
+        window.removeEventListener('resize', onResize);
         zoomCtrl.destroy();
         if (rafId !== null) cancelAnimationFrame(rafId);
       };
